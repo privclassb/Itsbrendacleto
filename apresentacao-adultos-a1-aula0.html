@@ -434,8 +434,9 @@ body.presenting .exit-presenting{display:flex}
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js?v=4"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -513,7 +514,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · Welcome Class · Aula 0<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · ~30 min · aula individual ou em grupo<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#s1\">Slides 1–3<\/a> · <a href=\"#s4\">Slides 4–6<\/a> · <a href=\"#s7\">Slides 7–9<\/a> · <a href=\"#s10\">Classroom English<\/a> · <a href=\"#fim\">Fechamento<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>Dar as boas-vindas, criar vínculo e deixar claro como o curso funciona: material, área do aluno, atividades, avaliação, frequência e contrato. O aluno deve sair <b>seguro<\/b>, sabendo onde encontrar tudo e o que esperar das aulas.<\/p>\n<div class=\"tip\">💜 Essa é a primeira impressão do curso. Fale com calma, sorria, pergunte sobre os objetivos do aluno com o inglês e mostre que ele está em um ambiente seguro para errar.<\/div>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>1–2<\/td><td>Welcome + Congratulations<\/td><td>5 min<\/td><\/tr>\n<tr><td>3<\/td><td>Mapa do curso (visão geral)<\/td><td>2 min<\/td><\/tr>\n<tr><td>4–6<\/td><td>Material didático, área do aluno, atividades<\/td><td>8 min<\/td><\/tr>\n<tr><td>7–9<\/td><td>Avaliação, frequência, contrato<\/td><td>8 min<\/td><\/tr>\n<tr><td>10<\/td><td>Classroom English (frases com áudio)<\/td><td>8 min<\/td><\/tr>\n<tr><td>11<\/td><td>Fechamento e dúvidas<\/td><td>3 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"s1\">👋 Slides 1–3 · Boas-vindas<\/h2>\n<ol>\n<li><b>Welcome:<\/b> apresente-se e pergunte o nome do aluno. Pergunte: <i>\"Por que você quer aprender inglês?\"<\/i> e anote o objetivo dele.<\/li>\n<li><b>Congratulations:<\/b> leia a mensagem e valorize a decisão do aluno. Agradeça a confiança.<\/li>\n<li><b>Mapa do curso:<\/b> mostre os 6 combinados que serão vistos.<\/li>\n<\/ol>\n\n<h2 id=\"s4\">💻 Slides 4–6 · Material, área do aluno e atividades<\/h2>\n<ol>\n<li><b>Material didático:<\/b> o material é 100% digital e fica disponível na área do aluno.<\/li>\n<li><b>Área do aluno:<\/b> se possível, abra a plataforma e mostre ao vivo onde ficam o material, os planners de exercícios, as gravações das aulas e os aulões.<\/li>\n<li><b>Atividades:<\/b> explique o ciclo <b>aula → atividades → rotina<\/b>. A cada aula, o aluno recebe atividades para praticar e transformar o estudo em hábito.<\/li>\n<\/ol>\n<div class=\"tip\">💡 Combine com o aluno um horário fixo na semana para fazer as atividades. Isso aumenta muito a constância.<\/div>\n\n<h2 id=\"s7\">📈 Slides 7–9 · Avaliação, frequência e contrato<\/h2>\n<ol>\n<li><b>Avaliação:<\/b> em todas as aulas o aluno é avaliado nas 4 habilidades. Apresente cada uma: <code>speaking<\/code> (fala), <code>listening<\/code> (audição), <code>reading<\/code> (leitura) e <code>writing<\/code> (escrita).<\/li>\n<li><b>Frequência:<\/b> reforce a importância da constância. Cancelamentos com <b>pelo menos 12h de antecedência<\/b>; remarcação feita pelo aluno em <b>até 1 mês<\/b>.<\/li>\n<li><b>Contrato:<\/b> lembre que valor mensal, data de vencimento e valores de reposição estão no contrato. Coloque-se à disposição para dúvidas.<\/li>\n<\/ol>\n\n<h2 id=\"s10\">🗣️ Slide 10 · Classroom English<\/h2>\n<p>Frases que o aluno vai usar em todas as aulas. Clique no 🔊, peça para o aluno repetir 2 vezes e corrija a pronúncia com carinho.<\/p>\n<table>\n<tr><th>English<\/th><th>Português<\/th><\/tr>\n<tr><td>Can you repeat, please?<\/td><td>Pode repetir, por favor?<\/td><\/tr>\n<tr><td>Can you speak slowly, please?<\/td><td>Pode falar devagar, por favor?<\/td><\/tr>\n<tr><td>I don't understand.<\/td><td>Eu não entendo.<\/td><\/tr>\n<tr><td>How do you say ___ in English?<\/td><td>Como se diz ___ em inglês?<\/td><\/tr>\n<tr><td>What does ___ mean?<\/td><td>O que significa ___?<\/td><\/tr>\n<tr><td>I have a question.<\/td><td>Eu tenho uma pergunta.<\/td><\/tr>\n<tr><td>Can you help me, please?<\/td><td>Pode me ajudar, por favor?<\/td><\/tr>\n<tr><td>See you next class!<\/td><td>Até a próxima aula!<\/td><\/tr>\n<\/table>\n<div class=\"tip\">💡 Combine com o aluno: a partir de hoje, sempre que precisar de ajuda na aula, ele tenta usar uma dessas frases.<\/div>\n\n<h2 id=\"fim\">💜 Slide 11 · Fechamento<\/h2>\n<p>Pergunte se ficou alguma dúvida, retome o objetivo que o aluno contou no início e diga o que vem na próxima aula: <b>Lesson 1 · Greetings &amp; introductions<\/b>.<\/p>";

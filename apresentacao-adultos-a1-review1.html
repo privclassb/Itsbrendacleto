@@ -447,8 +447,9 @@ show();
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js?v=4"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -542,7 +543,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · Review 1<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · revisão das lições 1 a 10<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#greet\">Greetings<\/a> · <a href=\"#act\">Ações<\/a> · <a href=\"#neg\">Negatives<\/a> · <a href=\"#int\">Interrogatives<\/a> · <a href=\"#atv\">Atividade 1<\/a> · <a href=\"#fim\">Self assessment<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>Revisão de todo o conteúdo visto no primeiro bloco<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2<\/td><td>Greetings e apresentações<\/td><td>5 min<\/td><\/tr>\n<tr><td>3<\/td><td>Ações + terceira pessoa → <b>drills<\/b> (oral)<\/td><td>15 min<\/td><\/tr>\n<tr><td>4<\/td><td>Negatives → <b>drills<\/b> (oral)<\/td><td>10 min<\/td><\/tr>\n<tr><td>5<\/td><td>Interrogatives → <b>drills<\/b> (oral)<\/td><td>10 min<\/td><\/tr>\n<tr><td>6<\/td><td>Atividade 1 · 3 options (Cool English)<\/td><td>10 min<\/td><\/tr>\n<tr><td>7<\/td><td>Self assessment + feedback<\/td><td>10 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"greet\">👋 Slide 2 · Greetings<\/h2>\n<p>Iniciar revisão relembrando os greetings e apresentações.<\/p>\n\n<h2 id=\"act\">🔁 Slide 3 · Ações e terceira pessoa<\/h2>\n<p>Relembrar as ações vistas até aqui e regra da terceira pessoa, depois aplicar drills.<\/p>\n<ol class=\"small\">\n<li>Eu como pão no café da manhã \\ torrada \\ cereal<\/li>\n<li>Você come arroz no almoço \\ macarrão \\ carne<\/li>\n<li>Eu bebo suco no jantar \\ limonada \\ refri<\/li>\n<li>Ela bebe cerveja \\ café \\ chá<\/li>\n<li>Eu moro na Itália \\ Argentina \\ México<\/li>\n<li>Ele mora na Alemanha \\ Japão \\ China<\/li>\n<li>Ela trabalha com animais \\ comida \\ beleza<\/li>\n<li>Eu trabalho com tecnologia \\ pessoas \\ plantas<\/li>\n<li>Nós jogamos futebol \\ volei \\ basquete<\/li>\n<li>Eu faço natação \\ surf \\ corrida<\/li>\n<li>Eu faço yoga \\ karatê \\ ginástica<\/li>\n<li>Você tem dois irmãos \\ irmãs \\ primos<\/li>\n<li>Ela tem uma sogra \\ cunhado \\ padrasto<\/li>\n<li>Ele tem 3 gatos \\ cachorros \\ coelhos<\/li>\n<li>Ela tem uma cobra \\ pássaro \\ porquinho da índia<\/li>\n<\/ol>\n\n<h2 id=\"neg\">➖ Slide 4 · Negatives<\/h2>\n<p>Relembrar estrutura de frases negativas e aplicar drills<\/p>\n<p><b>Change into negatives:<\/b><\/p>\n<ol class=\"small\">\n<li>I have cats<\/li>\n<li>She works with food<\/li>\n<li>He lives in Italy<\/li>\n<li>They have 2 children<\/li>\n<li>You eat pasta<\/li>\n<li>They drink juice<\/li>\n<li>They play soccer<\/li>\n<li>I do yoga<\/li>\n<li>He goes swimming<\/li>\n<li>We live in Portugal<\/li>\n<\/ol>\n\n<h2 id=\"int\">❓ Slide 5 · Interrogatives<\/h2>\n<p>Relembrar estrutura interrogativa e aplicar drills<\/p>\n<p><b>Change into interrogatives:<\/b><\/p>\n<ol class=\"small\">\n<li>They swim every day<\/li>\n<li>My brother drinks milk<\/li>\n<li>They live in Japan<\/li>\n<li>She has a stepfather<\/li>\n<li>We play basketball<\/li>\n<li>He eats noodles<\/li>\n<li>They have birds<\/li>\n<li>We work in Australia<\/li>\n<li>She works with children<\/li>\n<li>I eat bread and ham<\/li>\n<\/ol>\n\n<h2 id=\"atv\">🎯 Slide 6 · Atividade 1<\/h2>\n<p>Aplicar atividade 1 - cool english<\/p>\n<div class=\"tip\">💡 Recriada da atividade <b>3 options<\/b> (Simple Present · Cool English). Em cada tela aparece uma forma (com borda dourada); o aluno diz as outras duas em voz alta e você clica no quadro para revelar. O 🔊 só toca quando você clica nele. As frases foram adaptadas para usar só o vocabulário do bloco 1.<\/div>\n\n<h2 id=\"fim\">✅ Slide 7 · Self assessment<\/h2>\n<p>Finalizar review com self assessment e feedback.<\/p>\n<div class=\"tip\">💡 Clique em cada frase para marcar o que o aluno sente que já consegue fazer.<\/div>";

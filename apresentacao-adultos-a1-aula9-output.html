@@ -389,8 +389,9 @@ build();
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js?v=4"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -484,7 +485,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · Lesson 9 · Output<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · interrogatives, negatives, conversation<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#int\">Interrogatives<\/a> · <a href=\"#neg\">Negatives<\/a> · <a href=\"#game\">Do you game<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>Consolidar a forma interrogativa e negativa com do / does e praticar a conversação com perguntas e respostas curtas.<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2<\/td><td>Fill in the gaps (do / does) → <b>drills<\/b> interrogativas (oral)<\/td><td>20 min<\/td><\/tr>\n<tr><td>—<\/td><td>Estrutura negativa → <b>drills<\/b> (oral)<\/td><td>15 min<\/td><\/tr>\n<tr><td>3<\/td><td>Do you…? question game (Cool English)<\/td><td>20 min<\/td><\/tr>\n<tr><td>4<\/td><td>Resumo e feedback<\/td><td>3 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"int\">❓ Slide 2 · Interrogatives<\/h2>\n<p>Iniciar aula relembrando estrutura interrogativa e aplicar exercícios fill in the gaps. Drills para relembrar conteúdo.<\/p>\n<table><tr><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><th>5<\/th><th>6<\/th><th>7<\/th><th>8<\/th><th>9<\/th><th>10<\/th><\/tr>\n<tr><td>Do<\/td><td>Does<\/td><td>Do<\/td><td>Does<\/td><td>Do<\/td><td>Do<\/td><td>Does<\/td><td>Do<\/td><td>Do<\/td><td>Does<\/td><\/tr><\/table>\n<p><b>Drills: Change into interrogatives:<\/b><\/p>\n<ol class=\"small\">\n<li>They swim every day<\/li>\n<li>My brother drinks milk<\/li>\n<li>You live in Greece<\/li>\n<li>He works in Australia<\/li>\n<li>They have 3 cats<\/li>\n<li>We play golf<\/li>\n<li>I don’t play tennis<\/li>\n<li>She doesn’t eat beans<\/li>\n<li>We don’t drink tea<\/li>\n<li>She doesn’t have children<\/li>\n<\/ol>\n\n<h2 id=\"neg\">🚫 Negatives<\/h2>\n<p>Relembrar estrutura negativa e drills para relembrar conteúdo<\/p>\n<p><b>Drills: Change into negatives:<\/b><\/p>\n<ol class=\"small\">\n<li>I eat soup for dinner<\/li>\n<li>You live in France<\/li>\n<li>We play soccer<\/li>\n<li>Do you have dogs?<\/li>\n<li>Does she have a son?<\/li>\n<li>I live with my husband<\/li>\n<li>They have birds<\/li>\n<li>Does he play voleyball?<\/li>\n<li>Does she work with children?<\/li>\n<li>They live in Brazil<\/li>\n<\/ol>\n\n<h2 id=\"game\">🎲 Slide 3 · Do you…? question game<\/h2>\n<p>Finalizar a aula com jogo do cool english que pratica a conversação com perguntas e respostas.<\/p>\n<ol class=\"small\">\n<li>O aluno (ou o time) escolhe uma foto e faz uma pergunta com <i>Do you…?<\/i> ou <i>Does he/she…?<\/i>; o outro responde com a resposta curta (<i>Yes, I do / No, she doesn't<\/i>).<\/li>\n<li>Se precisar, clique na foto para mostrar o verbo (o 🔊 toca a pronúncia só se você clicar). Segundo clique marca a foto como usada; terceiro clique volta ao normal.<\/li>\n<li>Use os botões + e − para marcar os pontos dos times. <b>↺ Reset<\/b> zera tudo.<\/li>\n<\/ol>\n<div class=\"tip\">💜 Para fechar, pergunte se ficou alguma dúvida e dê um feedback curto sobre o desempenho do aluno.<\/div>";

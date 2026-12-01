@@ -584,8 +584,9 @@ teams(); grid();
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js?v=4"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -679,7 +680,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · Output frequency<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · adverbs of frequency, how often?, weekly frequency<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#p1\">1 Revisão<\/a> · <a href=\"#p2\">2 Weekly frequency<\/a> · <a href=\"#p3\">3 Exercises<\/a> · <a href=\"#p4\">4 Jogo<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>Output frequency<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2–3<\/td><td>Revisão: frequency e how often?<\/td><td>7 min<\/td><\/tr>\n<tr><td>4<\/td><td>Weekly frequency → <b>drills<\/b> (oral)<\/td><td>13 min<\/td><\/tr>\n<tr><td>5–8<\/td><td>Exercises: word order, multiple choice, my routine, correct the mistakes<\/td><td>30 min<\/td><\/tr>\n<tr><td>9<\/td><td>Jogo How often do you…? (caso sobre tempo)<\/td><td>10 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"p1\">🔁 Passo 1 · Slides 2–3 · Revisão<\/h2>\n<p>Iniciar aula relembrando o conteúdo anterior<\/p>\n\n<h2 id=\"p2\">📅 Passo 2 · Slide 4 · Weekly frequency<\/h2>\n<p>e explicando sobre a frequência semanal. Fazer leitura do vocabulário e drills para fixação.<\/p>\n<div class=\"tip\">💡 Os quadradinhos mostram os dias da semana em que a ação acontece (once a week = 1 dia, every other day = dia sim, dia não).<\/div>\n<p><b>Drills:<\/b><\/p>\n<ol class=\"small\">\n<li>Com que frequência você se exercita? \\ vai para a academia \\ passeia com o cachorro<\/li>\n<li>Com que frequência ela cozinha? \\ lê \\ assiste tv<\/li>\n<li>Nós jogamos futebol 1x na semana \\ 2x \\ 4x<\/li>\n<li>Ela raramente bebe café \\ frequentemente \\ geralmente<\/li>\n<li>Ele come massa todos os dias \\ dia sim, dia não \\ 3x na semana<\/li>\n<li>Eu sempre leio no final de semana \\ pedalo \\ corro<\/li>\n<\/ol>\n\n<h2 id=\"p3\">✏️ Passo 3 · Slides 5–8 · Exercises<\/h2>\n<p>Aplicar exercícios de fixação do Cool english<\/p>\n<ol class=\"small\">\n<li>word order<\/li>\n<li>multiple choice<\/li>\n<li>my routine<\/li>\n<li>correct the mistakes<\/li>\n<\/ol>\n<div class=\"tip\">💡 Recriados do Cool English (Adverbs of Frequency). Ficaram de fora os itens com estruturas que os alunos ainda não viram (verb to be + advérbio, can, would, present continuous, horários); alguns foram adaptados (ex.: \"at seven am\" → \"early\", \"before 10pm\" → \"early\", \"before leaving the house\" → \"in the morning\"). Expressões novas (get stuck in traffic, snack too much, spear…) foram mantidas: o vocabulário novo aparece de forma implícita. Advérbios novos como normally, occasionally, hardly ever e frequently foram mantidos de propósito.<br><br>\n<b>Word order (slide 5)<\/b> e <b>multiple choice (slide 6)<\/b>: respostas uma por uma com <b>Próxima resposta<\/b> ou clicando no item.<br>\n<b>My routine (slide 7)<\/b>: clique na lacuna para escolher o advérbio que o aluno disser (always → usually → often → sometimes → rarely → never).<br>\n<b>Correct the mistakes (slide 8)<\/b>: tabuleiro com placar de 2 times (dá para renomear). Clique no número, o aluno corrige a frase, clique em <b>Mostrar correção<\/b> e dê o ponto.<\/div>\n\n<h2 id=\"p4\">🎲 Passo 4 · Slide 9 · Jogo<\/h2>\n<p>Caso sobre tempo, finalizar aula com competição no baamboozle.<\/p>\n<div class=\"tip\">💡 Recriado do Baamboozle (How Often Do You…?). Um aluno escolhe um número e tenta adivinhar com que frequência o colega (ou a professora) faz aquilo; quem responde diz a frase completa (I often eat chocolate). Acertou o palpite, ganha o ponto. Ficaram de fora só as perguntas com horários (before 11pm, before 6am).<\/div>";

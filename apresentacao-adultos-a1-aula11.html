@@ -415,8 +415,9 @@ body.presenting .exit-presenting{display:flex}
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js?v=4"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -510,7 +511,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · Lesson 11 · Talking about routine<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · routine verbs, daily periods<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#warm\">Warm-up<\/a> · <a href=\"#voc\">Vocabulary<\/a> · <a href=\"#drills\">Drills<\/a> · <a href=\"#pr\">Exercícios<\/a> · <a href=\"#txt\">Texto<\/a> · <a href=\"#talk\">Perguntas<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>Talking about routine<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2<\/td><td>Warm-up: perguntas<\/td><td>5 min<\/td><\/tr>\n<tr><td>3–5<\/td><td>Routine vocabulary (leitura)<\/td><td>12 min<\/td><\/tr>\n<tr><td>6<\/td><td>Daily periods<\/td><td>5 min<\/td><\/tr>\n<tr><td>7<\/td><td>Exercício com imagens → <b>drills<\/b> (oral)<\/td><td>18 min<\/td><\/tr>\n<tr><td>8<\/td><td>Fill in the gaps<\/td><td>10 min<\/td><\/tr>\n<tr><td>9<\/td><td>Texto: Mia's routine<\/td><td>7 min<\/td><\/tr>\n<tr><td>10<\/td><td>Perguntas de interpretação + sobre a rotina do aluno<\/td><td>10 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"warm\">💬 Slide 2 · Warm-up<\/h2>\n<p>Iniciar aula com perguntas:<\/p>\n<ol class=\"small\">\n<li>Do you have a routine?<\/li>\n<li>Do you like it?<\/li>\n<\/ol>\n\n<h2 id=\"voc\">📖 Slides 3–6 · Routine vocabulary<\/h2>\n<p>Fazer a leitura do vocabulário e explicar como falamos da nossa rotina dividindo por períodos do dia. Aplicar exercício com imagens para fixar conteúdo e drills<\/p>\n<div class=\"tip\">💡 O vocabulário está dividido em 3 slides de 9 expressões, na ordem do dia. Cada item tem 🔊.<\/div>\n\n<h2 id=\"drills\">🔁 Drills<\/h2>\n<ol class=\"small\">\n<li>Eu tomo banho de manhã \\ escovo os dentes \\ penteio o cabelo<\/li>\n<li>Eu vou ao trabalho de tarde \\ almoço \\ vou pra casa<\/li>\n<li>Você janta com seus amigos \\ pais \\ primos<\/li>\n<li>Ela cozinha a noite \\ passeia com o cachorro \\ lava a louça<\/li>\n<li>Eles fazem compras \\ tomam banho \\ se vestem<\/li>\n<li>Eu não cozinho \\ ela \\ ele<\/li>\n<li>Você toma banho a noite? \\ de manhã? \\ de tarde?<\/li>\n<li>Nós não passeamos com o cachorro de tarde \\ ela \\ você<\/li>\n<\/ol>\n<p><b>Change into negatives:<\/b><\/p>\n<ol class=\"small\">\n<li>I wake up early<\/li>\n<li>They go to work in the morning<\/li>\n<li>She cooks every day<\/li>\n<li>I have dinner with my family<\/li>\n<li>She goes to the gym in the morning<\/li>\n<li>We read every day<\/li>\n<li>He walks the dog in the afternoon<\/li>\n<li>You do the dishes<\/li>\n<\/ol>\n<p><b>Change into interrogatives:<\/b><\/p>\n<ol class=\"small\">\n<li>I cook dinner<\/li>\n<li>She goes to work<\/li>\n<li>They read books<\/li>\n<li>You brush your teeth<\/li>\n<li>They don’t go to school<\/li>\n<li>She doesn’t have breakfast<\/li>\n<li>I don’t get up early<\/li>\n<li>He doesn’t buy groceries<\/li>\n<\/ol>\n\n<h2 id=\"pr\">✏️ Slides 7–8 · Exercícios<\/h2>\n<p>Aplicar exercício fill in the gaps e finalizar a aula com texto.<\/p>\n<div class=\"tip\">💡 No slide 7, o item 1 é o exemplo. As fotos são de banco público de imagens. Respostas (slide 7): wakes up · takes · eats · does · plays · watches · reads · listens · cooks. Respostas (slide 8): play · eats · reads · do · studies · drinks · walk · watch · get up · sleep · works · takes. Corrija com <b>Próxima resposta<\/b> ou clicando direto na frase.<\/div>\n\n<h2 id=\"txt\">📚 Slides 9–10 · Texto e perguntas<\/h2>\n<div class=\"tip\">💜 Sempre pedir para aluno falar sobre a sua própria rotina para estimular a criação de frases de forma mais livre.<\/div>\n\n<h2 id=\"talk\">💬 Slide 10 · Perguntas<\/h2>\n<div class=\"tip\">💡 <b>About Mia:<\/b> perguntas de interpretação do texto; revele as respostas uma por uma com <b>Próxima resposta<\/b> ou clicando na pergunta. <b>About you:<\/b> perguntas para o aluno falar da própria rotina; incentive respostas completas (I wake up…, In the morning I…) e devolva a pergunta na terceira pessoa (What does she do in the morning?) quando a aula for em dupla.<\/div>";

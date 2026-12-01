@@ -457,8 +457,9 @@ body.presenting .exit-presenting{display:flex}
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js?v=4"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -552,7 +553,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · My workout schedule<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · body parts, frequency, how often?<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#p1\">1 Warm-up<\/a> · <a href=\"#p2\">2 Body parts<\/a> · <a href=\"#p3\">3 Video<\/a> · <a href=\"#p4\">4 Frequency<\/a> · <a href=\"#p5\">5 How often?<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>My workout schedule<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2<\/td><td>Warm-up: perguntas<\/td><td>5 min<\/td><\/tr>\n<tr><td>3–4<\/td><td>Body parts + exercício (upper / lower body)<\/td><td>10 min<\/td><\/tr>\n<tr><td>5–7<\/td><td>Vídeo + quadro, perguntas e o schedule do aluno<\/td><td>15 min<\/td><\/tr>\n<tr><td>8–9<\/td><td>Frequency + rewrite the sentences → <b>drills<\/b> (oral)<\/td><td>18 min<\/td><\/tr>\n<tr><td>10–11<\/td><td>How often? + let's practice<\/td><td>12 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"p1\">💬 Passo 1 · Slide 2 · Warm-up<\/h2>\n<p>Iniciar aula com perguntas:<\/p>\n<ol class=\"small\">\n<li>What do you do to exercise?<\/li>\n<li>Do you have a favorite sport?<\/li>\n<\/ol>\n\n<h2 id=\"p2\">💪 Passo 2 · Slides 3–4 · Vocabulary - body parts<\/h2>\n<p>Apresentar o vocabulário e aplicar exercícios para fixação.<\/p>\n<div class=\"tip\">💡 Slide 4 (recriado do Wordwall): clique na palavra e depois no grupo. Verde = certo, rosa = errado; clique na palavra de novo para devolvê-la ao banco. Upper body: abs, shoulders, back, chest, arms · Lower body: legs, glutes.<\/div>\n\n<h2 id=\"p3\">🎬 Passo 3 · Slides 5–7 · Video<\/h2>\n<p>Pedir para alunos assistirem o video e completarem o quadro com o schedule de treinos. Depois da correção feita oralmente, ler e responder as perguntas com eles de forma oral, e pedir para eles escreverem sobre sua própria rotina de treinos.<\/p>\n<p><b>Answer key video:<\/b> legs \\ shoulders \\ back \\ legs \\ chest \\ arms \\ cardio<\/p>\n<div class=\"tip\">💡 O vídeo está embutido no slide 5 (precisa de internet; se não carregar, use <b>Abrir no YouTube<\/b>). Corrija o quadro com <b>Próxima resposta<\/b> ou clicando na lacuna. Slide 6: perguntas orais. Slide 7: clique na coluna Exercise e digite o treino que o aluno disser para cada dia.<\/div>\n\n<h2 id=\"p4\">📊 Passo 4 · Slides 8–9 · Frequency<\/h2>\n<p>Explicar o ponto gramatical e aplicar o exercício para trabalhar a estrutura da frase, depois, drills para fixar.<\/p>\n<div class=\"tip\">💡 Slide 9: respostas uma por uma (I usually get up after 9am · We rarely go to the cinema · She doesn't often listen to pop music · I rarely go to the gym on weekends · They don't always go to work at 7am).<\/div>\n<p><b>Drills:<\/b><\/p>\n<ol class=\"small\">\n<li>Eu sempre passeio com o cachorro \\ geralmente \\ às vezes<\/li>\n<li>Ele nunca faz compras \\ raramente \\ frequentemente<\/li>\n<li>Ela às vezes vai para a academia no sábado \\ sexta \\ domingo<\/li>\n<li>Eu sempre cozinho no final de semana \\ quarta \\ segunda<\/li>\n<\/ol>\n\n<h2 id=\"p5\">❓ Passo 5 · Slides 10–11 · How often?<\/h2>\n<p>Ensinar o uso da estrutura e finalizar a aula com o exercício de perguntas e respostas para praticar.<\/p>\n<div class=\"tip\">💡 Slide 11: clique na célula (Self / Friend) para escolher a frequência: always → usually → often → sometimes → rarely → never. Em aula individual, a coluna Friend pode ser alguém da família do aluno (How often does your sister…?).<\/div>";
