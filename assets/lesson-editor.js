@@ -230,28 +230,76 @@
       fileInput.addEventListener('change', function () {
         var file = fileInput.files && fileInput.files[0];
         if (!file) return;
-        toast('Enviando imagem...');
-        var path = slug + '/' + Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9.\-_]/g, '_');
-        sb.storage.from(BUCKET).upload(path, file, { upsert: false }).then(function (res) {
-          if (res.error) { toast('Erro ao enviar imagem: ' + res.error.message); return; }
-          var pub = sb.storage.from(BUCKET).getPublicUrl(path);
-          var url = pub && pub.data && pub.data.publicUrl;
-          if (!url) { toast('Erro ao enviar imagem.'); return; }
-          var cur = currentSlide();
-          if (!cur) return;
-          var host = cur.querySelector('.wrap') || cur;
-          var img = document.createElement('img');
-          img.src = url;
-          img.style.display = 'block';
-          img.style.width = '100%';
-          img.style.maxWidth = '560px';
-          img.style.height = 'auto';
-          img.style.borderRadius = '12px';
-          img.style.margin = '12px auto';
-          host.appendChild(img);
-          toast('Imagem inserida. Clique em Salvar para guardar.');
-        }).catch(function () { toast('Erro ao enviar imagem.'); });
+        toast('Preparando imagem...');
+        toJpegBlob(file).then(function (blob) {
+          toast('Enviando imagem...');
+          var path = slug + '/' + Date.now() + '-img.jpg';
+          return sb.storage.from(BUCKET).upload(path, blob, { upsert: false, contentType: 'image/jpeg' }).then(function (res) {
+            if (res.error) { toast('Erro ao enviar imagem: ' + res.error.message); return; }
+            var pub = sb.storage.from(BUCKET).getPublicUrl(path);
+            var url = pub && pub.data && pub.data.publicUrl;
+            if (!url) { toast('Erro ao enviar imagem.'); return; }
+            var cur = currentSlide();
+            if (!cur) return;
+            var host = cur.querySelector('.wrap') || cur;
+            var img = document.createElement('img');
+            img.src = url;
+            img.style.display = 'block';
+            img.style.width = '100%';
+            img.style.maxWidth = '560px';
+            img.style.height = 'auto';
+            img.style.borderRadius = '12px';
+            img.style.margin = '12px auto';
+            host.appendChild(img);
+            toast('Imagem inserida. Clique em Salvar para guardar.');
+          });
+        }).catch(function () {
+          toast('Não consegui ler essa foto. Tente outra imagem (ou tire a foto de novo).');
+        });
       });
+
+      // Fotos do iPhone/iPad costumam vir em HEIC, que muitos navegadores
+      // não exibem direto em <img>. Decodifica (o mesmo decoder que o
+      // Safari usa pra abrir a foto) e redesenha como JPEG, formato que
+      // qualquer navegador exibe.
+      function toJpegBlob(file) {
+        return decodeToDrawable(file).then(function (drawable) {
+          var w = drawable.width || drawable.naturalWidth;
+          var h = drawable.height || drawable.naturalHeight;
+          var MAX = 1600;
+          if (w > MAX || h > MAX) {
+            var scale = Math.min(MAX / w, MAX / h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(drawable, 0, 0, w, h);
+          return new Promise(function (resolve, reject) {
+            canvas.toBlob(function (blob) {
+              if (blob) resolve(blob); else reject(new Error('toBlob failed'));
+            }, 'image/jpeg', 0.85);
+          });
+        });
+      }
+
+      function decodeToDrawable(file) {
+        if (window.createImageBitmap) {
+          return window.createImageBitmap(file).catch(function () { return decodeViaImgTag(file); });
+        }
+        return decodeViaImgTag(file);
+      }
+
+      function decodeViaImgTag(file) {
+        return new Promise(function (resolve, reject) {
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+          img.onerror = function (e) { URL.revokeObjectURL(url); reject(e); };
+          img.src = url;
+        });
+      }
 
       toolbar.querySelector('.le-save').addEventListener('click', function () {
         var stage = document.getElementById('stage');
