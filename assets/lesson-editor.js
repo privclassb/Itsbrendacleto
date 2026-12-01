@@ -72,7 +72,11 @@
       + 'body.le-editing .slide.on{outline:2px dashed rgba(60,133,128,.65);outline-offset:6px}'
       + 'body.le-editing .slide.on[contenteditable="true"]{cursor:text}'
       + '.le-imginput{display:none}'
-      + '#editBtn{display:none}';
+      + '#editBtn{display:none}'
+      + '.le-img-wrap{position:absolute}'
+      + 'body.le-editing .le-img-wrap{outline:2px dashed rgba(60,133,128,.6);outline-offset:3px;cursor:move;touch-action:none}'
+      + '.le-img-resize{display:none;position:absolute;right:-9px;bottom:-9px;width:20px;height:20px;border-radius:50%;background:#3C8580;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}'
+      + 'body.le-editing .le-img-resize{display:block;cursor:nwse-resize;touch-action:none}';
     var st = document.createElement('style');
     st.id = 'le-style';
     st.textContent = css;
@@ -168,12 +172,124 @@
       function rebuild(focusIndex) {
         if (window.__lessonNav && window.__lessonNav.rebuild) window.__lessonNav.rebuild(focusIndex);
         setEditable(editing);
+        wireAllImages();
+      }
+
+      function clampPct(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      // Deixa a imagem arrastável (mover) e com uma alcinha no canto pra
+      // redimensionar, só funciona de verdade enquanto `editing` é true.
+      function makeImageInteractive(wrap, handle) {
+        if (wrap._leWired) return;
+        wrap._leWired = true;
+
+        wrap.addEventListener('pointerdown', function (e) {
+          if (!editing || e.target === handle) return;
+          e.preventDefault();
+          var slide = wrap.closest('.slide');
+          if (!slide) return;
+          var slideRect = slide.getBoundingClientRect();
+          var startRect = wrap.getBoundingClientRect();
+          var startLeftPx = startRect.left - slideRect.left;
+          var startTopPx = startRect.top - slideRect.top;
+          var startX = e.clientX, startY = e.clientY;
+          try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+          function onMove(ev) {
+            var dx = ev.clientX - startX, dy = ev.clientY - startY;
+            wrap.style.left = clampPct((startLeftPx + dx) / slideRect.width * 100, -20, 110) + '%';
+            wrap.style.top = clampPct((startTopPx + dy) / slideRect.height * 100, -20, 110) + '%';
+          }
+          function onUp() {
+            wrap.removeEventListener('pointermove', onMove);
+            wrap.removeEventListener('pointerup', onUp);
+          }
+          wrap.addEventListener('pointermove', onMove);
+          wrap.addEventListener('pointerup', onUp);
+        });
+
+        handle.addEventListener('pointerdown', function (e) {
+          if (!editing) return;
+          e.preventDefault();
+          e.stopPropagation();
+          var slide = wrap.closest('.slide');
+          if (!slide) return;
+          var slideRect = slide.getBoundingClientRect();
+          var startWidthPx = wrap.getBoundingClientRect().width;
+          var startX = e.clientX;
+          try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+          function onMove(ev) {
+            var dx = ev.clientX - startX;
+            var widthPct = Math.max(40, startWidthPx + dx) / slideRect.width * 100;
+            wrap.style.width = clampPct(widthPct, 6, 100) + '%';
+          }
+          function onUp() {
+            handle.removeEventListener('pointermove', onMove);
+            handle.removeEventListener('pointerup', onUp);
+          }
+          handle.addEventListener('pointermove', onMove);
+          handle.addEventListener('pointerup', onUp);
+        });
+      }
+
+      function makeImageWrap(url) {
+        var wrap = document.createElement('div');
+        wrap.className = 'le-img-wrap';
+        wrap.style.left = '28%';
+        wrap.style.top = '28%';
+        wrap.style.width = '44%';
+        var img = document.createElement('img');
+        img.src = url;
+        img.style.display = 'block';
+        img.style.width = '100%';
+        img.style.height = 'auto';
+        img.style.borderRadius = '12px';
+        var handle = document.createElement('span');
+        handle.className = 'le-img-resize';
+        wrap.appendChild(img);
+        wrap.appendChild(handle);
+        makeImageInteractive(wrap, handle);
+        return wrap;
+      }
+
+      // Imagens salvas antes desse recurso existir (ou coladas direto no
+      // slide por fora do fluxo normal) viram arrastáveis também, com uma
+      // posição/tamanho inicial razoável.
+      function wireAllImages() {
+        var stage = document.getElementById('stage');
+        if (!stage) return;
+        [].forEach.call(stage.querySelectorAll('img'), function (img) {
+          if (img.closest('.le-img-wrap')) return;
+          var host = img.parentNode;
+          if (!host) return;
+          var wrap = document.createElement('div');
+          wrap.className = 'le-img-wrap';
+          wrap.style.left = '28%';
+          wrap.style.top = '28%';
+          wrap.style.width = '44%';
+          host.insertBefore(wrap, img);
+          img.style.display = 'block';
+          img.style.width = '100%';
+          img.style.maxWidth = 'none';
+          img.style.margin = '0';
+          wrap.appendChild(img);
+          var handle = document.createElement('span');
+          handle.className = 'le-img-resize';
+          wrap.appendChild(handle);
+          makeImageInteractive(wrap, handle);
+        });
+        [].forEach.call(stage.querySelectorAll('.le-img-wrap'), function (wrap) {
+          var handle = wrap.querySelector('.le-img-resize');
+          if (handle) makeImageInteractive(wrap, handle);
+        });
       }
 
       editBtn.addEventListener('click', function () {
         editing = !editing;
         document.body.classList.toggle('le-editing', editing);
         setEditable(editing);
+        if (editing) wireAllImages();
         toast(editing ? 'Modo de edição ligado.' : 'Modo de edição desligado.');
       });
 
@@ -242,16 +358,8 @@
             var cur = currentSlide();
             if (!cur) return;
             var host = cur.querySelector('.wrap') || cur;
-            var img = document.createElement('img');
-            img.src = url;
-            img.style.display = 'block';
-            img.style.width = '100%';
-            img.style.maxWidth = '560px';
-            img.style.height = 'auto';
-            img.style.borderRadius = '12px';
-            img.style.margin = '12px auto';
-            host.appendChild(img);
-            toast('Imagem inserida. Clique em Salvar para guardar.');
+            host.appendChild(makeImageWrap(url));
+            toast('Imagem inserida — arraste pra mover, use a alcinha pra redimensionar.');
           });
         }).catch(function () {
           toast('Não consegui ler essa foto. Tente outra imagem (ou tire a foto de novo).');
@@ -307,6 +415,7 @@
         var clone = stage.cloneNode(true);
         [].forEach.call(clone.querySelectorAll('[contenteditable]'), function (el) { el.removeAttribute('contenteditable'); });
         [].forEach.call(clone.querySelectorAll('.slide'), function (el) { el.classList.remove('on'); });
+        [].forEach.call(clone.querySelectorAll('.le-img-resize'), function (el) { el.remove(); });
         toast('Salvando...');
         sb.from('lesson_overrides').upsert({
           lesson_slug: slug,
