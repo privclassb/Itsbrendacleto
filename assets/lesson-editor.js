@@ -242,9 +242,12 @@
           var host = cur.querySelector('.wrap') || cur;
           var img = document.createElement('img');
           img.src = url;
-          img.style.maxWidth = '100%';
+          img.style.display = 'block';
+          img.style.width = '100%';
+          img.style.maxWidth = '560px';
+          img.style.height = 'auto';
           img.style.borderRadius = '12px';
-          img.style.margin = '12px 0';
+          img.style.margin = '12px auto';
           host.appendChild(img);
           toast('Imagem inserida. Clique em Salvar para guardar.');
         }).catch(function () { toast('Erro ao enviar imagem.'); });
