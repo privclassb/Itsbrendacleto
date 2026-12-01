@@ -503,8 +503,9 @@ show();
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js?v=4"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -598,7 +599,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · Lesson 9 · Practice talking about family<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · family review, interrogatives (do / does)<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#warm\">Warm-up<\/a> · <a href=\"#neg\">Drills<\/a> · <a href=\"#int\">Interrogatives<\/a> · <a href=\"#fim\">Perguntas finais<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>Praticar o vocabulário de família e aprender a forma interrogativa com <i>do<\/i> e <i>does<\/i>.<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2<\/td><td>Warm-up: family labelled diagram<\/td><td>7 min<\/td><\/tr>\n<tr><td>3<\/td><td>Family review (Cool English) → <b>drills<\/b> (oral)<\/td><td>15 min<\/td><\/tr>\n<tr><td>4<\/td><td>Do / does<\/td><td>8 min<\/td><\/tr>\n<tr><td>5<\/td><td>Question formation → <b>drills<\/b> (oral)<\/td><td>20 min<\/td><\/tr>\n<tr><td>—<\/td><td>Perguntas e respostas (oral)<\/td><td>7 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"warm\">🌳 Slides 2–3 · Warm-up<\/h2>\n<p>Iniciar aula com warm up - simpson’s family tree e depois reforçar o vocabulário com exercício cool english. Drills para fixação<\/p>\n<ol class=\"small\">\n<li><b>Labelled diagram (slide 2):<\/b> a árvore é do ponto de vista do Leo (ME). O aluno diz onde vai cada palavra; toque na palavra e depois no lugar certo. Acerto fica verde; erro balança e volta.<\/li>\n<li><b>Family review (slide 3):<\/b> o aluno lê a frase e escolhe a palavra certa; você clica. Respostas: brother · grandfather · parents · nephew · cousin · uncle · mother-in-law · stepfather · half-sister.<\/li>\n<li>Na última pergunta (<b>half-sister<\/b>), explique a diferença: <i>half-sister<\/i> = mesma mãe ou mesmo pai; <i>stepsister<\/i> = filha do novo marido ou da nova esposa do seu pai ou da sua mãe.<\/li>\n<\/ol>\n\n<h2 id=\"neg\">🔁 Drills<\/h2>\n<ol class=\"small\">\n<li>Eu tenho um filho \\ filha \\ neto<\/li>\n<li>Ela tem duas primas \\ sobrinhas \\ netas<\/li>\n<li>Nós temos um gato \\ cachorro \\ coelho<\/li>\n<li>Ele tem cinco tios \\ sobrinhos \\ filhos<\/li>\n<li>Eu tenho um jabuti \\ papagaio \\ hamster<\/li>\n<li>Você tem uma sogra \\ sogro \\ cunhada<\/li>\n<\/ol>\n<p><b>Change into negatives:<\/b><\/p>\n<ol class=\"small\">\n<li>I have 3 cats<\/li>\n<li>They have 2 children<\/li>\n<li>She has siblings<\/li>\n<li>He has pets<\/li>\n<li>You eat seafood<\/li>\n<li>They drink coffee for breakfast<\/li>\n<li>She works with beauty<\/li>\n<li>He lives in Italy<\/li>\n<li>We work in Germany<\/li>\n<li>I eat pancakes<\/li>\n<\/ol>\n\n<h2 id=\"int\">❓ Slides 4–5 · Interrogatives sentences<\/h2>\n<p>Apresentar forma interrogativa e aplicar o exercício question formation para fixação. Após isso, drills.<\/p>\n<p><b>Drills: Change into interrogatives:<\/b><\/p>\n<ol class=\"small\">\n<li>They eat bread<\/li>\n<li>She drinks soda<\/li>\n<li>He lives in France<\/li>\n<li>They have children<\/li>\n<li>You have 2 brothers<\/li>\n<li>He has a cat<\/li>\n<li>She works with people<\/li>\n<li>We eat past<\/li>\n<li>I drink tea<\/li>\n<li>He eats pizza<\/li>\n<li>I play soccer<\/li>\n<li>She goes running<\/li>\n<li>You do yoga<\/li>\n<li>We play voleyball<\/li>\n<\/ol>\n\n<h2 id=\"fim\">💬 Perguntas e respostas<\/h2>\n<p>Finalizar aula com perguntas e respostas<\/p>\n<ol class=\"small\">\n<li>Do you have children?<\/li>\n<li>Do you have siblings?<\/li>\n<li>Do you play sports?<\/li>\n<li>What do you like to eat?<\/li>\n<li>Does your mother have pets?<\/li>\n<\/ol>";

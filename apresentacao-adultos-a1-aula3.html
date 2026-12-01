@@ -546,8 +546,9 @@ document.getElementById(&#x27;show&#x27;).onclick=function(){
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js?v=4"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -641,7 +642,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · Lesson 3 · Practice: introducing yourself<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · review, jobs, verb to be<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#warm\">Warm-up<\/a> · <a href=\"#greet\">Greetings<\/a> · <a href=\"#jobs\">Jobs<\/a> · <a href=\"#be\">Verb to be<\/a> · <a href=\"#tasks\">Tasks<\/a> · <a href=\"#fim\">Speaking<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>Revisar países, nacionalidades e greetings, apresentar as profissões e o verbo <i>to be<\/i> (para falar de profissões) e praticar toda a parte de introdução inicial.<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2<\/td><td>Warm-up: Spin the wheel (countries and nationalities)<\/td><td>7 min<\/td><\/tr>\n<tr><td>3<\/td><td>Match the greetings<\/td><td>5 min<\/td><\/tr>\n<tr><td>4–5<\/td><td>Jobs + match the pictures<\/td><td>12 min<\/td><\/tr>\n<tr><td>6–7<\/td><td>Verb to be + talking about jobs → <b>drills<\/b> (oral)<\/td><td>13 min<\/td><\/tr>\n<tr><td>8–9<\/td><td>Task 1 e Task 2<\/td><td>10 min<\/td><\/tr>\n<tr><td>10–11<\/td><td>Answer the questions + complete the dialogue<\/td><td>10 min<\/td><\/tr>\n<tr><td>12<\/td><td>Resumo e feedback<\/td><td>3 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"warm\">🌍 Slide 2 · Warm-up · countries and nationalities<\/h2>\n<p>Iniciar aula com warm up - countries and nationalities.<\/p>\n<ol class=\"small\">\n<li>Clique em <b>Spin<\/b> (ou no centro da roda). O aluno lê o país em voz alta.<\/li>\n<li>O aluno diz a nacionalidade. Depois, clique em <b>Show nationality<\/b> para conferir; o 🔊 ajuda na pronúncia.<\/li>\n<li>Se quiser, peça uma frase completa: <i>\"I'm from Brazil. I'm Brazilian.\"<\/i><\/li>\n<\/ol>\n\n<h2 id=\"greet\">👋 Slide 3 · Greetings<\/h2>\n<p>Relembrar greetings com exercício match the greetings. Depois, clique em <b>Answer key<\/b>.<\/p>\n<table><tr><th>9:00<\/th><th>14:00<\/th><th>20:00<\/th><\/tr><tr><td>Good morning<\/td><td>Good afternoon<\/td><td>Good evening<\/td><\/tr><\/table>\n<p>Outras formas de cumprimentar: Hi! · Hello! · What's up? · Nice to meet you!<\/p>\n\n<h2 id=\"jobs\">💼 Slides 4–5 · Jobs<\/h2>\n<p>Apresentar vocabulário e fixar com exercício associação de imagens - provavelmente a profissão do aluno não estará na listagem, mas é importante ensinar a ele como falar da sua profissão, escreva no chat e o faça repetir para trabalhar a pronúncia.<\/p>\n<table><tr><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><th>5<\/th><th>6<\/th><th>7<\/th><th>8<\/th><\/tr><tr><td>carpenter<\/td><td>pilot<\/td><td>doctor<\/td><td>waiter<\/td><td>nurse<\/td><td>chef<\/td><td>businessman<\/td><td>teacher<\/td><\/tr><\/table>\n\n<h2 id=\"be\">✏️ Slides 6–7 · Verb to be<\/h2>\n<p>Apresentar verb to be para uso somente de profissões e fixar com exercícios, após isso, drills para fixação.<\/p>\n<p><b>Drills (oral):<\/b><\/p>\n<ol class=\"small\">\n<li>Eu sou professora \\ empresária \\ garçonete<\/li>\n<li>Ela é médica \\ enfermeira \\ piloto<\/li>\n<li>Eles são pilotos \\ carpinteiros \\ garçom<\/li>\n<\/ol>\n\n<h2 id=\"tasks\">📝 Slides 8–9 · Tasks<\/h2>\n<table>\n<tr><th>#<\/th><th>Task 1 · Fix the mistakes<\/th><th>Task 2 · am / is / are<\/th><\/tr>\n<tr><td>1<\/td><td>I <b>am<\/b> Jonathan.<\/td><td>is<\/td><\/tr>\n<tr><td>2<\/td><td>He <b>is<\/b> not 6 years old.<\/td><td>are<\/td><\/tr>\n<tr><td>3<\/td><td>They <b>are<\/b> from the USA.<\/td><td>is<\/td><\/tr>\n<tr><td>4<\/td><td>We <b>are<\/b> 20 years old.<\/td><td>are<\/td><\/tr>\n<tr><td>5<\/td><td>She <b>is<\/b> not a dentist.<\/td><td>is<\/td><\/tr>\n<tr><td>6<\/td><td>It <b>is<\/b> raining.<\/td><td>am<\/td><\/tr>\n<\/table>\n\n<h2 id=\"fim\">🎤 Slides 10–11 · Speaking<\/h2>\n<p>Finalizar com answer the questions para praticar toda essa parte de introdução inicial e complete the dialogue.<\/p>\n<div class=\"tip\">💜 Para fechar, pergunte se ficou alguma dúvida e dê um feedback curto sobre o desempenho do aluno.<\/div>";

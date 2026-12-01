@@ -439,8 +439,9 @@ body.presenting .exit-presenting{display:flex}
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js?v=4"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -534,7 +535,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · Lesson 8 · Talking about family<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · family, pets, to have, status<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#warm\">Warm-up<\/a> · <a href=\"#voc\">Family vocab<\/a> · <a href=\"#have\">To have<\/a> · <a href=\"#status\">Status<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>O aluno aprende o vocabulário de família e pets, o verbo <i>to have<\/i> (have / has) e o vocabulário de estado civil.<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>—<\/td><td>Warm-up (pergunta, oral)<\/td><td>3 min<\/td><\/tr>\n<tr><td>2–4<\/td><td>Family vocab + pets<\/td><td>12 min<\/td><\/tr>\n<tr><td>5<\/td><td>The family tree<\/td><td>8 min<\/td><\/tr>\n<tr><td>6<\/td><td>To have → <b>drills<\/b> (oral)<\/td><td>15 min<\/td><\/tr>\n<tr><td>7–9<\/td><td>Status + exercícios<\/td><td>18 min<\/td><\/tr>\n<tr><td>10<\/td><td>Resumo e feedback<\/td><td>3 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"warm\">💬 Talking about family<\/h2>\n<p>Iniciar aula com pergunta:<\/p>\n<p><i>What do you think when you hear the word ‘family’?<\/i><\/p>\n\n<h2 id=\"voc\">👨‍👩‍👧 Slides 2–5 · Family vocab<\/h2>\n<p>Apresentar vocabulário e aplicar o exercício family tree para fixar.<\/p>\n<table><tr><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><th>5<\/th><th>6<\/th><\/tr><tr><td>mother<\/td><td>aunt<\/td><td>grandson<\/td><td>grandmother<\/td><td>cousin<\/td><td>father<\/td><\/tr>\n<tr><th>7<\/th><th>8<\/th><th>9<\/th><th>10<\/th><th>11<\/th><th>12<\/th><\/tr><tr><td>nephew<\/td><td>niece<\/td><td>uncle<\/td><td>granddaughter<\/td><td>grandfather<\/td><td>brother<\/td><\/tr><\/table>\n\n<h2 id=\"have\">🏠 Slide 6 · To have<\/h2>\n<p>Apresentar o uso do verbo, explicar e aplicar drills para a fixação<\/p>\n<p><b>Drills:<\/b><\/p>\n<ol class=\"small\">\n<li>Eu tenho 2 irmãs \\ irmãos (masc.) \\ irmãos (geral)<\/li>\n<li>Ele tem 4 gatos \\ 8 \\ 12<\/li>\n<li>Ela tem 3 primos \\ tios \\ tias<\/li>\n<li>Você tem uma cunhada \\ cunhado \\ nora<\/li>\n<li>Nós temos 6 sobrinhos \\ sobrinhas \\ filhos (geral)<\/li>\n<li>Eles tem 2 coelhos \\ pássaros \\ cachorros<\/li>\n<\/ol>\n<p><b>Change into negatives:<\/b><\/p>\n<ol class=\"small\">\n<li>I have a daughter<\/li>\n<li>They have 3 dogs<\/li>\n<li>She has 2 brothers<\/li>\n<li>He has 4 nephews<\/li>\n<li>You have a stepson<\/li>\n<li>We have a stepsister<\/li>\n<\/ol>\n\n<h2 id=\"status\">💍 Slides 7–9 · Status<\/h2>\n<p>Apresentar vocabulário e aplicar exercícios.<\/p>\n<table>\n<tr><th>Match<\/th><td>1 Engaged → c<\/td><td>2 Single → d<\/td><td>3 Married → a<\/td><td>4 Break up → e<\/td><td>5 Divorced → b<\/td><\/tr>\n<tr><th>Complete<\/th><td>Tony: divorced<\/td><td>Janet: single<\/td><td>Joe: engaged<\/td><td>Amy: break up<\/td><td><\/td><\/tr>\n<\/table>\n<div class=\"tip\">💜 Para fechar, pergunte se ficou alguma dúvida e dê um feedback curto sobre o desempenho do aluno.<\/div>";

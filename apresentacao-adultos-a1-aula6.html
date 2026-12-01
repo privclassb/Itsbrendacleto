@@ -433,8 +433,9 @@ body.presenting .exit-presenting{display:flex}
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js?v=4"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -528,7 +529,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · Lesson 6 · Talking about sports<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · sports and activities, to play, to go, to do<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#warm\">Warm-up<\/a> · <a href=\"#voc\">Sports<\/a> · <a href=\"#play\">To play<\/a> · <a href=\"#go\">To go<\/a> · <a href=\"#do\">To do<\/a> · <a href=\"#ex\">Exercícios<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>O aluno aprende o vocabulário de esportes e atividades e quando usar <i>play<\/i>, <i>go<\/i> e <i>do<\/i>, incluindo a terceira pessoa (plays, goes, does).<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>—<\/td><td>Warm-up (perguntas, oral)<\/td><td>3 min<\/td><\/tr>\n<tr><td>2–3<\/td><td>Sports and activities + associação<\/td><td>10 min<\/td><\/tr>\n<tr><td>4<\/td><td>To play → <b>drills<\/b> (oral)<\/td><td>7 min<\/td><\/tr>\n<tr><td>5<\/td><td>To go → <b>drills<\/b> (oral)<\/td><td>7 min<\/td><\/tr>\n<tr><td>6<\/td><td>To do → <b>drills<\/b> (oral)<\/td><td>7 min<\/td><\/tr>\n<tr><td>7<\/td><td>Go, play or do? (imagem explicativa)<\/td><td>5 min<\/td><\/tr>\n<tr><td>8–10<\/td><td>Exercícios<\/td><td>18 min<\/td><\/tr>\n<tr><td>11<\/td><td>Resumo, dúvidas e feedback<\/td><td>3 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"warm\">💬 Talking about sports<\/h2>\n<p>Iniciar aula com perguntas de warm up<\/p>\n<ol class=\"small\">\n<li>Do you like sports?<\/li>\n<li>Do you have a favorite sport?<\/li>\n<\/ol>\n\n<h2 id=\"voc\">⚽ Slides 2–3 · Sports and activities<\/h2>\n<p>Apresentar vocabulário e aplicar atividade de associação para fixar.<\/p>\n<table><tr><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><th>5<\/th><th>6<\/th><\/tr><tr><td>surfing<\/td><td>basketball<\/td><td>hockey<\/td><td>skiing<\/td><td>gymnastics<\/td><td>volleyball<\/td><\/tr>\n<tr><th>7<\/th><th>8<\/th><th>9<\/th><th>10<\/th><th>11<\/th><th>12<\/th><\/tr><tr><td>tennis<\/td><td>skating<\/td><td>swimming<\/td><td>karate<\/td><td>yoga<\/td><td>soccer<\/td><\/tr><\/table>\n\n<h2 id=\"play\">🏀 Slide 4 · To play<\/h2>\n<p>Explicar o uso do verbo com o vocabulário de esportes e aplicar drills para a fixação<\/p>\n<p><b>Drills:<\/b><\/p>\n<ol class=\"small\">\n<li>Eu jogo futebol \\ basquete \\ tênis<\/li>\n<li>Ele joga hockey \\ volei \\ futebol americano<\/li>\n<li>Você joga basquete \\ nós \\ ela<\/li>\n<li>Eles jogam futebol \\ ela \\ eu<\/li>\n<\/ol>\n\n<h2 id=\"go\">🏃 Slide 5 · To go<\/h2>\n<p>Explicar o uso com esse vocabulário e drills para fixação<\/p>\n<p><b>Drills:<\/b><\/p>\n<ol class=\"small\">\n<li>Eu pratico natação \\ surf \\ patinação<\/li>\n<li>Ela pratica ciclismo \\ corrida \\ esqui<\/li>\n<li>Eles correm \\ nós \\ ela<\/li>\n<li>Ele esquia \\ ela \\ eu<\/li>\n<\/ol>\n\n<h2 id=\"do\">🧘 Slide 6 · To do<\/h2>\n<p>Explicar e drils<\/p>\n<p><b>Drills:<\/b><\/p>\n<ol class=\"small\">\n<li>Eu faço yoga \\ karatê \\ ginástica<\/li>\n<li>Ela faz yoga \\ ele \\ nós<\/li>\n<li>Eles fazem karatê \\ ela \\ eu<\/li>\n<li>Eu faço ginástica \\ você \\ eles<\/li>\n<\/ol>\n\n<h2 id=\"ex\">📝 Slides 7–10 · Imagem explicativa e exercícios<\/h2>\n<p>Depois dos drills, reforçar o uso de cada verbo com a imagem explicativa e aplicar os exercícios para melhor fixação do contexto geral.<\/p>\n<table>\n<tr><th>#<\/th><th>Practice 1<\/th><th>Practice 2<\/th><th>Practice 3<\/th><\/tr>\n<tr><td>1<\/td><td>go<\/td><td>c) go<\/td><td>plays<\/td><\/tr>\n<tr><td>2<\/td><td>play<\/td><td>a) play<\/td><td>does<\/td><\/tr>\n<tr><td>3<\/td><td>do<\/td><td>a) go<\/td><td>does<\/td><\/tr>\n<tr><td>4<\/td><td>go<\/td><td>a) does<\/td><td>plays<\/td><\/tr>\n<tr><td>5<\/td><td>do<\/td><td>a) plays<\/td><td>go<\/td><\/tr>\n<tr><td>6<\/td><td>do<\/td><td><\/td><td>go<\/td><\/tr>\n<tr><td>7<\/td><td>go<\/td><td><\/td><td>plays<\/td><\/tr>\n<tr><td>8<\/td><td>play<\/td><td><\/td><td>does<\/td><\/tr>\n<\/table>\n<div class=\"tip\">💜 Finalizar aula perguntando se ficou dúvidas e dar pequeno feedback.<\/div>";

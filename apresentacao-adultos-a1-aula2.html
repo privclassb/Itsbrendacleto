@@ -441,8 +441,9 @@ body.presenting .exit-presenting{display:flex}
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js?v=4"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -536,7 +537,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · Lesson 2 · Introducing yourself<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · how are you, numbers, age, countries &amp; nationalities<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#warm\">Warm-up<\/a> · <a href=\"#how\">How are you<\/a> · <a href=\"#num\">Numbers<\/a> · <a href=\"#age\">Age<\/a> · <a href=\"#ex38\">3.8<\/a> · <a href=\"#ctry\">Countries<\/a> · <a href=\"#from\">Where from<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>O aluno aprende a responder <i>How are you?<\/i>, os números, a dizer a idade, os países e as nacionalidades, e a dizer de onde é.<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>—<\/td><td>Warm-up: relembrar o alfabeto (oral)<\/td><td>5 min<\/td><\/tr>\n<tr><td>2<\/td><td>How are you?<\/td><td>5 min<\/td><\/tr>\n<tr><td>3–4<\/td><td>Numbers + pronúncia -teen x -ty<\/td><td>10 min<\/td><\/tr>\n<tr><td>5<\/td><td>How old are you? → <b>drills<\/b> (oral)<\/td><td>10 min<\/td><\/tr>\n<tr><td>6<\/td><td>Exercício 3.8 (áudio)<\/td><td>7 min<\/td><\/tr>\n<tr><td>7–8<\/td><td>Countries + nationalities<\/td><td>10 min<\/td><\/tr>\n<tr><td>9<\/td><td>Where are you from? → <b>drills<\/b> (oral)<\/td><td>10 min<\/td><\/tr>\n<tr><td>10<\/td><td>Resumo e feedback<\/td><td>3 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"warm\">🔤 Warm-up · alfabeto<\/h2>\n<p>Inicie a aula relembrando o alfabeto: peça para o aluno soletrar o nome completo, o nome de um familiar e o nome da cidade onde mora.<\/p>\n\n<h2 id=\"how\">😊 Slide 2 · How are you?<\/h2>\n<p>Apresente a pergunta que será feita <b>em todas as aulas<\/b> e as possibilidades de resposta. Ensine também <b>And you?<\/b> para devolver a pergunta.<\/p>\n<div class=\"tip\">💡 A partir de hoje, comece toda aula com <i>\"Hi! How are you?\"<\/i>.<\/div>\n\n<h2 id=\"num\">🔢 Slides 3–4 · Numbers<\/h2>\n<p>Apresente o vocabulário e pratique perguntando números aleatoriamente. Reforce a pronúncia (a diferença está na sílaba mais forte): em <b>13–19<\/b> a força fica no final (thir<b>TEEN<\/b>); em <b>30–90<\/b> a força fica no começo (<b>THIR<\/b>ty).<\/p>\n\n<h2 id=\"age\">🎂 Slide 5 · How old are you?<\/h2>\n<p>Apresente a estrutura de pergunta e resposta.<\/p>\n<div class=\"tip\">💡 Destaque que em inglês a idade usa o verbo <b>to be<\/b> (am / are), e não \"ter\": <b>I am 25<\/b> = eu <i>tenho<\/i> 25 anos.<\/div>\n<p><b>Drills (oral):<\/b><\/p>\n<ol class=\"small\">\n<li>How old are you? / quantos anos você tem?<\/li>\n<li>Eu tenho 25 anos / 20 / 19<\/li>\n<li>Você tem 30 anos / 46 / 52<\/li>\n<li>Eu tenho 16 anos / 14 / 18<\/li>\n<\/ol>\n\n<h2 id=\"ex38\">🎧 Slide 6 · Exercício 3.8<\/h2>\n<p>Aplique o exercício de áudio 3.8 do livro para fixação. Depois, clique em <b>Answer key<\/b>.<\/p>\n<table>\n<tr><th>#<\/th><td>1 Bobby<\/td><td>2 Carl<\/td><td>3 Lia<\/td><td>4 Sam<\/td><td>5 Molly<\/td><td>6 Justin<\/td><td>7 Ada<\/td><\/tr>\n<tr><th>✔<\/th><td>40<\/td><td>30<\/td><td>19<\/td><td>60<\/td><td>80<\/td><td>17<\/td><td>13<\/td><\/tr>\n<\/table>\n\n<h2 id=\"ctry\">🌍 Slides 7–8 · Countries and nationalities<\/h2>\n<p>Apresente o vocabulário. No slide 8, mostre os grupos de terminação (<b>-an/-ian<\/b>, <b>-ish<\/b>, <b>-ese<\/b> e as especiais: French, Greek, Swiss). Agrupar pela terminação ajuda o aluno a memorizar; as especiais precisam ser decoradas.<\/p>\n\n<h2 id=\"from\">📍 Slide 9 · Where are you from?<\/h2>\n<p>Apresente a pergunta e as duas formas de responder (<code>I'm from + país<\/code> / <code>I'm + nacionalidade<\/code>). Depois, aplique os drills.<\/p>\n<div class=\"tip\">💡 Lembre o aluno: países e nacionalidades sempre começam com <b>letra maiúscula<\/b> em inglês (<b>B<\/b>razil, <b>B<\/b>razilian).<\/div>\n<p><b>Drills (oral):<\/b><\/p>\n<ol class=\"small\">\n<li>Where are you from? / de onde vc é?<\/li>\n<li>Eu sou do Brasil / Alemanha / Itália<\/li>\n<li>Eu sou frances / polones / russo<\/li>\n<li>Eu sou do Japão / China / Coréia do sul<\/li>\n<li>Eu sou dos Estados Unidos / México / Argentina<\/li>\n<li>Eu sou italiano / britanico / espanhol<\/li>\n<li>Eu sou chines / japones / coreano<\/li>\n<li>Eu sou do Canadá / França / Espanha<\/li>\n<li>Eu sou da Russia / Polônia / Grécia<\/li>\n<li>Eu sou argentino / portugues / alemão<\/li>\n<\/ol>\n<div class=\"tip\">💜 Para fechar, pergunte se ficou alguma dúvida e dê um feedback curto sobre o desempenho do aluno.<\/div>";

@@ -416,8 +416,9 @@ body.presenting .exit-presenting{display:flex}
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js?v=4"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -511,7 +512,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · Lesson 12 · Output<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · routine review, days of the week, on · from… to<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#warm\">Warm-up<\/a> · <a href=\"#days\">Days of the week<\/a> · <a href=\"#drills\">Drills<\/a> · <a href=\"#atv\">Atividade 1<\/a> · <a href=\"#fim\">Fill in the gaps<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>Output<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2<\/td><td>Warm-up: vocabulário de rotina<\/td><td>7 min<\/td><\/tr>\n<tr><td>3–4<\/td><td>Days of the week · on · from… to<\/td><td>10 min<\/td><\/tr>\n<tr><td>5<\/td><td>Put the days in the correct order → <b>drills<\/b> (oral)<\/td><td>15 min<\/td><\/tr>\n<tr><td>6<\/td><td>Atividade 1 · short story<\/td><td>10 min<\/td><\/tr>\n<tr><td>7<\/td><td>Aluno fala sobre o domingo dele<\/td><td>8 min<\/td><\/tr>\n<tr><td>8<\/td><td>Fill in the gaps<\/td><td>10 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"warm\">☀️ Slide 2 · Warm-up<\/h2>\n<p>Iniciar aula com atividade relembrando o vocabulário de rotina.<\/p>\n<div class=\"tip\">💡 Clique numa atividade e depois na coluna (Morning, Afternoon, Evening, Night) em que o aluno disser que faz aquilo. Para devolver ao banco, clique de novo na atividade. Não há resposta certa: é a rotina do aluno, então peça frases completas (I take a shower in the morning).<\/div>\n\n<h2 id=\"days\">📅 Slides 3–5 · Days of the week<\/h2>\n<p>Apresentar o vocabulário e ensinar a estrutura com uso de on e a estrutura usando from\\to. Aplicar exercício put the days in the correct order e drills para fixação.<\/p>\n\n<h2 id=\"drills\">🔁 Drills<\/h2>\n<ol class=\"small\">\n<li>Eu lavo a louça às sextas \\ sábado \\ domingo<\/li>\n<li>Meu irmão joga bola às terças e quintas \\ segundas e quartas<\/li>\n<li>Eu trabalho de segunda à sexta \\ terça à sábado \\ segunda à quinta<\/li>\n<li>Ela passeia com o cachorro no final de semana \\ cozinha \\ faz compras<\/li>\n<li>Eles não vão para a academia aos sábados \\ domingo \\ segunda<\/li>\n<li>Ele não trabalha final de semana \\ quinta \\ terça<\/li>\n<li>Você vai para a academia na terça? \\ domingo \\ quarta<\/li>\n<li>Ela lê no final de semana? \\ cozinha \\ trabalha<\/li>\n<\/ol>\n\n<h2 id=\"atv\">📖 Slides 6–7 · Atividade 1<\/h2>\n<p>Aplicar atividade 1 - short story - cool english<\/p>\n<p>pedir para aluno falar sobre o domingo dele para promover a fala independente.<\/p>\n<div class=\"tip\">💡 Recriada da atividade <b>Short Story<\/b> (Simple Present · Cool English). O aluno lê e coloca o verbo na forma certa; clique na lacuna ou em <b>Próxima resposta<\/b>. Respostas: play · goes · don't like · help · makes · watch · doesn't eat. Algumas palavras do original foram trocadas por vocabulário já visto (rollerblading → swimming, model planes → a cake, a film → TV, popcorn → pizza, help with the shopping → help buy groceries).<\/div>\n\n<h2 id=\"fim\">✏️ Slide 8 · Fill in the gaps<\/h2>\n<p>Finalizar aula com exercício fill in the gaps<\/p>\n<div class=\"tip\">💡 Respostas: wake up · reads · watch · go · does · drink · eat · plays.<\/div>";

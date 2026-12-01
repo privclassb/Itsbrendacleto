@@ -427,8 +427,9 @@ svg.ill{width:100%;height:auto;max-height:60vh;display:block}
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js?v=4"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -550,7 +551,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · Lesson 4 · Talking about foods and drinks<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · food, drinks, to eat / to drink, meals<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#food\">Food<\/a> · <a href=\"#verbs\">To eat / To drink<\/a> · <a href=\"#meals\">Meals<\/a> · <a href=\"#menu\">Daily menu<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>O aluno aprende o vocabulário de comidas e bebidas, os verbos <i>to eat<\/i> e <i>to drink<\/i>, a montar frases com a analogia do quebra-cabeças e a falar do que come em cada refeição.<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2–3<\/td><td>Food + drinks<\/td><td>12 min<\/td><\/tr>\n<tr><td>4–5<\/td><td>To eat / to drink + puzzle → <b>drills<\/b> (oral)<\/td><td>18 min<\/td><\/tr>\n<tr><td>6<\/td><td>Meals + snack → <b>drills<\/b> (oral)<\/td><td>15 min<\/td><\/tr>\n<tr><td>7<\/td><td>My daily menu<\/td><td>10 min<\/td><\/tr>\n<tr><td>8<\/td><td>Resumo, dúvidas e feedback<\/td><td>3 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"food\">🍽️ Slides 2–3 · Talking about food<\/h2>\n<p>Iniciar aula apresentando vocabulário de comidas e bebidas.<\/p>\n\n<h2 id=\"verbs\">🧩 Slides 4–5 · To eat \\ To drink<\/h2>\n<p>Apresentar verbos e ensinar a montar frases e inglês usando a analogia do quebra cabeças, após, aplicar drills para fixação.<\/p>\n<div class=\"tip\">💡 No slide 5, clique em <b>Montar a frase<\/b> para juntar as peças e ouvir a frase.<\/div>\n<p><b>Drills:<\/b><\/p>\n<ol class=\"small\">\n<li>Comer \\ eu como \\ você<\/li>\n<li>Eu como pão \\ queijo \\ torrada<\/li>\n<li>Eu como carne \\ frutos do mar \\ macarrão<\/li>\n<li>Você come cereal \\ bolo \\ frutas<\/li>\n<li>Beber \\ eu bebo \\ você<\/li>\n<li>Eu bebo café \\ limonada \\ água<\/li>\n<li>Você bebe suco \\ refrigerante \\ chá<\/li>\n<li>Eu como pão e bebo café \\ pizza e refrigerante<\/li>\n<li>Você come hambúrguer e bebe suco \\ salada e água<\/li>\n<\/ol>\n\n<h2 id=\"meals\">🍳 Slide 6 · Meals<\/h2>\n<p>Apresentar as principais refeições do dia e o uso de for para falar sobre o que come em cada refeição, pedir para que alunos criem frases de exemplos falando sobre o que comem e o que bebem em cada refeição do dia para que o conteúdo fique mais claro e próximo da realidade deles, após, fazer prática com drills.<\/p>\n<p><b>Drills:<\/b><\/p>\n<ol class=\"small\">\n<li>Eu como pão no café da manhã \\ cereal \\ torrada<\/li>\n<li>Você come torrada e manteiga no café da manhã \\ iogurte \\ ovos<\/li>\n<li>Eu como peixe e bebo suco no almoço\\ jantar<\/li>\n<li>Você come arroz e feijão no almoço \\ sanduíche \\ macarrão<\/li>\n<li>Você bebe café no café da manhã \\ suco \\ chá<\/li>\n<li>Eu bebo limonada no jantar \\ refri \\ água<\/li>\n<\/ol>\n<div class=\"tip\">💡 Apresente também o <b>snack<\/b> (lanche), que aparece na notinha do slide.<\/div>\n\n<h2 id=\"menu\">📝 Slide 7 · My daily menu<\/h2>\n<ol class=\"small\">\n<li>Clique na refeição (Breakfast, Lunch ou Dinner) para selecioná-la.<\/li>\n<li>O aluno diz em inglês o que come e bebe; clique nos alimentos e bebidas correspondentes. Se o alimento não estiver na lista, digite em inglês e clique em <b>+ Adicionar<\/b>.<\/li>\n<li>A frase se monta sozinha embaixo de cada refeição. Peça para o aluno ler em voz alta e use o 🔊 para conferir a pronúncia.<\/li>\n<li>Para remover um item, clique nele. <b>↺ Limpar<\/b> apaga tudo.<\/li>\n<\/ol>\n<div class=\"tip\">💜 Finalizar perguntando se aluno ficou com alguma dúvida e dando um breve feedback.<\/div>";
