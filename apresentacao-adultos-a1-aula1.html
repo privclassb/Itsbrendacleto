@@ -399,8 +399,9 @@ body.presenting .exit-presenting{display:flex}
   <button class="nav" id="next">Next ▶</button>
 </div>
 
+<script src="assets/lesson-editor.js"></script>
 <script>
-(function(){
+window.__lessonInit=function(){
 var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
 var dots=document.getElementById('dots');
 slides.forEach(function(_,i){ var d=document.createElement('i');
@@ -494,7 +495,19 @@ document.addEventListener('keydown',function(e){
 });
 var h=parseInt((location.hash||'').replace('#s',''),10);
 go(h>0&&h<=slides.length?h-1:0);
-})();
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
 var GUIDE="<h1>Teachers Guide · Lesson 1 · Hello, my name is<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · greetings, introductions, alphabet &amp; spelling<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#greet\">Greetings<\/a> · <a href=\"#d1\">Drills 1<\/a> · <a href=\"#name\">Name<\/a> · <a href=\"#ex15\">1.5<\/a> · <a href=\"#abc\">Alphabet<\/a> · <a href=\"#spell\">Spelling<\/a> · <a href=\"#d2\">Drills 2<\/a> · <a href=\"#ex19\">1.9<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>O aluno aprende a cumprimentar, a se apresentar, a perguntar o nome de alguém, o alfabeto e a soletrar o próprio nome.<\/p>\n<div class=\"tip\">💜 Comece a aula se apresentando em inglês, com calma e sorrindo: <i>\"Hello! My name is Brenda. Nice to meet you!\"<\/i><\/div>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>1<\/td><td>Abertura: apresente-se<\/td><td>3 min<\/td><\/tr>\n<tr><td>2–3<\/td><td>Greetings + formas de se apresentar → <b>drills 1<\/b> (oral)<\/td><td>17 min<\/td><\/tr>\n<tr><td>4<\/td><td>What is your name?<\/td><td>5 min<\/td><\/tr>\n<tr><td>5<\/td><td>Exercício 1.5 (áudio)<\/td><td>8 min<\/td><\/tr>\n<tr><td>6–7<\/td><td>Alfabeto + grupos de som<\/td><td>10 min<\/td><\/tr>\n<tr><td>8<\/td><td>How do you spell your name? → <b>drills 2<\/b> (oral)<\/td><td>9 min<\/td><\/tr>\n<tr><td>9<\/td><td>Exercício 1.9 (áudio) para fechar<\/td><td>8 min<\/td><\/tr>\n<tr><td>10<\/td><td>Resumo e feedback<\/td><td>2 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"greet\">👋 Slides 2–3 · Greetings<\/h2>\n<p>Apresente o vocabulário de greetings e as formas de se apresentar. Clique no 🔊 de cada expressão e peça para o aluno repetir.<\/p>\n<ul>\n<li><b>Good evening<\/b> = boa noite ao <b>chegar<\/b>. <b>Good night<\/b> = boa noite ao <b>sair<\/b> ou ir dormir.<\/li>\n<li><b>What's up?<\/b> é informal, para amigos.<\/li>\n<\/ul>\n\n<h2 id=\"d1\">🔁 Drills 1 · depois dos slides 2–3 (oral)<\/h2>\n<p>Os drills não aparecem nos slides: diga a frase em português e o aluno monta em inglês. Use as substituições depois da barra.<\/p>\n<ol class=\"small\">\n<li>Olá, meu nome é... / oi<\/li>\n<li>Bom dia, eu sou... / tarde / noite<\/li>\n<li>Qual seu nome?<\/li>\n<li>Prazer em conhece-lo / eu também<\/li>\n<\/ol>\n<div class=\"tip\">💡 Repita cada frase com as substituições até o aluno responder com fluidez.<\/div>\n\n<h2 id=\"name\">🙋 Slide 4 · What is your name?<\/h2>\n<p>Mostre as duas formas de responder (<code>My name is<\/code> / <code>I am<\/code>) e as formas curtas (<code>name's<\/code> / <code>I'm<\/code>). Explique que a forma curta é a mais usada na fala do dia a dia. Peça para o aluno responder com o nome dele das 4 formas.<\/p>\n\n<h2 id=\"ex15\">🎧 Slide 5 · Exercício 1.5<\/h2>\n<p>Toque o <b>áudio 1.5 do livro<\/b> 3 vezes:<\/p>\n<ol class=\"small\">\n<li>1ª vez: o aluno apenas escuta.<\/li>\n<li>2ª vez: escuta e responde (qual diálogo combina com qual pessoa).<\/li>\n<li>3ª vez: escuta e corrige, se necessário.<\/li>\n<\/ol>\n<p>Depois, clique em <b>Answer key<\/b>.<\/p>\n<table><tr><th>Diálogo<\/th><td>1<\/td><td>2<\/td><td>3<\/td><td>4<\/td><td>5<\/td><td>6<\/td><\/tr><tr><th>Pessoa<\/th><td>B<\/td><td>C<\/td><td>D<\/td><td>F<\/td><td>A<\/td><td>E<\/td><\/tr><\/table>\n\n<h2 id=\"abc\">🔤 Slides 6–7 · O alfabeto<\/h2>\n<p>Apresente o alfabeto (clique em <b>Ouvir todas<\/b> ou letra por letra). No slide 7, mostre as letras agrupadas pelo som (agrupar ajuda a memorizar). Pontos de atenção para brasileiros: <b>E<\/b> (/i/), <b>I<\/b> (/ai/), <b>G<\/b> (/dji/), <b>J<\/b> (/djei/), <b>R<\/b> (/ar/) e <b>W<\/b> (double U).<\/p>\n\n<h2 id=\"spell\">✍️ Slide 8 · How do you spell your name?<\/h2>\n<p>Pratique o vocabulário: <code>first name<\/code>, <code>middle name<\/code>, <code>last name<\/code>, <code>full name<\/code>. Depois, peça para o aluno soletrar o próprio nome completo. Ensine também <b>double<\/b> para letras repetidas (ex.: B-E-double L-A).<\/p>\n\n<h2 id=\"d2\">🔁 Drills 2 · depois do slide 8 (oral)<\/h2>\n<ol class=\"small\">\n<li>Como se soletra seu nome? / nome do meio / nome completo<\/li>\n<li>Qual seu nome? / último nome / nome completo<\/li>\n<\/ol>\n\n<h2 id=\"ex19\">🎧 Slide 9 · Exercício 1.9<\/h2>\n<p>Finalize a aula com o <b>áudio 1.9 do livro<\/b>. O aluno escreve os nomes soletrados. Depois, clique em <b>Answer key<\/b>; o 🔊 de cada resposta soletra o nome para conferir.<\/p>\n<table>\n<tr><th>#<\/th><th>Nome<\/th><th>#<\/th><th>Nome<\/th><\/tr>\n<tr><td>1<\/td><td>Belinda<\/td><td>6<\/td><td>Kate Wallace<\/td><\/tr>\n<tr><td>2<\/td><td>Lewis<\/td><td>7<\/td><td>Saul Jackson<\/td><\/tr>\n<tr><td>3<\/td><td>Adams<\/td><td>8<\/td><td>Natalie Lau<\/td><\/tr>\n<tr><td>4<\/td><td>Bob<\/td><td>9<\/td><td>Chris Boyle<\/td><\/tr>\n<tr><td>5<\/td><td>Spencer<\/td><td><\/td><td><\/td><\/tr>\n<\/table>\n<div class=\"tip\">💜 Para fechar, pergunte se ficou alguma dúvida e dê um feedback curto sobre o desempenho do aluno.<\/div>";
