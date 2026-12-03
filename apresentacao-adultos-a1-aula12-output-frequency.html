@@ -393,36 +393,61 @@ button.b{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:
 button.b.o{background:#fff;color:var(--plum)}
 button.b:disabled{opacity:.35;cursor:default}
 
-body{display:flex;flex-direction:column;gap:12px}
-.teams{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.tm{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 8px 6px 14px}
-.tm input{font:inherit;font-weight:600;border:0;background:none;width:110px;color:var(--c);outline:none}
-.tm .sc{font-family:&#x27;Fraunces&#x27;,serif;font-size:26px;min-width:30px;text-align:center}
-.tm button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;color:var(--ink2)}
-.grid{flex:1;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:10px;min-height:0}
-.tile{border:0;border-radius:14px;background:var(--c);color:#fff;font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(24px,4vw,40px);cursor:pointer;box-shadow:0 6px 16px rgba(36,33,58,.12);transition:transform .12s}
+body{display:flex;flex-direction:column;gap:10px}
+.setup{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;z-index:5;text-align:center}
+.setup h3{font-family:&#x27;Fraunces&#x27;,serif;font-weight:500;font-size:clamp(24px,3.4vw,36px);margin:0}
+.setup .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.opt{font:inherit;font-weight:600;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.opt.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;width:100%}
+.mode .opt{text-align:left;padding:12px 14px;line-height:1.35}
+.mode .opt small{display:block;font-weight:400;opacity:.8;margin-top:2px}
+.names{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.names input{font:inherit;font-weight:600;padding:7px 10px;border-radius:10px;border:1px solid var(--line);width:130px;text-align:center;color:var(--c)}
+.teams{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tm{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 12px}
+.tm.turn{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.tm b{color:var(--c);font-size:14px}
+.tm .sc{font-family:&#x27;Fraunces&#x27;,serif;font-size:24px;min-width:34px;text-align:center}
+.tm button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;color:var(--ink2);padding:0}
+.grid{flex:1;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:9px;min-height:0}
+.tile{border:0;border-radius:14px;background:var(--c);color:#fff;font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(22px,3.6vw,38px);cursor:pointer;box-shadow:0 6px 16px rgba(36,33,58,.12);transition:transform .12s}
 .tile:hover{transform:translateY(-2px)}
-.tile.done{background:#E9E5EF;color:#B5AEC4;box-shadow:none}
-.card{position:fixed;inset:0;background:rgba(250,248,245,.97);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.tile.done{background:#E9E5EF;color:#B5AEC4;box-shadow:none;cursor:default}
+.card{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;z-index:4}
 .card.on{display:flex}
 .card .n{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
-.card .q{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(26px,4.2vw,48px);line-height:1.2;max-width:900px;display:flex;align-items:center;gap:14px;justify-content:center}
+.card .who{font-weight:600;color:var(--c)}
+.card .q{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(24px,4vw,46px);line-height:1.2;max-width:900px;display:flex;align-items:center;gap:14px;justify-content:center}
 .card .q.bad{color:var(--rose);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(185,112,122,.5)}
-.card .ans{font-family:&#x27;Fraunces&#x27;,serif;font-style:italic;font-size:clamp(24px,3.8vw,42px);color:var(--teal);display:none;align-items:center;gap:14px}
+.card .ans{font-family:&#x27;Fraunces&#x27;,serif;font-style:italic;font-size:clamp(22px,3.4vw,38px);color:var(--teal);display:none;flex-direction:column;align-items:center;gap:4px}
 .card .ans.on{display:flex}
+.card .ans div{display:flex;align-items:center;gap:12px}
+.card .pts{font-weight:700;color:var(--gold);letter-spacing:.06em}
+.clock{width:clamp(170px,38vh,300px);height:auto}
 .scale{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:820px}
 .scale span{padding:6px 14px;border-radius:999px;background:var(--plum-s);font-weight:600;color:var(--plum)}
-.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pw{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(44px,7vw,72px);line-height:1;width:clamp(110px,16vw,150px);height:clamp(110px,16vw,150px);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--plum);color:#fff}
+.pw-t{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(26px,4vw,44px)}
+.pw-d{color:var(--ink2);max-width:560px}
+.end{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(26px,4vw,44px)}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;setup&quot; id=&quot;setup&quot;&gt;
+  &lt;h3&gt;Correct the mistakes&lt;/h3&gt;
+  &lt;div class=&quot;lbl&quot;&gt;Teams&lt;/div&gt;
+  &lt;div class=&quot;row&quot; id=&quot;nteams&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;names&quot; id=&quot;names&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;lbl&quot;&gt;Mode&lt;/div&gt;
+  &lt;div class=&quot;mode&quot;&gt;
+    &lt;button class=&quot;opt on&quot; data-m=&quot;q&quot;&gt;Questions only&lt;small&gt;Só perguntas&lt;/small&gt;&lt;/button&gt;
+    &lt;button class=&quot;opt&quot; data-m=&quot;p&quot;&gt;Questions + power-ups&lt;small&gt;Com poderes: roubar pontos, trocar, ir para o 1º lugar…&lt;/small&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;b&quot; id=&quot;start&quot;&gt;Start ▶&lt;/button&gt;
+&lt;/div&gt;
 &lt;div class=&quot;teams&quot; id=&quot;teams&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;grid&quot; id=&quot;grid&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;card&quot; id=&quot;card&quot;&gt;
-  &lt;div class=&quot;n&quot; id=&quot;cn&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;q&quot; id=&quot;cq&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;scale&quot; id=&quot;cs&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;ans&quot; id=&quot;ca&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;acts&quot; id=&quot;acts&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
+&lt;div class=&quot;card&quot; id=&quot;card&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
 function pickBestVoice(sy){
     var voices=(sy.getVoices&amp;&amp;sy.getVoices())||[];
@@ -438,34 +463,94 @@ function pickBestVoice(sy){
     var anyEn=voices.filter(isEn); return anyEn[0]||voices[0]||null;
 }
 
-var MODE=&quot;fix&quot;, ITEMS=[{&quot;q&quot;: &quot;They go never to London.&quot;, &quot;a&quot;: &quot;They never go to London.&quot;}, {&quot;q&quot;: &quot;Dad doesn&#x27;t listen usually to music.&quot;, &quot;a&quot;: &quot;Dad doesn&#x27;t usually listen to music.&quot;}, {&quot;q&quot;: &quot;Lisa gets always up early.&quot;, &quot;a&quot;: &quot;Lisa always gets up early.&quot;}, {&quot;q&quot;: &quot;Jill doesn&#x27;t drink often milk.&quot;, &quot;a&quot;: &quot;Jill doesn&#x27;t often drink milk.&quot;}, {&quot;q&quot;: &quot;I don&#x27;t play normally computer games.&quot;, &quot;a&quot;: &quot;I don&#x27;t normally play computer games.&quot;}, {&quot;q&quot;: &quot;We go normally to the beach in the summer.&quot;, &quot;a&quot;: &quot;We normally go to the beach in the summer.&quot;}, {&quot;q&quot;: &quot;She has sometimes coffee with milk.&quot;, &quot;a&quot;: &quot;She sometimes has coffee with milk.&quot;}, {&quot;q&quot;: &quot;He sometimes does walks the dog.&quot;, &quot;a&quot;: &quot;He sometimes walks the dog.&quot;}, {&quot;q&quot;: &quot;She rarely doesn&#x27;t take the bus to work.&quot;, &quot;a&quot;: &quot;She rarely takes the bus to work.&quot;}], LBL=&quot;Find and fix the mistake&quot;;
+var MODE=&quot;fix&quot;, ITEMS=[{&quot;q&quot;: &quot;They go never to London.&quot;, &quot;a&quot;: &quot;They never go to London.&quot;}, {&quot;q&quot;: &quot;Dad doesn&#x27;t listen usually to music.&quot;, &quot;a&quot;: &quot;Dad doesn&#x27;t usually listen to music.&quot;}, {&quot;q&quot;: &quot;Lisa gets always up early.&quot;, &quot;a&quot;: &quot;Lisa always gets up early.&quot;}, {&quot;q&quot;: &quot;Jill doesn&#x27;t drink often milk.&quot;, &quot;a&quot;: &quot;Jill doesn&#x27;t often drink milk.&quot;}, {&quot;q&quot;: &quot;I don&#x27;t play normally computer games.&quot;, &quot;a&quot;: &quot;I don&#x27;t normally play computer games.&quot;}, {&quot;q&quot;: &quot;We go normally to the beach in the summer.&quot;, &quot;a&quot;: &quot;We normally go to the beach in the summer.&quot;}, {&quot;q&quot;: &quot;She has sometimes coffee with milk.&quot;, &quot;a&quot;: &quot;She sometimes has coffee with milk.&quot;}, {&quot;q&quot;: &quot;He sometimes does walks the dog.&quot;, &quot;a&quot;: &quot;He sometimes walks the dog.&quot;}, {&quot;q&quot;: &quot;She rarely doesn&#x27;t take the bus to work.&quot;, &quot;a&quot;: &quot;She rarely takes the bus to work.&quot;}], LBL=&quot;Find and fix the mistake&quot;, DEFPTS=10;
 var SPK=&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;path d=&quot;M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z&quot; fill=&quot;currentColor&quot;/&gt;&lt;path d=&quot;M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&#x27;;
 var $=function(x){return document.getElementById(x);};
 function speak(t){ try{ var s=speechSynthesis; s.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang=&#x27;en-US&#x27;; u.rate=.85; var v=pickBestVoice(s); if(v) u.voice=v; s.speak(u);}catch(e){} }
 function sayBtn(t){ var b=document.createElement(&#x27;button&#x27;); b.className=&#x27;say&#x27;; b.title=&#x27;Ouvir&#x27;; b.innerHTML=SPK; b.onclick=function(e){ e.stopPropagation(); speak(t); }; return b; }
+function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
 var COLORS=[&#x27;#56468A&#x27;,&#x27;#B9707A&#x27;,&#x27;#3C8580&#x27;,&#x27;#C99A3E&#x27;,&#x27;#7A6BAE&#x27;,&#x27;#2F6F6A&#x27;];
-var T=[{n:&#x27;Team A&#x27;,s:0,c:&#x27;#56468A&#x27;},{n:&#x27;Team B&#x27;,s:0,c:&#x27;#B9707A&#x27;}];
-try{ var nm=(window.frameElement&amp;&amp;window.frameElement.getAttribute(&#x27;data-names&#x27;))||&#x27;&#x27;; }catch(e){}
-function teams(){ var w=$(&#x27;teams&#x27;); w.innerHTML=&#x27;&#x27;; T.forEach(function(t,i){ var d=document.createElement(&#x27;div&#x27;); d.className=&#x27;tm&#x27;; d.style.setProperty(&#x27;--c&#x27;,t.c);
-  d.innerHTML=&#x27;&lt;input value=&quot;&#x27;+t.n+&#x27;&quot;&gt;&lt;button&gt;−&lt;/button&gt;&lt;span class=&quot;sc&quot;&gt;&#x27;+t.s+&#x27;&lt;/span&gt;&lt;button&gt;+&lt;/button&gt;&#x27;;
-  d.querySelector(&#x27;input&#x27;).oninput=function(){ t.n=this.value; };
-  var bs=d.querySelectorAll(&#x27;button&#x27;); bs[0].onclick=function(){ t.s=Math.max(0,t.s-1); teams(); }; bs[1].onclick=function(){ t.s++; teams(); };
-  w.appendChild(d); }); }
-var cur=-1;
-function grid(){ var g=$(&#x27;grid&#x27;); g.innerHTML=&#x27;&#x27;; var cols=ITEMS.length&gt;12?6:(ITEMS.length&gt;8?5:3); g.style.setProperty(&#x27;--cols&#x27;,cols);
-  ITEMS.forEach(function(it,i){ var b=document.createElement(&#x27;button&#x27;); b.className=&#x27;tile&#x27;+(it.done?&#x27; done&#x27;:&#x27;&#x27;); b.style.setProperty(&#x27;--c&#x27;,COLORS[i%COLORS.length]); b.textContent=i+1; b.onclick=function(){ open(i); }; g.appendChild(b); }); }
-function open(i){ cur=i; var it=ITEMS[i]; $(&#x27;cn&#x27;).textContent=LBL+&#x27; · &#x27;+(i+1);
-  var q=$(&#x27;cq&#x27;); q.innerHTML=&#x27;&#x27;; q.className=&#x27;q&#x27;+(MODE===&#x27;fix&#x27;?&#x27; bad&#x27;:&#x27;&#x27;); var s=document.createElement(&#x27;span&#x27;); s.textContent=it.q; q.appendChild(s); if(MODE===&#x27;guess&#x27;) q.appendChild(sayBtn(it.q));
-  var sc=$(&#x27;cs&#x27;); sc.innerHTML=&#x27;&#x27;; if(MODE===&#x27;guess&#x27;){ [&#x27;always&#x27;,&#x27;usually&#x27;,&#x27;often&#x27;,&#x27;sometimes&#x27;,&#x27;rarely&#x27;,&#x27;never&#x27;].forEach(function(w){ var e=document.createElement(&#x27;span&#x27;); e.textContent=w; sc.appendChild(e); }); }
-  var a=$(&#x27;ca&#x27;); a.className=&#x27;ans&#x27;; a.innerHTML=&#x27;&#x27;; if(MODE===&#x27;fix&#x27;){ var t=document.createElement(&#x27;span&#x27;); t.textContent=it.a; a.appendChild(t); a.appendChild(sayBtn(it.a)); }
-  var ac=$(&#x27;acts&#x27;); ac.innerHTML=&#x27;&#x27;;
-  if(MODE===&#x27;fix&#x27;){ var r=document.createElement(&#x27;button&#x27;); r.className=&#x27;b&#x27;; r.textContent=&#x27;Mostrar correção&#x27;; r.onclick=function(){ a.classList.add(&#x27;on&#x27;); r.disabled=true; }; ac.appendChild(r); }
-  T.forEach(function(t,k){ var p=document.createElement(&#x27;button&#x27;); p.className=&#x27;b o&#x27;; p.textContent=&#x27;+1 &#x27;+t.n; p.onclick=function(){ t.s++; teams(); close(); }; ac.appendChild(p); });
-  var c=document.createElement(&#x27;button&#x27;); c.className=&#x27;b o&#x27;; c.textContent=&#x27;Voltar&#x27;; c.onclick=close; ac.appendChild(c);
-  $(&#x27;card&#x27;).classList.add(&#x27;on&#x27;); }
-function close(){ if(cur&gt;=0) ITEMS[cur].done=true; cur=-1; $(&#x27;card&#x27;).classList.remove(&#x27;on&#x27;); grid(); }
+var NT=2, PW=false, T=[], turn=0, cells=[];
+var NAMES=[&#x27;Team A&#x27;,&#x27;Team B&#x27;,&#x27;Team C&#x27;,&#x27;Team D&#x27;,&#x27;Team E&#x27;,&#x27;Team F&#x27;];
+/* ---------- tempo por extenso ---------- */
+var NUM=[&#x27;twelve&#x27;,&#x27;one&#x27;,&#x27;two&#x27;,&#x27;three&#x27;,&#x27;four&#x27;,&#x27;five&#x27;,&#x27;six&#x27;,&#x27;seven&#x27;,&#x27;eight&#x27;,&#x27;nine&#x27;,&#x27;ten&#x27;,&#x27;eleven&#x27;,&#x27;twelve&#x27;,&#x27;thirteen&#x27;,&#x27;fourteen&#x27;,&#x27;fifteen&#x27;,&#x27;sixteen&#x27;,&#x27;seventeen&#x27;,&#x27;eighteen&#x27;,&#x27;nineteen&#x27;];
+var TENS={20:&#x27;twenty&#x27;,30:&#x27;thirty&#x27;,40:&#x27;forty&#x27;,50:&#x27;fifty&#x27;};
+function n2w(n){ if(n&lt;20) return n===0?&#x27;&#x27;:NUM[n]; var t=Math.floor(n/10)*10, u=n%10; return TENS[t]+(u?&#x27;-&#x27;+NUM[u]:&#x27;&#x27;); }
+function timeWays(h,m){ var hh=h%12===0?12:h%12, nx=(hh%12)+1, w=[];
+  if(m===0) w.push(&quot;It&#x27;s &quot;+NUM[hh]+&quot; o&#x27;clock.&quot;);
+  else w.push(&quot;It&#x27;s &quot;+NUM[hh]+&quot; &quot;+(m&lt;10?&#x27;oh-&#x27;+NUM[m]:n2w(m))+&quot;.&quot;);
+  if(m===15) w.push(&quot;It&#x27;s a quarter past &quot;+NUM[hh]+&quot;.&quot;);
+  if(m===30) w.push(&quot;It&#x27;s half past &quot;+NUM[hh]+&quot;.&quot;);
+  if(m===45) w.push(&quot;It&#x27;s a quarter to &quot;+NUM[nx]+&quot;.&quot;);
+  return w; }
+function clockSVG(h,m){ var a=(m/60)*360, b=((h%12)+m/60)/12*360, t=&#x27;&#x27;;
+  for(var i=0;i&lt;12;i++){ var r=i*30*Math.PI/180; t+=&#x27;&lt;line x1=&quot;&#x27;+(100+78*Math.sin(r))+&#x27;&quot; y1=&quot;&#x27;+(100-78*Math.cos(r))+&#x27;&quot; x2=&quot;&#x27;+(100+88*Math.sin(r))+&#x27;&quot; y2=&quot;&#x27;+(100-88*Math.cos(r))+&#x27;&quot; stroke=&quot;#24213A&quot; stroke-width=&quot;&#x27;+(i%3?2:4)+&#x27;&quot; stroke-linecap=&quot;round&quot;/&gt;&#x27;; }
+  for(var k=1;k&lt;=12;k++){ var q=k*30*Math.PI/180; t+=&#x27;&lt;text x=&quot;&#x27;+(100+64*Math.sin(q))+&#x27;&quot; y=&quot;&#x27;+(100-64*Math.cos(q)+6)+&#x27;&quot; text-anchor=&quot;middle&quot; font-family=&quot;Fraunces,serif&quot; font-size=&quot;17&quot; fill=&quot;#24213A&quot;&gt;&#x27;+k+&#x27;&lt;/text&gt;&#x27;; }
+  return &#x27;&lt;svg class=&quot;clock&quot; viewBox=&quot;0 0 200 200&quot;&gt;&lt;circle cx=&quot;100&quot; cy=&quot;100&quot; r=&quot;96&quot; fill=&quot;#fff&quot; stroke=&quot;#56468A&quot; stroke-width=&quot;6&quot;/&gt;&#x27;+t+
+    &#x27;&lt;line x1=&quot;100&quot; y1=&quot;100&quot; x2=&quot;100&quot; y2=&quot;54&quot; stroke=&quot;#24213A&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot; transform=&quot;rotate(&#x27;+b+&#x27; 100 100)&quot;/&gt;&#x27;+
+    &#x27;&lt;line x1=&quot;100&quot; y1=&quot;100&quot; x2=&quot;100&quot; y2=&quot;30&quot; stroke=&quot;#B9707A&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot; transform=&quot;rotate(&#x27;+a+&#x27; 100 100)&quot;/&gt;&#x27;+
+    &#x27;&lt;circle cx=&quot;100&quot; cy=&quot;100&quot; r=&quot;6&quot; fill=&quot;#24213A&quot;/&gt;&lt;/svg&gt;&#x27;; }
+/* ---------- poderes ---------- */
+var POWERS=[
+ {k:&#x27;steal&#x27;,i:&#x27;⇠&#x27;,t:&#x27;Steal 10 points&#x27;,d:&#x27;Roube 10 pontos de um time.&#x27;,target:true,f:function(me,o){ var v=Math.min(10,o.s); o.s-=v; me.s+=v; }},
+ {k:&#x27;swap&#x27;,i:&#x27;⇄&#x27;,t:&#x27;Swap points&#x27;,d:&#x27;Troque a sua pontuação com a de outro time.&#x27;,target:true,f:function(me,o){ var x=me.s; me.s=o.s; o.s=x; }},
+ {k:&#x27;first&#x27;,i:&#x27;1st&#x27;,t:&#x27;Go to first place&#x27;,d:&#x27;Sua pontuação vira a do 1º lugar + 5.&#x27;,f:function(me){ var mx=Math.max.apply(null,T.map(function(t){return t.s;})); me.s=mx+5; }},
+ {k:&#x27;double&#x27;,i:&#x27;×2&#x27;,t:&#x27;Double points&#x27;,d:&#x27;Seus pontos dobram!&#x27;,f:function(me){ me.s*=2; }},
+ {k:&#x27;gift&#x27;,i:&#x27;→&#x27;,t:&#x27;Give 10 points&#x27;,d:&#x27;Dê 10 pontos para outro time.&#x27;,target:true,f:function(me,o){ var v=Math.min(10,me.s); me.s-=v; o.s+=v; }},
+ {k:&#x27;bonus&#x27;,i:&#x27;+20&#x27;,t:&#x27;+20 points&#x27;,d:&#x27;Bônus de 20 pontos.&#x27;,f:function(me){ me.s+=20; }},
+ {k:&#x27;bomb&#x27;,i:&#x27;−10&#x27;,t:&#x27;Oops! Lose 10 points&#x27;,d:&#x27;Você perde 10 pontos.&#x27;,f:function(me){ me.s=Math.max(0,me.s-10); }},
+ {k:&#x27;all&#x27;,i:&#x27;−10&#x27;,t:&#x27;Everyone loses 10&#x27;,d:&#x27;Todos os outros times perdem 10 pontos.&#x27;,f:function(me){ T.forEach(function(t){ if(t!==me) t.s=Math.max(0,t.s-10); }); }}
+];
+/* ---------- setup ---------- */
+function setup(){ var r=$(&#x27;nteams&#x27;); r.innerHTML=&#x27;&#x27;; for(var i=1;i&lt;=6;i++){ (function(i){ var b=el(&#x27;button&#x27;,&#x27;opt&#x27;+(i===NT?&#x27; on&#x27;:&#x27;&#x27;),i); b.onclick=function(){ NT=i; setup(); }; r.appendChild(b); })(i); }
+  var nm=$(&#x27;names&#x27;); var old=[].map.call(nm.querySelectorAll(&#x27;input&#x27;),function(x){return x.value;}); nm.innerHTML=&#x27;&#x27;;
+  for(var j=0;j&lt;NT;j++){ var inp=el(&#x27;input&#x27;); inp.value=old[j]||NAMES[j]; inp.style.setProperty(&#x27;--c&#x27;,COLORS[j]); nm.appendChild(inp); } }
+[].forEach.call(document.querySelectorAll(&#x27;.mode .opt&#x27;),function(b){ b.onclick=function(){ [].forEach.call(document.querySelectorAll(&#x27;.mode .opt&#x27;),function(x){x.classList.remove(&#x27;on&#x27;);}); b.classList.add(&#x27;on&#x27;); PW=b.getAttribute(&#x27;data-m&#x27;)===&#x27;p&#x27;; }; });
+$(&#x27;start&#x27;).onclick=function(){ T=[].map.call($(&#x27;names&#x27;).querySelectorAll(&#x27;input&#x27;),function(x,i){ return {n:x.value||NAMES[i],s:0,c:COLORS[i]}; });
+  cells=ITEMS.map(function(it,i){ return {t:&#x27;q&#x27;,i:i}; });
+  if(PW){ var np=Math.max(3,Math.round(ITEMS.length*0.3)); var pool=POWERS.slice(); for(var p=0;p&lt;np;p++){ if(!pool.length) pool=POWERS.slice(); var k=Math.floor(Math.random()*pool.length); cells.push({t:&#x27;p&#x27;,p:pool.splice(k,1)[0]}); } }
+  for(var s=cells.length-1;s&gt;0;s--){ var r=Math.floor(Math.random()*(s+1)); var x=cells[s]; cells[s]=cells[r]; cells[r]=x; }
+  turn=0; $(&#x27;setup&#x27;).style.display=&#x27;none&#x27;; teams(); grid(); };
+/* ---------- placar e tabuleiro ---------- */
+function teams(){ var w=$(&#x27;teams&#x27;); w.innerHTML=&#x27;&#x27;; T.forEach(function(t,i){ var d=el(&#x27;div&#x27;,&#x27;tm&#x27;+(i===turn&amp;&amp;T.length&gt;1?&#x27; turn&#x27;:&#x27;&#x27;)); d.style.setProperty(&#x27;--c&#x27;,t.c);
+  d.appendChild(el(&#x27;b&#x27;,null,t.n)); var mi=el(&#x27;button&#x27;,null,&#x27;−&#x27;), sc=el(&#x27;span&#x27;,&#x27;sc&#x27;,t.s), pl=el(&#x27;button&#x27;,null,&#x27;+&#x27;);
+  mi.onclick=function(){ t.s=Math.max(0,t.s-5); teams(); }; pl.onclick=function(){ t.s+=5; teams(); };
+  d.appendChild(mi); d.appendChild(sc); d.appendChild(pl); w.appendChild(d); }); }
+function grid(){ var g=$(&#x27;grid&#x27;); g.innerHTML=&#x27;&#x27;; var n=cells.length, cols=n&gt;20?7:(n&gt;12?6:(n&gt;8?5:3)); g.style.setProperty(&#x27;--cols&#x27;,cols);
+  cells.forEach(function(c,i){ var b=el(&#x27;button&#x27;,&#x27;tile&#x27;+(c.done?&#x27; done&#x27;:&#x27;&#x27;),i+1); b.style.setProperty(&#x27;--c&#x27;,COLORS[i%COLORS.length]); if(!c.done) b.onclick=function(){ open(i); }; g.appendChild(b); });
+  if(cells.every(function(c){return c.done;})) finish(); }
+function next(){ if(T.length&gt;1) turn=(turn+1)%T.length; teams(); }
+function card(){ var c=$(&#x27;card&#x27;); c.innerHTML=&#x27;&#x27;; c.classList.add(&#x27;on&#x27;); return c; }
+function closeCard(i){ cells[i].done=true; $(&#x27;card&#x27;).classList.remove(&#x27;on&#x27;); next(); grid(); }
+function who(c){ if(T.length&lt;2) return; var w=el(&#x27;div&#x27;,&#x27;who&#x27;,T[turn].n); w.style.setProperty(&#x27;--c&#x27;,T[turn].c); c.appendChild(w); }
+function open(i){ var cell=cells[i]; if(cell.t===&#x27;p&#x27;) return power(i,cell.p); var it=ITEMS[cell.i], pts=it.p||DEFPTS, c=card();
+  c.appendChild(el(&#x27;div&#x27;,&#x27;n&#x27;,LBL+&#x27; · &#x27;+(i+1))); who(c);
+  var q=el(&#x27;div&#x27;,&#x27;q&#x27;+(MODE===&#x27;fix&#x27;?&#x27; bad&#x27;:&#x27;&#x27;));
+  if(MODE===&#x27;clock&#x27;){ q.innerHTML=clockSVG(it.h,it.m); var ql=el(&#x27;div&#x27;,&#x27;q&#x27;,&#x27;What time is it?&#x27;); ql.appendChild(sayBtn(&#x27;What time is it?&#x27;)); c.appendChild(ql); }
+  else { q.appendChild(el(&#x27;span&#x27;,null,it.q)); if(MODE===&#x27;guess&#x27;) q.appendChild(sayBtn(it.q)); }
+  c.appendChild(q);
+  if(MODE===&#x27;guess&#x27;){ var sc=el(&#x27;div&#x27;,&#x27;scale&#x27;); [&#x27;always&#x27;,&#x27;usually&#x27;,&#x27;often&#x27;,&#x27;sometimes&#x27;,&#x27;rarely&#x27;,&#x27;never&#x27;].forEach(function(w){ sc.appendChild(el(&#x27;span&#x27;,null,w)); }); c.appendChild(sc); }
+  var a=el(&#x27;div&#x27;,&#x27;ans&#x27;); var lines=MODE===&#x27;clock&#x27;?timeWays(it.h,it.m):(MODE===&#x27;fix&#x27;?[it.a]:[]);
+  lines.forEach(function(L){ var d=el(&#x27;div&#x27;); d.appendChild(el(&#x27;span&#x27;,null,L)); d.appendChild(sayBtn(L)); a.appendChild(d); }); c.appendChild(a);
+  c.appendChild(el(&#x27;div&#x27;,&#x27;pts&#x27;,pts+&#x27; points&#x27;));
+  var ac=el(&#x27;div&#x27;,&#x27;acts&#x27;);
+  if(lines.length){ var r=el(&#x27;button&#x27;,&#x27;b o&#x27;,MODE===&#x27;clock&#x27;?&#x27;Mostrar resposta&#x27;:&#x27;Mostrar correção&#x27;); r.onclick=function(){ a.classList.add(&#x27;on&#x27;); r.disabled=true; }; ac.appendChild(r); }
+  var ok=el(&#x27;button&#x27;,&#x27;b&#x27;,&#x27;✓ Correct (+&#x27;+pts+&#x27;)&#x27;); ok.onclick=function(){ T[turn].s+=pts; closeCard(i); };
+  var no=el(&#x27;button&#x27;,&#x27;b o&#x27;,&#x27;✗ Wrong&#x27;); no.onclick=function(){ closeCard(i); };
+  ac.appendChild(ok); ac.appendChild(no); c.appendChild(ac); }
+function power(i,p){ var c=card(); c.appendChild(el(&#x27;div&#x27;,&#x27;n&#x27;,&#x27;Power-up · &#x27;+(i+1))); who(c);
+  c.appendChild(el(&#x27;div&#x27;,&#x27;pw&#x27;,p.i)); c.appendChild(el(&#x27;div&#x27;,&#x27;pw-t&#x27;,p.t)); c.appendChild(el(&#x27;div&#x27;,&#x27;pw-d&#x27;,p.d));
+  var me=T[turn], ac=el(&#x27;div&#x27;,&#x27;acts&#x27;);
+  if(p.target&amp;&amp;T.length&gt;1){ T.forEach(function(o){ if(o===me) return; var b=el(&#x27;button&#x27;,&#x27;b o&#x27;,o.n); b.onclick=function(){ p.f(me,o); closeCard(i); }; ac.appendChild(b); }); }
+  else { var b=el(&#x27;button&#x27;,&#x27;b&#x27;,&#x27;OK&#x27;); b.onclick=function(){ p.f(me); closeCard(i); }; ac.appendChild(b); }
+  c.appendChild(ac); teams(); }
+function finish(){ var c=card(); var best=T.slice().sort(function(a,b){return b.s-a.s;});
+  c.appendChild(el(&#x27;div&#x27;,&#x27;n&#x27;,&#x27;Game over&#x27;));
+  c.appendChild(el(&#x27;div&#x27;,&#x27;end&#x27;,T.length&gt;1?(best[0].n+&#x27; wins!&#x27;):(&#x27;Final score: &#x27;+best[0].s)));
+  var r=el(&#x27;div&#x27;,&#x27;acts&#x27;); best.forEach(function(t){ var s=el(&#x27;span&#x27;,&#x27;opt&#x27;,t.n+&#x27; · &#x27;+t.s); r.appendChild(s); }); c.appendChild(r);
+  var again=el(&#x27;button&#x27;,&#x27;b&#x27;,&#x27;Play again&#x27;); again.onclick=function(){ $(&#x27;card&#x27;).classList.remove(&#x27;on&#x27;); $(&#x27;setup&#x27;).style.display=&#x27;flex&#x27;; }; c.appendChild(again); }
 try{ speechSynthesis.getVoices(); }catch(e){}
-teams(); grid();
+setup();
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
 </section>
 
@@ -487,36 +572,61 @@ button.b{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:
 button.b.o{background:#fff;color:var(--plum)}
 button.b:disabled{opacity:.35;cursor:default}
 
-body{display:flex;flex-direction:column;gap:12px}
-.teams{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.tm{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 8px 6px 14px}
-.tm input{font:inherit;font-weight:600;border:0;background:none;width:110px;color:var(--c);outline:none}
-.tm .sc{font-family:&#x27;Fraunces&#x27;,serif;font-size:26px;min-width:30px;text-align:center}
-.tm button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;color:var(--ink2)}
-.grid{flex:1;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:10px;min-height:0}
-.tile{border:0;border-radius:14px;background:var(--c);color:#fff;font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(24px,4vw,40px);cursor:pointer;box-shadow:0 6px 16px rgba(36,33,58,.12);transition:transform .12s}
+body{display:flex;flex-direction:column;gap:10px}
+.setup{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;z-index:5;text-align:center}
+.setup h3{font-family:&#x27;Fraunces&#x27;,serif;font-weight:500;font-size:clamp(24px,3.4vw,36px);margin:0}
+.setup .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.opt{font:inherit;font-weight:600;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.opt.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;width:100%}
+.mode .opt{text-align:left;padding:12px 14px;line-height:1.35}
+.mode .opt small{display:block;font-weight:400;opacity:.8;margin-top:2px}
+.names{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.names input{font:inherit;font-weight:600;padding:7px 10px;border-radius:10px;border:1px solid var(--line);width:130px;text-align:center;color:var(--c)}
+.teams{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tm{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 12px}
+.tm.turn{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.tm b{color:var(--c);font-size:14px}
+.tm .sc{font-family:&#x27;Fraunces&#x27;,serif;font-size:24px;min-width:34px;text-align:center}
+.tm button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;color:var(--ink2);padding:0}
+.grid{flex:1;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:9px;min-height:0}
+.tile{border:0;border-radius:14px;background:var(--c);color:#fff;font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(22px,3.6vw,38px);cursor:pointer;box-shadow:0 6px 16px rgba(36,33,58,.12);transition:transform .12s}
 .tile:hover{transform:translateY(-2px)}
-.tile.done{background:#E9E5EF;color:#B5AEC4;box-shadow:none}
-.card{position:fixed;inset:0;background:rgba(250,248,245,.97);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.tile.done{background:#E9E5EF;color:#B5AEC4;box-shadow:none;cursor:default}
+.card{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;z-index:4}
 .card.on{display:flex}
 .card .n{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
-.card .q{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(26px,4.2vw,48px);line-height:1.2;max-width:900px;display:flex;align-items:center;gap:14px;justify-content:center}
+.card .who{font-weight:600;color:var(--c)}
+.card .q{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(24px,4vw,46px);line-height:1.2;max-width:900px;display:flex;align-items:center;gap:14px;justify-content:center}
 .card .q.bad{color:var(--rose);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(185,112,122,.5)}
-.card .ans{font-family:&#x27;Fraunces&#x27;,serif;font-style:italic;font-size:clamp(24px,3.8vw,42px);color:var(--teal);display:none;align-items:center;gap:14px}
+.card .ans{font-family:&#x27;Fraunces&#x27;,serif;font-style:italic;font-size:clamp(22px,3.4vw,38px);color:var(--teal);display:none;flex-direction:column;align-items:center;gap:4px}
 .card .ans.on{display:flex}
+.card .ans div{display:flex;align-items:center;gap:12px}
+.card .pts{font-weight:700;color:var(--gold);letter-spacing:.06em}
+.clock{width:clamp(170px,38vh,300px);height:auto}
 .scale{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:820px}
 .scale span{padding:6px 14px;border-radius:999px;background:var(--plum-s);font-weight:600;color:var(--plum)}
-.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pw{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(44px,7vw,72px);line-height:1;width:clamp(110px,16vw,150px);height:clamp(110px,16vw,150px);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--plum);color:#fff}
+.pw-t{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(26px,4vw,44px)}
+.pw-d{color:var(--ink2);max-width:560px}
+.end{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(26px,4vw,44px)}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;setup&quot; id=&quot;setup&quot;&gt;
+  &lt;h3&gt;How often do you…?&lt;/h3&gt;
+  &lt;div class=&quot;lbl&quot;&gt;Teams&lt;/div&gt;
+  &lt;div class=&quot;row&quot; id=&quot;nteams&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;names&quot; id=&quot;names&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;lbl&quot;&gt;Mode&lt;/div&gt;
+  &lt;div class=&quot;mode&quot;&gt;
+    &lt;button class=&quot;opt on&quot; data-m=&quot;q&quot;&gt;Questions only&lt;small&gt;Só perguntas&lt;/small&gt;&lt;/button&gt;
+    &lt;button class=&quot;opt&quot; data-m=&quot;p&quot;&gt;Questions + power-ups&lt;small&gt;Com poderes: roubar pontos, trocar, ir para o 1º lugar…&lt;/small&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;b&quot; id=&quot;start&quot;&gt;Start ▶&lt;/button&gt;
+&lt;/div&gt;
 &lt;div class=&quot;teams&quot; id=&quot;teams&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;grid&quot; id=&quot;grid&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;card&quot; id=&quot;card&quot;&gt;
-  &lt;div class=&quot;n&quot; id=&quot;cn&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;q&quot; id=&quot;cq&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;scale&quot; id=&quot;cs&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;ans&quot; id=&quot;ca&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;acts&quot; id=&quot;acts&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
+&lt;div class=&quot;card&quot; id=&quot;card&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
 function pickBestVoice(sy){
     var voices=(sy.getVoices&amp;&amp;sy.getVoices())||[];
@@ -532,34 +642,94 @@ function pickBestVoice(sy){
     var anyEn=voices.filter(isEn); return anyEn[0]||voices[0]||null;
 }
 
-var MODE=&quot;guess&quot;, ITEMS=[{&quot;q&quot;: &quot;How often do you watch a movie at the cinema?&quot;}, {&quot;q&quot;: &quot;How often do you eat Italian food?&quot;}, {&quot;q&quot;: &quot;How often do you drink coffee in the morning?&quot;}, {&quot;q&quot;: &quot;How often do you read a newspaper?&quot;}, {&quot;q&quot;: &quot;How often do you listen to hip hop music?&quot;}, {&quot;q&quot;: &quot;How often do you exercise?&quot;}, {&quot;q&quot;: &quot;How often do you go to the beach?&quot;}, {&quot;q&quot;: &quot;How often do you eat chocolate?&quot;}, {&quot;q&quot;: &quot;How often do you eat fast food?&quot;}, {&quot;q&quot;: &quot;How often do you play video games?&quot;}, {&quot;q&quot;: &quot;How often do you go shopping?&quot;}, {&quot;q&quot;: &quot;How often do you clean your room?&quot;}, {&quot;q&quot;: &quot;How often do you watch anime?&quot;}, {&quot;q&quot;: &quot;How often do you read books?&quot;}, {&quot;q&quot;: &quot;How often do you do homework?&quot;}, {&quot;q&quot;: &quot;How often do you sing in the shower?&quot;}, {&quot;q&quot;: &quot;How often do you use social media?&quot;}, {&quot;q&quot;: &quot;How often do you come to class late?&quot;}, {&quot;q&quot;: &quot;How often do you come to class on time?&quot;}, {&quot;q&quot;: &quot;How often do you change your passwords?&quot;}], LBL=&quot;Guess the answer&quot;;
+var MODE=&quot;guess&quot;, ITEMS=[{&quot;q&quot;: &quot;How often do you watch a movie at the cinema?&quot;}, {&quot;q&quot;: &quot;How often do you eat Italian food?&quot;}, {&quot;q&quot;: &quot;How often do you drink coffee in the morning?&quot;}, {&quot;q&quot;: &quot;How often do you read a newspaper?&quot;}, {&quot;q&quot;: &quot;How often do you listen to hip hop music?&quot;}, {&quot;q&quot;: &quot;How often do you exercise?&quot;}, {&quot;q&quot;: &quot;How often do you go to the beach?&quot;}, {&quot;q&quot;: &quot;How often do you eat chocolate?&quot;}, {&quot;q&quot;: &quot;How often do you eat fast food?&quot;}, {&quot;q&quot;: &quot;How often do you play video games?&quot;}, {&quot;q&quot;: &quot;How often do you go shopping?&quot;}, {&quot;q&quot;: &quot;How often do you clean your room?&quot;}, {&quot;q&quot;: &quot;How often do you watch anime?&quot;}, {&quot;q&quot;: &quot;How often do you read books?&quot;}, {&quot;q&quot;: &quot;How often do you do homework?&quot;}, {&quot;q&quot;: &quot;How often do you sing in the shower?&quot;}, {&quot;q&quot;: &quot;How often do you use social media?&quot;}, {&quot;q&quot;: &quot;How often do you come to class late?&quot;}, {&quot;q&quot;: &quot;How often do you come to class on time?&quot;}, {&quot;q&quot;: &quot;How often do you change your passwords?&quot;}], LBL=&quot;Guess the answer&quot;, DEFPTS=10;
 var SPK=&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;path d=&quot;M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z&quot; fill=&quot;currentColor&quot;/&gt;&lt;path d=&quot;M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&#x27;;
 var $=function(x){return document.getElementById(x);};
 function speak(t){ try{ var s=speechSynthesis; s.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang=&#x27;en-US&#x27;; u.rate=.85; var v=pickBestVoice(s); if(v) u.voice=v; s.speak(u);}catch(e){} }
 function sayBtn(t){ var b=document.createElement(&#x27;button&#x27;); b.className=&#x27;say&#x27;; b.title=&#x27;Ouvir&#x27;; b.innerHTML=SPK; b.onclick=function(e){ e.stopPropagation(); speak(t); }; return b; }
+function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
 var COLORS=[&#x27;#56468A&#x27;,&#x27;#B9707A&#x27;,&#x27;#3C8580&#x27;,&#x27;#C99A3E&#x27;,&#x27;#7A6BAE&#x27;,&#x27;#2F6F6A&#x27;];
-var T=[{n:&#x27;Team A&#x27;,s:0,c:&#x27;#56468A&#x27;},{n:&#x27;Team B&#x27;,s:0,c:&#x27;#B9707A&#x27;}];
-try{ var nm=(window.frameElement&amp;&amp;window.frameElement.getAttribute(&#x27;data-names&#x27;))||&#x27;&#x27;; }catch(e){}
-function teams(){ var w=$(&#x27;teams&#x27;); w.innerHTML=&#x27;&#x27;; T.forEach(function(t,i){ var d=document.createElement(&#x27;div&#x27;); d.className=&#x27;tm&#x27;; d.style.setProperty(&#x27;--c&#x27;,t.c);
-  d.innerHTML=&#x27;&lt;input value=&quot;&#x27;+t.n+&#x27;&quot;&gt;&lt;button&gt;−&lt;/button&gt;&lt;span class=&quot;sc&quot;&gt;&#x27;+t.s+&#x27;&lt;/span&gt;&lt;button&gt;+&lt;/button&gt;&#x27;;
-  d.querySelector(&#x27;input&#x27;).oninput=function(){ t.n=this.value; };
-  var bs=d.querySelectorAll(&#x27;button&#x27;); bs[0].onclick=function(){ t.s=Math.max(0,t.s-1); teams(); }; bs[1].onclick=function(){ t.s++; teams(); };
-  w.appendChild(d); }); }
-var cur=-1;
-function grid(){ var g=$(&#x27;grid&#x27;); g.innerHTML=&#x27;&#x27;; var cols=ITEMS.length&gt;12?6:(ITEMS.length&gt;8?5:3); g.style.setProperty(&#x27;--cols&#x27;,cols);
-  ITEMS.forEach(function(it,i){ var b=document.createElement(&#x27;button&#x27;); b.className=&#x27;tile&#x27;+(it.done?&#x27; done&#x27;:&#x27;&#x27;); b.style.setProperty(&#x27;--c&#x27;,COLORS[i%COLORS.length]); b.textContent=i+1; b.onclick=function(){ open(i); }; g.appendChild(b); }); }
-function open(i){ cur=i; var it=ITEMS[i]; $(&#x27;cn&#x27;).textContent=LBL+&#x27; · &#x27;+(i+1);
-  var q=$(&#x27;cq&#x27;); q.innerHTML=&#x27;&#x27;; q.className=&#x27;q&#x27;+(MODE===&#x27;fix&#x27;?&#x27; bad&#x27;:&#x27;&#x27;); var s=document.createElement(&#x27;span&#x27;); s.textContent=it.q; q.appendChild(s); if(MODE===&#x27;guess&#x27;) q.appendChild(sayBtn(it.q));
-  var sc=$(&#x27;cs&#x27;); sc.innerHTML=&#x27;&#x27;; if(MODE===&#x27;guess&#x27;){ [&#x27;always&#x27;,&#x27;usually&#x27;,&#x27;often&#x27;,&#x27;sometimes&#x27;,&#x27;rarely&#x27;,&#x27;never&#x27;].forEach(function(w){ var e=document.createElement(&#x27;span&#x27;); e.textContent=w; sc.appendChild(e); }); }
-  var a=$(&#x27;ca&#x27;); a.className=&#x27;ans&#x27;; a.innerHTML=&#x27;&#x27;; if(MODE===&#x27;fix&#x27;){ var t=document.createElement(&#x27;span&#x27;); t.textContent=it.a; a.appendChild(t); a.appendChild(sayBtn(it.a)); }
-  var ac=$(&#x27;acts&#x27;); ac.innerHTML=&#x27;&#x27;;
-  if(MODE===&#x27;fix&#x27;){ var r=document.createElement(&#x27;button&#x27;); r.className=&#x27;b&#x27;; r.textContent=&#x27;Mostrar correção&#x27;; r.onclick=function(){ a.classList.add(&#x27;on&#x27;); r.disabled=true; }; ac.appendChild(r); }
-  T.forEach(function(t,k){ var p=document.createElement(&#x27;button&#x27;); p.className=&#x27;b o&#x27;; p.textContent=&#x27;+1 &#x27;+t.n; p.onclick=function(){ t.s++; teams(); close(); }; ac.appendChild(p); });
-  var c=document.createElement(&#x27;button&#x27;); c.className=&#x27;b o&#x27;; c.textContent=&#x27;Voltar&#x27;; c.onclick=close; ac.appendChild(c);
-  $(&#x27;card&#x27;).classList.add(&#x27;on&#x27;); }
-function close(){ if(cur&gt;=0) ITEMS[cur].done=true; cur=-1; $(&#x27;card&#x27;).classList.remove(&#x27;on&#x27;); grid(); }
+var NT=2, PW=false, T=[], turn=0, cells=[];
+var NAMES=[&#x27;Team A&#x27;,&#x27;Team B&#x27;,&#x27;Team C&#x27;,&#x27;Team D&#x27;,&#x27;Team E&#x27;,&#x27;Team F&#x27;];
+/* ---------- tempo por extenso ---------- */
+var NUM=[&#x27;twelve&#x27;,&#x27;one&#x27;,&#x27;two&#x27;,&#x27;three&#x27;,&#x27;four&#x27;,&#x27;five&#x27;,&#x27;six&#x27;,&#x27;seven&#x27;,&#x27;eight&#x27;,&#x27;nine&#x27;,&#x27;ten&#x27;,&#x27;eleven&#x27;,&#x27;twelve&#x27;,&#x27;thirteen&#x27;,&#x27;fourteen&#x27;,&#x27;fifteen&#x27;,&#x27;sixteen&#x27;,&#x27;seventeen&#x27;,&#x27;eighteen&#x27;,&#x27;nineteen&#x27;];
+var TENS={20:&#x27;twenty&#x27;,30:&#x27;thirty&#x27;,40:&#x27;forty&#x27;,50:&#x27;fifty&#x27;};
+function n2w(n){ if(n&lt;20) return n===0?&#x27;&#x27;:NUM[n]; var t=Math.floor(n/10)*10, u=n%10; return TENS[t]+(u?&#x27;-&#x27;+NUM[u]:&#x27;&#x27;); }
+function timeWays(h,m){ var hh=h%12===0?12:h%12, nx=(hh%12)+1, w=[];
+  if(m===0) w.push(&quot;It&#x27;s &quot;+NUM[hh]+&quot; o&#x27;clock.&quot;);
+  else w.push(&quot;It&#x27;s &quot;+NUM[hh]+&quot; &quot;+(m&lt;10?&#x27;oh-&#x27;+NUM[m]:n2w(m))+&quot;.&quot;);
+  if(m===15) w.push(&quot;It&#x27;s a quarter past &quot;+NUM[hh]+&quot;.&quot;);
+  if(m===30) w.push(&quot;It&#x27;s half past &quot;+NUM[hh]+&quot;.&quot;);
+  if(m===45) w.push(&quot;It&#x27;s a quarter to &quot;+NUM[nx]+&quot;.&quot;);
+  return w; }
+function clockSVG(h,m){ var a=(m/60)*360, b=((h%12)+m/60)/12*360, t=&#x27;&#x27;;
+  for(var i=0;i&lt;12;i++){ var r=i*30*Math.PI/180; t+=&#x27;&lt;line x1=&quot;&#x27;+(100+78*Math.sin(r))+&#x27;&quot; y1=&quot;&#x27;+(100-78*Math.cos(r))+&#x27;&quot; x2=&quot;&#x27;+(100+88*Math.sin(r))+&#x27;&quot; y2=&quot;&#x27;+(100-88*Math.cos(r))+&#x27;&quot; stroke=&quot;#24213A&quot; stroke-width=&quot;&#x27;+(i%3?2:4)+&#x27;&quot; stroke-linecap=&quot;round&quot;/&gt;&#x27;; }
+  for(var k=1;k&lt;=12;k++){ var q=k*30*Math.PI/180; t+=&#x27;&lt;text x=&quot;&#x27;+(100+64*Math.sin(q))+&#x27;&quot; y=&quot;&#x27;+(100-64*Math.cos(q)+6)+&#x27;&quot; text-anchor=&quot;middle&quot; font-family=&quot;Fraunces,serif&quot; font-size=&quot;17&quot; fill=&quot;#24213A&quot;&gt;&#x27;+k+&#x27;&lt;/text&gt;&#x27;; }
+  return &#x27;&lt;svg class=&quot;clock&quot; viewBox=&quot;0 0 200 200&quot;&gt;&lt;circle cx=&quot;100&quot; cy=&quot;100&quot; r=&quot;96&quot; fill=&quot;#fff&quot; stroke=&quot;#56468A&quot; stroke-width=&quot;6&quot;/&gt;&#x27;+t+
+    &#x27;&lt;line x1=&quot;100&quot; y1=&quot;100&quot; x2=&quot;100&quot; y2=&quot;54&quot; stroke=&quot;#24213A&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot; transform=&quot;rotate(&#x27;+b+&#x27; 100 100)&quot;/&gt;&#x27;+
+    &#x27;&lt;line x1=&quot;100&quot; y1=&quot;100&quot; x2=&quot;100&quot; y2=&quot;30&quot; stroke=&quot;#B9707A&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot; transform=&quot;rotate(&#x27;+a+&#x27; 100 100)&quot;/&gt;&#x27;+
+    &#x27;&lt;circle cx=&quot;100&quot; cy=&quot;100&quot; r=&quot;6&quot; fill=&quot;#24213A&quot;/&gt;&lt;/svg&gt;&#x27;; }
+/* ---------- poderes ---------- */
+var POWERS=[
+ {k:&#x27;steal&#x27;,i:&#x27;⇠&#x27;,t:&#x27;Steal 10 points&#x27;,d:&#x27;Roube 10 pontos de um time.&#x27;,target:true,f:function(me,o){ var v=Math.min(10,o.s); o.s-=v; me.s+=v; }},
+ {k:&#x27;swap&#x27;,i:&#x27;⇄&#x27;,t:&#x27;Swap points&#x27;,d:&#x27;Troque a sua pontuação com a de outro time.&#x27;,target:true,f:function(me,o){ var x=me.s; me.s=o.s; o.s=x; }},
+ {k:&#x27;first&#x27;,i:&#x27;1st&#x27;,t:&#x27;Go to first place&#x27;,d:&#x27;Sua pontuação vira a do 1º lugar + 5.&#x27;,f:function(me){ var mx=Math.max.apply(null,T.map(function(t){return t.s;})); me.s=mx+5; }},
+ {k:&#x27;double&#x27;,i:&#x27;×2&#x27;,t:&#x27;Double points&#x27;,d:&#x27;Seus pontos dobram!&#x27;,f:function(me){ me.s*=2; }},
+ {k:&#x27;gift&#x27;,i:&#x27;→&#x27;,t:&#x27;Give 10 points&#x27;,d:&#x27;Dê 10 pontos para outro time.&#x27;,target:true,f:function(me,o){ var v=Math.min(10,me.s); me.s-=v; o.s+=v; }},
+ {k:&#x27;bonus&#x27;,i:&#x27;+20&#x27;,t:&#x27;+20 points&#x27;,d:&#x27;Bônus de 20 pontos.&#x27;,f:function(me){ me.s+=20; }},
+ {k:&#x27;bomb&#x27;,i:&#x27;−10&#x27;,t:&#x27;Oops! Lose 10 points&#x27;,d:&#x27;Você perde 10 pontos.&#x27;,f:function(me){ me.s=Math.max(0,me.s-10); }},
+ {k:&#x27;all&#x27;,i:&#x27;−10&#x27;,t:&#x27;Everyone loses 10&#x27;,d:&#x27;Todos os outros times perdem 10 pontos.&#x27;,f:function(me){ T.forEach(function(t){ if(t!==me) t.s=Math.max(0,t.s-10); }); }}
+];
+/* ---------- setup ---------- */
+function setup(){ var r=$(&#x27;nteams&#x27;); r.innerHTML=&#x27;&#x27;; for(var i=1;i&lt;=6;i++){ (function(i){ var b=el(&#x27;button&#x27;,&#x27;opt&#x27;+(i===NT?&#x27; on&#x27;:&#x27;&#x27;),i); b.onclick=function(){ NT=i; setup(); }; r.appendChild(b); })(i); }
+  var nm=$(&#x27;names&#x27;); var old=[].map.call(nm.querySelectorAll(&#x27;input&#x27;),function(x){return x.value;}); nm.innerHTML=&#x27;&#x27;;
+  for(var j=0;j&lt;NT;j++){ var inp=el(&#x27;input&#x27;); inp.value=old[j]||NAMES[j]; inp.style.setProperty(&#x27;--c&#x27;,COLORS[j]); nm.appendChild(inp); } }
+[].forEach.call(document.querySelectorAll(&#x27;.mode .opt&#x27;),function(b){ b.onclick=function(){ [].forEach.call(document.querySelectorAll(&#x27;.mode .opt&#x27;),function(x){x.classList.remove(&#x27;on&#x27;);}); b.classList.add(&#x27;on&#x27;); PW=b.getAttribute(&#x27;data-m&#x27;)===&#x27;p&#x27;; }; });
+$(&#x27;start&#x27;).onclick=function(){ T=[].map.call($(&#x27;names&#x27;).querySelectorAll(&#x27;input&#x27;),function(x,i){ return {n:x.value||NAMES[i],s:0,c:COLORS[i]}; });
+  cells=ITEMS.map(function(it,i){ return {t:&#x27;q&#x27;,i:i}; });
+  if(PW){ var np=Math.max(3,Math.round(ITEMS.length*0.3)); var pool=POWERS.slice(); for(var p=0;p&lt;np;p++){ if(!pool.length) pool=POWERS.slice(); var k=Math.floor(Math.random()*pool.length); cells.push({t:&#x27;p&#x27;,p:pool.splice(k,1)[0]}); } }
+  for(var s=cells.length-1;s&gt;0;s--){ var r=Math.floor(Math.random()*(s+1)); var x=cells[s]; cells[s]=cells[r]; cells[r]=x; }
+  turn=0; $(&#x27;setup&#x27;).style.display=&#x27;none&#x27;; teams(); grid(); };
+/* ---------- placar e tabuleiro ---------- */
+function teams(){ var w=$(&#x27;teams&#x27;); w.innerHTML=&#x27;&#x27;; T.forEach(function(t,i){ var d=el(&#x27;div&#x27;,&#x27;tm&#x27;+(i===turn&amp;&amp;T.length&gt;1?&#x27; turn&#x27;:&#x27;&#x27;)); d.style.setProperty(&#x27;--c&#x27;,t.c);
+  d.appendChild(el(&#x27;b&#x27;,null,t.n)); var mi=el(&#x27;button&#x27;,null,&#x27;−&#x27;), sc=el(&#x27;span&#x27;,&#x27;sc&#x27;,t.s), pl=el(&#x27;button&#x27;,null,&#x27;+&#x27;);
+  mi.onclick=function(){ t.s=Math.max(0,t.s-5); teams(); }; pl.onclick=function(){ t.s+=5; teams(); };
+  d.appendChild(mi); d.appendChild(sc); d.appendChild(pl); w.appendChild(d); }); }
+function grid(){ var g=$(&#x27;grid&#x27;); g.innerHTML=&#x27;&#x27;; var n=cells.length, cols=n&gt;20?7:(n&gt;12?6:(n&gt;8?5:3)); g.style.setProperty(&#x27;--cols&#x27;,cols);
+  cells.forEach(function(c,i){ var b=el(&#x27;button&#x27;,&#x27;tile&#x27;+(c.done?&#x27; done&#x27;:&#x27;&#x27;),i+1); b.style.setProperty(&#x27;--c&#x27;,COLORS[i%COLORS.length]); if(!c.done) b.onclick=function(){ open(i); }; g.appendChild(b); });
+  if(cells.every(function(c){return c.done;})) finish(); }
+function next(){ if(T.length&gt;1) turn=(turn+1)%T.length; teams(); }
+function card(){ var c=$(&#x27;card&#x27;); c.innerHTML=&#x27;&#x27;; c.classList.add(&#x27;on&#x27;); return c; }
+function closeCard(i){ cells[i].done=true; $(&#x27;card&#x27;).classList.remove(&#x27;on&#x27;); next(); grid(); }
+function who(c){ if(T.length&lt;2) return; var w=el(&#x27;div&#x27;,&#x27;who&#x27;,T[turn].n); w.style.setProperty(&#x27;--c&#x27;,T[turn].c); c.appendChild(w); }
+function open(i){ var cell=cells[i]; if(cell.t===&#x27;p&#x27;) return power(i,cell.p); var it=ITEMS[cell.i], pts=it.p||DEFPTS, c=card();
+  c.appendChild(el(&#x27;div&#x27;,&#x27;n&#x27;,LBL+&#x27; · &#x27;+(i+1))); who(c);
+  var q=el(&#x27;div&#x27;,&#x27;q&#x27;+(MODE===&#x27;fix&#x27;?&#x27; bad&#x27;:&#x27;&#x27;));
+  if(MODE===&#x27;clock&#x27;){ q.innerHTML=clockSVG(it.h,it.m); var ql=el(&#x27;div&#x27;,&#x27;q&#x27;,&#x27;What time is it?&#x27;); ql.appendChild(sayBtn(&#x27;What time is it?&#x27;)); c.appendChild(ql); }
+  else { q.appendChild(el(&#x27;span&#x27;,null,it.q)); if(MODE===&#x27;guess&#x27;) q.appendChild(sayBtn(it.q)); }
+  c.appendChild(q);
+  if(MODE===&#x27;guess&#x27;){ var sc=el(&#x27;div&#x27;,&#x27;scale&#x27;); [&#x27;always&#x27;,&#x27;usually&#x27;,&#x27;often&#x27;,&#x27;sometimes&#x27;,&#x27;rarely&#x27;,&#x27;never&#x27;].forEach(function(w){ sc.appendChild(el(&#x27;span&#x27;,null,w)); }); c.appendChild(sc); }
+  var a=el(&#x27;div&#x27;,&#x27;ans&#x27;); var lines=MODE===&#x27;clock&#x27;?timeWays(it.h,it.m):(MODE===&#x27;fix&#x27;?[it.a]:[]);
+  lines.forEach(function(L){ var d=el(&#x27;div&#x27;); d.appendChild(el(&#x27;span&#x27;,null,L)); d.appendChild(sayBtn(L)); a.appendChild(d); }); c.appendChild(a);
+  c.appendChild(el(&#x27;div&#x27;,&#x27;pts&#x27;,pts+&#x27; points&#x27;));
+  var ac=el(&#x27;div&#x27;,&#x27;acts&#x27;);
+  if(lines.length){ var r=el(&#x27;button&#x27;,&#x27;b o&#x27;,MODE===&#x27;clock&#x27;?&#x27;Mostrar resposta&#x27;:&#x27;Mostrar correção&#x27;); r.onclick=function(){ a.classList.add(&#x27;on&#x27;); r.disabled=true; }; ac.appendChild(r); }
+  var ok=el(&#x27;button&#x27;,&#x27;b&#x27;,&#x27;✓ Correct (+&#x27;+pts+&#x27;)&#x27;); ok.onclick=function(){ T[turn].s+=pts; closeCard(i); };
+  var no=el(&#x27;button&#x27;,&#x27;b o&#x27;,&#x27;✗ Wrong&#x27;); no.onclick=function(){ closeCard(i); };
+  ac.appendChild(ok); ac.appendChild(no); c.appendChild(ac); }
+function power(i,p){ var c=card(); c.appendChild(el(&#x27;div&#x27;,&#x27;n&#x27;,&#x27;Power-up · &#x27;+(i+1))); who(c);
+  c.appendChild(el(&#x27;div&#x27;,&#x27;pw&#x27;,p.i)); c.appendChild(el(&#x27;div&#x27;,&#x27;pw-t&#x27;,p.t)); c.appendChild(el(&#x27;div&#x27;,&#x27;pw-d&#x27;,p.d));
+  var me=T[turn], ac=el(&#x27;div&#x27;,&#x27;acts&#x27;);
+  if(p.target&amp;&amp;T.length&gt;1){ T.forEach(function(o){ if(o===me) return; var b=el(&#x27;button&#x27;,&#x27;b o&#x27;,o.n); b.onclick=function(){ p.f(me,o); closeCard(i); }; ac.appendChild(b); }); }
+  else { var b=el(&#x27;button&#x27;,&#x27;b&#x27;,&#x27;OK&#x27;); b.onclick=function(){ p.f(me); closeCard(i); }; ac.appendChild(b); }
+  c.appendChild(ac); teams(); }
+function finish(){ var c=card(); var best=T.slice().sort(function(a,b){return b.s-a.s;});
+  c.appendChild(el(&#x27;div&#x27;,&#x27;n&#x27;,&#x27;Game over&#x27;));
+  c.appendChild(el(&#x27;div&#x27;,&#x27;end&#x27;,T.length&gt;1?(best[0].n+&#x27; wins!&#x27;):(&#x27;Final score: &#x27;+best[0].s)));
+  var r=el(&#x27;div&#x27;,&#x27;acts&#x27;); best.forEach(function(t){ var s=el(&#x27;span&#x27;,&#x27;opt&#x27;,t.n+&#x27; · &#x27;+t.s); r.appendChild(s); }); c.appendChild(r);
+  var again=el(&#x27;button&#x27;,&#x27;b&#x27;,&#x27;Play again&#x27;); again.onclick=function(){ $(&#x27;card&#x27;).classList.remove(&#x27;on&#x27;); $(&#x27;setup&#x27;).style.display=&#x27;flex&#x27;; }; c.appendChild(again); }
 try{ speechSynthesis.getVoices(); }catch(e){}
-teams(); grid();
+setup();
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
 </section>
 
@@ -648,7 +818,7 @@ try{ if(window.speechSynthesis) speechSynthesis.getVoices(); }catch(e){}
 [].forEach.call(document.querySelectorAll('[data-ak]'),function(b){
   var a=b.closest('.rv-area'); if(!a) return;
   var ic=b.querySelector('svg'); ic=ic?ic.outerHTML+' ':'';
-  var its=[].slice.call(a.querySelectorAll('.fx,.person,.blank,.trow:not(.ex),.tc,.pic,.mq,.q2'));
+  var its=[].slice.call(a.querySelectorAll('.fx,.person,.blank,.trow:not(.ex),.tc,.pic,.mq,.q2,.tq'));
   its.sort(function(x,y){ return (+x.getAttribute('data-ord')||0)-(+y.getAttribute('data-ord')||0); });
   function n(){ return its.filter(function(x){ return x.classList.contains('shown'); }).length; }
   function upd(){ var k=n(); b.innerHTML = k<its.length ? ic+'Próxima resposta <small class="akn">'+k+'/'+its.length+'</small>' : 'Esconder respostas'; }
@@ -695,7 +865,7 @@ window.__lessonNav={
 if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
 
 var nw=null;
-var GUIDE="<h1>Teachers Guide · Output frequency<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · adverbs of frequency, how often?, weekly frequency<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#p1\">1 Revisão<\/a> · <a href=\"#p2\">2 Weekly frequency<\/a> · <a href=\"#p3\">3 Exercises<\/a> · <a href=\"#p4\">4 Jogo<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>Output frequency<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2–3<\/td><td>Revisão: frequency e how often?<\/td><td>7 min<\/td><\/tr>\n<tr><td>4<\/td><td>Weekly frequency → <b>drills<\/b> (oral)<\/td><td>13 min<\/td><\/tr>\n<tr><td>5–8<\/td><td>Exercises: word order, multiple choice, my routine, correct the mistakes<\/td><td>30 min<\/td><\/tr>\n<tr><td>9<\/td><td>Jogo How often do you…? (caso sobre tempo)<\/td><td>10 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"p1\">🔁 Passo 1 · Slides 2–3 · Revisão<\/h2>\n<p>Iniciar aula relembrando o conteúdo anterior<\/p>\n\n<h2 id=\"p2\">📅 Passo 2 · Slide 4 · Weekly frequency<\/h2>\n<p>e explicando sobre a frequência semanal. Fazer leitura do vocabulário e drills para fixação.<\/p>\n<div class=\"tip\">💡 Os quadradinhos mostram os dias da semana em que a ação acontece (once a week = 1 dia, every other day = dia sim, dia não).<\/div>\n<p><b>Drills:<\/b><\/p>\n<ol class=\"small\">\n<li>Com que frequência você se exercita? \\ vai para a academia \\ passeia com o cachorro<\/li>\n<li>Com que frequência ela cozinha? \\ lê \\ assiste tv<\/li>\n<li>Nós jogamos futebol 1x na semana \\ 2x \\ 4x<\/li>\n<li>Ela raramente bebe café \\ frequentemente \\ geralmente<\/li>\n<li>Ele come massa todos os dias \\ dia sim, dia não \\ 3x na semana<\/li>\n<li>Eu sempre leio no final de semana \\ pedalo \\ corro<\/li>\n<\/ol>\n\n<h2 id=\"p3\">✏️ Passo 3 · Slides 5–8 · Exercises<\/h2>\n<p>Aplicar exercícios de fixação do Cool english<\/p>\n<ol class=\"small\">\n<li>word order<\/li>\n<li>multiple choice<\/li>\n<li>my routine<\/li>\n<li>correct the mistakes<\/li>\n<\/ol>\n<div class=\"tip\">💡 Recriados do Cool English (Adverbs of Frequency). Ficaram de fora os itens com estruturas que os alunos ainda não viram (verb to be + advérbio, can, would, present continuous, horários); alguns foram adaptados (ex.: \"at seven am\" → \"early\", \"before 10pm\" → \"early\", \"before leaving the house\" → \"in the morning\"). Expressões novas (get stuck in traffic, snack too much, spear…) foram mantidas: o vocabulário novo aparece de forma implícita. Advérbios novos como normally, occasionally, hardly ever e frequently foram mantidos de propósito.<br><br>\n<b>Word order (slide 5)<\/b> e <b>multiple choice (slide 6)<\/b>: respostas uma por uma com <b>Próxima resposta<\/b> ou clicando no item.<br>\n<b>My routine (slide 7)<\/b>: clique na lacuna para escolher o advérbio que o aluno disser (always → usually → often → sometimes → rarely → never).<br>\n<b>Correct the mistakes (slide 8)<\/b>: tabuleiro com placar de 2 times (dá para renomear). Clique no número, o aluno corrige a frase, clique em <b>Mostrar correção<\/b> e dê o ponto.<\/div>\n\n<h2 id=\"p4\">🎲 Passo 4 · Slide 9 · Jogo<\/h2>\n<p>Caso sobre tempo, finalizar aula com competição no baamboozle.<\/p>\n<div class=\"tip\">💡 Recriado do Baamboozle (How Often Do You…?). Um aluno escolhe um número e tenta adivinhar com que frequência o colega (ou a professora) faz aquilo; quem responde diz a frase completa (I often eat chocolate). Acertou o palpite, ganha o ponto. Ficaram de fora só as perguntas com horários (before 11pm, before 6am).<\/div>";
+var GUIDE="<h1>Teachers Guide · Output frequency<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · adverbs of frequency, how often?, weekly frequency<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#p1\">1 Revisão<\/a> · <a href=\"#p2\">2 Weekly frequency<\/a> · <a href=\"#p3\">3 Exercises<\/a> · <a href=\"#p4\">4 Jogo<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>Output frequency<\/p>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2–3<\/td><td>Revisão: frequency e how often?<\/td><td>7 min<\/td><\/tr>\n<tr><td>4<\/td><td>Weekly frequency → <b>drills<\/b> (oral)<\/td><td>13 min<\/td><\/tr>\n<tr><td>5–8<\/td><td>Exercises: word order, multiple choice, my routine, correct the mistakes<\/td><td>30 min<\/td><\/tr>\n<tr><td>9<\/td><td>Jogo How often do you…? (caso sobre tempo)<\/td><td>10 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"p1\">🔁 Passo 1 · Slides 2–3 · Revisão<\/h2>\n<p>Iniciar aula relembrando o conteúdo anterior<\/p>\n\n<h2 id=\"p2\">📅 Passo 2 · Slide 4 · Weekly frequency<\/h2>\n<p>e explicando sobre a frequência semanal. Fazer leitura do vocabulário e drills para fixação.<\/p>\n<div class=\"tip\">💡 Os quadradinhos mostram os dias da semana em que a ação acontece (once a week = 1 dia, every other day = dia sim, dia não).<\/div>\n<p><b>Drills:<\/b><\/p>\n<ol class=\"small\">\n<li>Com que frequência você se exercita? \\ vai para a academia \\ passeia com o cachorro<\/li>\n<li>Com que frequência ela cozinha? \\ lê \\ assiste tv<\/li>\n<li>Nós jogamos futebol 1x na semana \\ 2x \\ 4x<\/li>\n<li>Ela raramente bebe café \\ frequentemente \\ geralmente<\/li>\n<li>Ele come massa todos os dias \\ dia sim, dia não \\ 3x na semana<\/li>\n<li>Eu sempre leio no final de semana \\ pedalo \\ corro<\/li>\n<\/ol>\n\n<h2 id=\"p3\">✏️ Passo 3 · Slides 5–8 · Exercises<\/h2>\n<p>Aplicar exercícios de fixação do Cool english<\/p>\n<ol class=\"small\">\n<li>word order<\/li>\n<li>multiple choice<\/li>\n<li>my routine<\/li>\n<li>correct the mistakes<\/li>\n<\/ol>\n<div class=\"tip\">💡 Recriados do Cool English (Adverbs of Frequency). Ficaram de fora os itens com estruturas que os alunos ainda não viram (verb to be + advérbio, can, would, present continuous, horários); alguns foram adaptados (ex.: \"at seven am\" → \"early\", \"before 10pm\" → \"early\", \"before leaving the house\" → \"in the morning\"). Expressões novas (get stuck in traffic, snack too much, spear…) foram mantidas: o vocabulário novo aparece de forma implícita. Advérbios novos como normally, occasionally, hardly ever e frequently foram mantidos de propósito.<br><br>\n<b>Word order (slide 5)<\/b> e <b>multiple choice (slide 6)<\/b>: respostas uma por uma com <b>Próxima resposta<\/b> ou clicando no item.<br>\n<b>My routine (slide 7)<\/b>: clique na lacuna para escolher o advérbio que o aluno disser (always → usually → often → sometimes → rarely → never).<br>\n<b>Correct the mistakes (slide 8)<\/b>: na tela inicial escolha quantos times (1 a 6, nomes editáveis) e o modo (só perguntas ou com poderes especiais: roubar pontos, trocar, ir para o 1º lugar…). Clique no número, o aluno corrige a frase, <b>Mostrar correção<\/b>, e marque Correct ou Wrong; a vez passa para o próximo time.<\/div>\n\n<h2 id=\"p4\">🎲 Passo 4 · Slide 9 · Jogo<\/h2>\n<p>Caso sobre tempo, finalizar aula com competição no baamboozle.<\/p>\n<div class=\"tip\">💡 Recriado do Baamboozle (How Often Do You…?). Um aluno escolhe um número e tenta adivinhar com que frequência o colega (ou a professora) faz aquilo; quem responde diz a frase completa (I often eat chocolate). Acertou o palpite, clique em Correct. Mesma tela inicial: número de times e modo com ou sem poderes especiais. Ficaram de fora só as perguntas com horários (before 11pm, before 6am).<\/div>";
 var GCSS='body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:18px 22px 60px;background:#fffdf5;color:#333;line-height:1.55;font-size:15px;max-width:820px}h1{font-size:21px;margin:0 0 6px}h2{scroll-margin-top:56px;font-size:18px;margin:28px 0 8px;padding:8px 12px;background:#FFD97D;border-radius:10px}.meta{color:#666}.toc{position:sticky;top:0;background:#fffdf5ee;padding:8px 0;border-bottom:1px solid #eee;font-size:13px}.toc a{color:#2a8fb8;text-decoration:none;font-weight:bold}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid #ddd;padding:6px 9px;text-align:left}th{background:#A8E6CF}.tip{background:#eef9ff;border-left:4px solid #5BC4E8;padding:8px 12px;border-radius:6px}code{background:#eee;padding:1px 5px;border-radius:4px}ol.small{font-size:13.5px}li{margin:4px 0}@media print{.toc{display:none}}';
 function guideDoc(){ return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Teachers Guide · Output frequency</title><style>'+GCSS+'</style></head><body>'+GUIDE+'</body></html>'; }
 
