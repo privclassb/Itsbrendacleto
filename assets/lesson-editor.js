@@ -253,14 +253,17 @@
         return wrap;
       }
 
-      // Imagens salvas antes desse recurso existir (ou coladas direto no
-      // slide por fora do fluxo normal) viram arrastáveis também, com uma
-      // posição/tamanho inicial razoável.
+      // Imagens inseridas pelo editor antes desse recurso existir (salvas
+      // sem o wrapper) viram arrastáveis também, com uma posição/tamanho
+      // inicial razoável. Só mexe em imagens que o próprio editor subiu
+      // (hospedadas no Storage do Supabase) — imagens que já fazem parte
+      // do conteúdo da aula (ex.: ícones de vocabulário) ficam intactas.
       function wireAllImages() {
         var stage = document.getElementById('stage');
         if (!stage) return;
         [].forEach.call(stage.querySelectorAll('img'), function (img) {
           if (img.closest('.le-img-wrap')) return;
+          if (img.src.indexOf(SUPABASE_URL + '/storage/') !== 0) return;
           var host = img.parentNode;
           if (!host) return;
           var wrap = document.createElement('div');
