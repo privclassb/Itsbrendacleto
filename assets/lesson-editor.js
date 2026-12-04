@@ -152,6 +152,7 @@
         '<button type="button" class="le-dup">Duplicar slide</button>' +
         '<button type="button" class="le-img">🖼️ Imagem</button>' +
         '<button type="button" class="le-danger le-del">Excluir slide</button>' +
+        '<button type="button" class="le-danger le-reset">↩️ Restaurar original</button>' +
         '<button type="button" class="le-save">💾 Salvar</button>' +
         '<button type="button" class="le-close">Fechar edição</button>';
       document.body.appendChild(toolbar);
@@ -339,6 +340,15 @@
         cur.parentNode.removeChild(cur);
         rebuild(Math.max(0, idx - 1));
         toast('Slide excluído.');
+      });
+
+      toolbar.querySelector('.le-reset').addEventListener('click', function () {
+        if (!window.confirm('Restaurar a versão original desta aula? Isso apaga toda personalização salva (textos, slides e imagens adicionados por aqui) e volta pro conteúdo padrão do arquivo. Não tem como desfazer.')) return;
+        toast('Restaurando...');
+        sb.from('lesson_overrides').delete().eq('lesson_slug', slug).then(function (res) {
+          if (res.error) { toast('Erro ao restaurar: ' + res.error.message); return; }
+          location.reload();
+        }).catch(function () { toast('Erro ao restaurar.'); });
       });
 
       toolbar.querySelector('.le-img').addEventListener('click', function () {
