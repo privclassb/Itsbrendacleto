@@ -230,8 +230,7 @@ svg.ill{width:100%;height:auto;max-height:60vh;display:block}
 .vcv{display:flex;flex-direction:column;gap:8px;justify-content:center;min-height:0}
 .vcbox{position:relative;width:min(100%,calc((100vh - 290px)*16/9));aspect-ratio:16/9;background:#24213A;border-radius:16px;overflow:hidden}
 .vcbox iframe,#vc-player{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vccover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#24213A}
-.vccover.off{display:none}
+.vccap{position:absolute;left:0;right:0;bottom:0;height:22%;background:#24213A;pointer-events:none}
 .vcctr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .vcsrc{font-size:12px;color:var(--ink2);margin-left:auto}
 .vcside{display:flex;flex-direction:column;gap:10px;justify-content:center}
@@ -328,7 +327,7 @@ body.presenting .exit-presenting{display:flex}
 
 <section class="slide">
   <div class="wrap vcw">
-    <div class="gh"><span>Activity 1 &middot; <em style="color:var(--plum)">video clips</em></span><span class="vclab">Listen and say the places you hear.</span></div>
+    <div class="gh"><span>Activity 1 &middot; <em style="color:var(--plum)">video clips</em></span><span class="vclab">Listen and say the place you hear.</span></div>
     <div class="vcset" id="vc-set">
       <div class="lbl">Teams</div><div class="vcrow" id="vc-nt"></div><div class="vcnames" id="vc-names"></div>
       <button class="btn" id="vc-go">Start &#9654;</button>
@@ -336,9 +335,9 @@ body.presenting .exit-presenting{display:flex}
     <div class="vcteams" id="vc-teams"></div>
     <div class="vcmenu" id="vc-menu"></div>
     <div class="vcplay" id="vc-play">
-      <div class="vcv"><div class="vcbox"><div id="vc-player"></div><div class="vccover" id="vc-cover"><button class="btn" id="vc-start">&#9654; Play clip</button></div></div>
+      <div class="vcv"><div class="vcbox"><div id="vc-player"></div></div>
         <div class="vcctr"><button class="btn ghost" id="vc-back">&#9664; Clips</button><button class="btn ghost" id="vc-again">&#8635; Ouvir de novo</button><span class="vcsrc" id="vc-src"></span></div></div>
-      <div class="vcside"><span class="lbl" id="vc-cn"></span><div class="vctask">Which <em>places</em> do you hear?</div><div class="vcpl" id="vc-pl"></div>
+      <div class="vcside"><span class="lbl" id="vc-cn"></span><div class="vctask">Which <em>place</em> do you hear?</div><div class="vcpl" id="vc-pl"></div>
         <button class="btn" id="vc-rev">Reveal</button></div>
     </div>
   </div>
@@ -741,10 +740,10 @@ document.getElementById('noteBtn').addEventListener('click',function(){
     var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; document.head.appendChild(sc); }
 })();
 
-/* video clips: trechos oficiais do YouTube, um depois do outro */
+/* video clips: trechos do getyarn.io (audio real, legenda coberta) */
 (function(){ var root=document.getElementById('vc-menu'); if(!root) return;
-  var C=[{"s": [{"id": "u-GiVTZsrcQ", "a": 160, "b": 170, "sh": "Friends"}, {"id": "k6aloFwLASQ", "a": 224, "b": 234, "sh": "Friends"}], "p": ["Airport", "Restaurant"]}, {"s": [{"id": "SQq6BmcLJwA", "a": 107, "b": 117, "sh": "Friends"}, {"id": "yWmeBoVXwrE", "a": 107, "b": 117, "sh": "Friends"}], "p": ["Beach", "Museum"]}, {"s": [{"id": "QCdqHswGS5A", "a": 1, "b": 11, "sh": "Friends"}, {"id": "G3JZ4uMu4YQ", "a": 0, "b": 10, "sh": "Friends"}], "p": ["Park", "Post office"]}, {"s": [{"id": "4TMi9EMRyQc", "a": 50, "b": 61, "sh": "The Office"}, {"id": "h95DooxMFsk", "a": 15, "b": 25, "sh": "The Office"}], "p": ["Hospital", "Hotel"]}, {"s": [{"id": "C7zy1OQ-2f0", "a": 14, "b": 24, "sh": "Young Sheldon"}, {"id": "WohPy9rokLk", "a": 9, "b": 19, "sh": "Young Sheldon"}], "p": ["Mall", "Church"]}, {"s": [{"id": "hyRSmEqYIig", "a": 181, "b": 191, "sh": "Friends"}, {"id": "R6Gt_mAHq6U", "a": 67, "b": 77, "sh": "Brooklyn Nine-Nine"}], "p": ["Police station", "Prison"]}, {"s": [{"id": "ryNxl-lpOME", "a": 40, "b": 50, "sh": "Seinfeld"}, {"id": "z3yn5i_UPj8", "a": 77, "b": 87, "sh": "Family Matters"}], "p": ["Movies", "School"]}, {"s": [{"id": "Dnxq8lonIBU", "a": 169, "b": 180, "sh": "The Middle"}], "p": ["Bank", "Cleaners", "Drugstore"]}, {"s": [{"id": "XX_WErDgCag", "a": 103, "b": 113, "sh": "The Office"}, {"id": "QFMHbHLNq2k", "a": 249, "b": 259, "sh": "Modern Family"}], "p": ["Supermarket", "Airport"]}, {"s": [{"id": "9v9A7Y1KRZU", "a": 81, "b": 91, "sh": "Two and a Half Men"}, {"id": "plgokMdHX_4", "a": 158, "b": 168, "sh": "American Dad"}], "p": ["Bank", "Library"]}], COL=['#56468A','#B9707A','#3C8580','#C99A3E','#7A6BAE','#4F7A9A'], TC=['#56468A','#B9707A','#3C8580','#C99A3E','#7A6BAE','#4F7A9A','#8C5E86','#6A8F4E','#A0584E','#3F6F8F'];
-  var N=2, T=[], cur=-1, seg=0, done={}, P=null, ready=false, pend=null, timer=null;
+  var C=[{"id":"6402cb71-e43b-4fba-8cf1-0c2a26c370d5","p":["Airport"]},{"id":"74de4d0d-047e-421c-9c34-6105c613e577","p":["Restaurant"]},{"id":"965da196-c957-48a5-8929-2a04da3f462b","p":["Park"]},{"id":"559022c5-91d4-4a14-9c4d-7714e0664bdf","p":["Post office"]},{"id":"47b56336-fe33-412b-afb2-d76e2da7bb5a","p":["Hospital"]},{"id":"12348e83-f5e1-4df7-b517-aac61e3685de","p":["Hotel"]},{"id":"c23da2ab-7f95-4bda-afab-9d9f9d491601","p":["Mall"]},{"id":"20133a4d-874a-4a4d-8bba-da2c5755265b","p":["Church"]},{"id":"19c5dab7-b14d-4a93-a160-a1891c1a386e","p":["Police station"]},{"id":"23a74e9a-fbee-425c-a91c-2d5b68045050","p":["Prison"]},{"id":"fef67caa-dd64-4f37-b566-115b861c2459","p":["Movies"]},{"id":"a1ba098b-537b-4be2-a8fc-ca6d42cc0c02","p":["School"]},{"id":"c1cb1f2e-7359-4adc-b7d9-414be05b3827","p":["Bank"]},{"id":"02c374c5-b08a-48ac-a997-790d28dbf68b","p":["Pharmacy"]},{"id":"9db1f77f-7199-4865-adbb-290602b5f490","p":["Beach"]},{"id":"f811ba41-1300-4ba4-93ab-32b2af35e5e1","p":["Museum"]},{"id":"4e1825af-966c-426f-a463-b4374cadb86a","p":["Supermarket"]},{"id":"55d9f05b-51c0-4afe-ae20-a95e863bb079","p":["Library"]}], COL=['#56468A','#B9707A','#3C8580','#C99A3E','#7A6BAE','#4F7A9A'], TC=['#56468A','#B9707A','#3C8580','#C99A3E','#7A6BAE','#4F7A9A','#8C5E86','#6A8F4E','#A0584E','#3F6F8F'];
+  var N=2, T=[], cur=-1, done={};
   function $(i){return document.getElementById(i)}
   function names(){ var h=''; for(var i=0;i<N;i++) h+='<input id="vc-tn'+i+'" style="--c:'+COL[i]+'" value="Team '+(i+1)+'">'; $('vc-names').innerHTML=h; }
   var nt=$('vc-nt'); for(var k=1;k<=6;k++){ (function(k){ var b=document.createElement('button'); b.className='vcopt'+(k===N?' on':''); b.textContent=k; b.onclick=function(){ N=k; [].forEach.call(nt.children,function(x){x.classList.remove('on')}); b.classList.add('on'); names(); }; nt.appendChild(b); })(k); }
@@ -753,31 +752,20 @@ document.getElementById('noteBtn').addEventListener('click',function(){
     d.innerHTML='<b></b><button>&minus;</button><span class="sc">'+t.s+'</span><button>+</button>'; d.querySelector('b').textContent=t.n;
     var bs=d.querySelectorAll('button'); bs[0].onclick=function(){ t.s=Math.max(0,t.s-1); teams(); }; bs[1].onclick=function(){ t.s++; teams(); }; w.appendChild(d); }); }
   $('vc-go').onclick=function(){ T=[]; for(var i=0;i<N;i++) T.push({n:($('vc-tn'+i).value||'Team '+(i+1)).trim(),s:0}); $('vc-set').style.display='none'; $('vc-teams').classList.add('on'); teams(); menu(); };
-  function menu(){ root.innerHTML=''; C.forEach(function(c,i){ var b=document.createElement('button'); b.className='vctile'+(done[i]?' done':''); b.style.setProperty('--c',TC[i]);
+  function menu(){ root.innerHTML=''; C.forEach(function(c,i){ var b=document.createElement('button'); b.className='vctile'+(done[i]?' done':''); b.style.setProperty('--c',TC[i%TC.length]);
     b.innerHTML='<small>Clip</small>'+(i+1); b.onclick=function(){ open(i); }; root.appendChild(b); }); root.classList.add('on'); $('vc-play').classList.remove('on'); }
-  function stop(){ if(timer){ clearInterval(timer); timer=null; } try{ P&&P.pauseVideo(); }catch(e){} }
-  function playSeg(){ var s=C[cur].s[seg]; $('vc-src').textContent=s.sh+' (YouTube)';
-    var go=function(){ P.loadVideoById({videoId:s.id,startSeconds:s.a,endSeconds:s.b}); if(timer) clearInterval(timer);
-      timer=setInterval(function(){ try{ if(P.getCurrentTime()>=s.b-0.15){ next(); } }catch(e){} },200); };
-    if(ready) go(); else pend=go; }
-  function next(){ if(timer){ clearInterval(timer); timer=null; } try{ P.pauseVideo(); }catch(e){} seg++; if(seg<C[cur].s.length) playSeg(); else { seg=0; } }
-  function ensure(){ if(P) return; var mk=function(){ P=new YT.Player('vc-player',{playerVars:{rel:0,playsinline:1,modestbranding:1,cc_load_policy:0,fs:0},host:'https://www.youtube-nocookie.com',
-      events:{onReady:function(){ ready=true; if(pend){ var f=pend; pend=null; f(); } },onStateChange:function(e){ if(e.data===0) next(); }}}); };
-    if(window.YT&&YT.Player) mk(); else { var prev=window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady=function(){ if(prev) prev(); mk(); };
-      if(!document.querySelector('script[src*="iframe_api"]')){ var sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; document.head.appendChild(sc); } } }
-  function open(i){ stop(); cur=i; seg=0; $('vc-cover').classList.remove('off'); $('vc-cn').textContent='Clip '+(i+1)+' of '+C.length; $('vc-src').textContent='';
+  function load(i){ $('vc-player').innerHTML='<iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://getyarn.io/yarn-clip/'+C[i].id+'/embed?autoplay=false&responsive=true" allow="autoplay"></iframe><div class="vccap"></div>'; }
+  function open(i){ cur=i; $('vc-cn').textContent='Clip '+(i+1)+' of '+C.length; $('vc-src').textContent='getyarn.io'; load(i);
     var pl=$('vc-pl'); pl.innerHTML=''; C[i].p.forEach(function(t,k){ var d=document.createElement('div'); d.innerHTML='<span class="n">'+(k+1)+'</span><span class="t"></span>';
       d.querySelector('.t').textContent=t; var sb=document.createElement('button'); sb.className='say'; sb.title='Ouvir'; sb.innerHTML=(document.querySelector('.say')||{}).innerHTML||'&#128264;';
       sb.onclick=function(e){ e.stopPropagation(); if(window.speakEn) speakEn(t); }; d.appendChild(sb);
       d.onclick=function(){ d.classList.add('on'); upd(); }; pl.appendChild(d); });
-    upd(); root.classList.remove('on'); $('vc-play').classList.add('on'); ensure(); }
+    upd(); root.classList.remove('on'); $('vc-play').classList.add('on'); }
   function upd(){ var all=$('vc-pl').children, n=[].filter.call(all,function(x){return x.classList.contains('on')}).length, r=$('vc-rev');
     r.textContent=n<all.length?'Reveal '+n+'/'+all.length:'Tudo revelado'; r.disabled=n>=all.length; }
   $('vc-rev').onclick=function(){ var d=[].filter.call($('vc-pl').children,function(x){return !x.classList.contains('on')})[0]; if(d){ d.classList.add('on'); upd(); } };
-  $('vc-start').onclick=function(){ $('vc-cover').classList.add('off'); seg=0; playSeg(); };
-  $('vc-again').onclick=function(){ $('vc-cover').classList.add('off'); stop(); seg=0; playSeg(); };
-  $('vc-back').onclick=function(){ stop(); done[cur]=1; menu(); };
-})();
-</script>
+  $('vc-again').onclick=function(){ load(cur); };
+  $('vc-back').onclick=function(){ done[cur]=1; menu(); };
+})();</script>
 </body>
 </html>
