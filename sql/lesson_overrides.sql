@@ -55,6 +55,13 @@ create policy "Professoras atualizam edições de aula"
     exists (select 1 from profiles p where p.id = auth.uid() and p.role = 'professora')
   );
 
+drop policy if exists "Professoras restauram (apagam) edições de aula" on lesson_overrides;
+create policy "Professoras restauram (apagam) edições de aula"
+  on lesson_overrides for delete
+  using (
+    exists (select 1 from profiles p where p.id = auth.uid() and p.role = 'professora')
+  );
+
 -- Bucket de armazenamento pras imagens que a professora inserir nos slides.
 -- Público pra leitura (mesma lógica das aulas, que também abrem sem login),
 -- mas só professora pode enviar imagem nova.
