@@ -1,0 +1,785 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Missing Star</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a detective's desk at night — sticky case header with the six-mission track, one scene at a time below, documents as cream paper on deep navy */
+:root{
+  --navy:#0e1828; --navy2:#142238; --navy3:#1d2f4d; --line:#2b4166;
+  --gold:#c9a24a; --gold2:#e8cd86; --paper:#efe5ca; --ink:#2a241b;
+  --burg:#7a1f33; --burg2:#c25a72; --green:#3d9a69; --green2:#86d6a8;
+  --text:#ebe5d8; --muted:#9eabc2;
+  --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  --type:"Courier Prime","Courier New",Courier,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--navy)}
+body{color:var(--text);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--navy)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(14,24,40,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.02em;white-space:nowrap;background:none;border:0;cursor:pointer;padding:0}
+.brand em{font-style:italic;font-weight:500;color:var(--gold2)}
+.track{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.step{flex:none;display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;border:1px solid transparent;background:none;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+.step .n{font-family:var(--type);font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line)}
+.step.done{color:var(--text)} .step.done .n{background:var(--green);border-color:var(--green);color:#fff}
+.step.now{color:var(--gold2);border-color:rgba(201,162,74,.5);background:rgba(201,162,74,.08)} .step.now .n{border-color:var(--gold);color:var(--gold2)}
+.step[disabled]{opacity:.38;cursor:not-allowed}
+.tools{display:flex;gap:6px;align-items:center}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--navy2);font-size:13px;font-weight:600;cursor:pointer}
+.icon-btn:hover{border-color:var(--gold)}
+.icon-btn svg{width:16px;height:16px}
+.icon-btn.t{border-style:dashed;color:var(--muted);font-weight:500}
+.icon-btn.t.on{color:var(--gold2);border-color:var(--gold)}
+
+/* layout */
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.scene{display:flex;flex-direction:column;gap:22px;animation:rise .45s ease both}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:22px}
+.lede{margin:6px 0 0;color:var(--muted);font-size:17px;max-width:62ch}
+.head{display:flex;flex-direction:column;gap:8px}
+.panel{background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:#16120a;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--gold2)}
+.btn.ghost:hover{background:rgba(201,162,74,.1)}
+.btn.small{padding:9px 14px;font-size:13px}
+.btn svg{width:18px;height:18px}
+.tbtn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:8px;border:1px dashed var(--gold);background:rgba(201,162,74,.06);color:var(--gold2);font-size:12.5px;font-weight:600;cursor:pointer;letter-spacing:.02em}
+.tbtn:hover{background:rgba(201,162,74,.16)}
+.tbtn svg{width:14px;height:14px}
+.tbtn small{font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:10px}
+.speak{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--navy3);cursor:pointer;flex:none}
+.speak:hover{border-color:var(--gold)}
+.speak svg{width:16px;height:16px}
+
+/* paper documents */
+.paper{background:var(--paper);color:var(--ink);font-family:var(--type);font-size:15px;line-height:1.5;padding:20px 20px 18px;border-radius:3px;box-shadow:0 12px 28px rgba(0,0,0,.4);position:relative}
+.paper h4{font-family:var(--body);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 10px;color:#6b5a3a}
+.paper .big{font-family:var(--display);font-size:22px;font-weight:700;margin:0 0 8px;color:var(--ink)}
+.stamp{position:absolute;top:12px;right:14px;border:2px solid var(--burg);color:var(--burg);font:700 10px/1 var(--body);letter-spacing:.16em;padding:4px 7px;transform:rotate(7deg);border-radius:2px;opacity:.85}
+.hand{font-family:var(--display);font-style:italic;font-size:19px}
+.paper table{border-collapse:collapse;width:100%;font-size:14px}
+.paper td{border-bottom:1px dashed #b9a77d;padding:5px 4px;vertical-align:top}
+.paper .x{color:var(--burg);font-weight:700}
+
+/* intro */
+.intro{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.intro .art{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.intro .art svg{display:block;width:100%;height:auto}
+.intro h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.01em}
+.intro h1 em{display:block;font-style:italic;font-weight:500;color:var(--gold2);font-size:.5em;letter-spacing:.02em;margin-top:6px}
+.welcome{font-family:var(--type);font-size:17px;line-height:1.7;background:var(--paper);color:var(--ink);padding:22px 24px;border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.4);position:relative}
+.welcome p{margin:0 0 4px}
+.welcome .lab{font-family:var(--body);font-weight:700;letter-spacing:.2em;font-size:11px;color:var(--burg);margin-bottom:10px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.field input,.field textarea{background:var(--navy);border:1px solid var(--line);border-radius:8px;padding:11px 12px;color:var(--text);font:500 16px var(--body);width:100%}
+.field input:focus,.field textarea:focus{border-color:var(--gold);outline:none}
+
+/* mission 1 */
+.m1{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+.room-wrap{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b1322;position:relative}
+.room{display:block;width:100%;height:auto}
+.hot{cursor:pointer;transition:filter .2s}
+.hot:hover,.hot:focus{filter:drop-shadow(0 0 7px rgba(232,205,134,.95));outline:none}
+.hot.sel{filter:drop-shadow(0 0 10px rgba(232,205,134,1))}
+.room-tip{position:absolute;left:12px;bottom:10px;background:rgba(14,24,40,.85);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted)}
+.clue-card{min-height:230px;display:flex;flex-direction:column;gap:14px}
+.qbig{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.15;color:var(--gold2)}
+.answer{display:flex;align-items:center;gap:10px;background:rgba(61,154,105,.14);border:1px solid rgba(61,154,105,.5);border-radius:10px;padding:10px 12px;font-weight:600;color:var(--green2)}
+.checklist{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.checklist li{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
+.checklist li .b{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none}
+.checklist li.ok{color:var(--text)} .checklist li.ok .b{background:var(--green);border-color:var(--green)}
+.checklist li .b svg{width:12px;height:12px}
+.meter{height:6px;background:var(--navy);border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(61,154,105,.22),rgba(61,154,105,.06));border:1px solid rgba(61,154,105,.55);border-radius:14px;padding:18px 20px;animation:pop .45s ease both}
+.banner strong{font-family:var(--display);font-size:24px;display:block}
+.banner.alert{background:linear-gradient(120deg,rgba(122,31,51,.45),rgba(122,31,51,.12));border-color:var(--burg2)}
+.banner.alert strong{color:#ffd9e1}
+
+/* mission 2 */
+.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.docbtn{all:unset;cursor:pointer;display:block}
+.docbtn .paper{transition:transform .2s;min-height:150px}
+.docbtn:nth-child(odd) .paper{transform:rotate(-1.2deg)}
+.docbtn:nth-child(even) .paper{transform:rotate(1deg)}
+.docbtn:hover .paper,.docbtn:focus-visible .paper{transform:rotate(0) translateY(-4px)}
+.docbtn .open{display:block;margin-top:10px;font:700 11px var(--body);letter-spacing:.16em;color:#7a6338}
+.cal{width:100%;font-family:var(--body);text-align:center;font-size:13px}
+.cal th{font-size:10px;letter-spacing:.1em;color:#7a6338;padding:3px}
+.cal td{border:0;padding:4px 0}
+.cal td.hl{background:var(--burg);color:#fff;border-radius:50%;font-weight:700}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+.slot{border:1.5px dashed var(--line);border-radius:12px;padding:12px;min-height:150px;display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.015);transition:border-color .2s,background .2s;cursor:pointer}
+.slot.ready{border-color:var(--gold);background:rgba(201,162,74,.06)}
+.slot.over{border-color:var(--gold2);background:rgba(201,162,74,.12)}
+.slot .time{display:flex;align-items:center;gap:8px;font-family:var(--type);font-weight:700;font-size:17px;color:var(--gold2)}
+.slot .time svg{width:26px;height:26px}
+.slot.filled{border-style:solid;border-color:rgba(61,154,105,.6);cursor:default}
+.ecard{background:var(--paper);color:var(--ink);font-family:var(--type);font-size:14.5px;line-height:1.35;padding:12px 12px;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.35);cursor:grab;user-select:none;border:2px solid transparent;transition:transform .15s,border-color .15s}
+.ecard:hover{transform:translateY(-2px)}
+.ecard.picked{border-color:var(--gold);transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 24px rgba(201,162,74,.3)}
+.ecard.placed{cursor:default;box-shadow:none;border-color:rgba(61,154,105,.6)}
+.tray{display:flex;gap:12px;flex-wrap:wrap;min-height:60px}
+.tray .ecard{flex:1 1 200px;max-width:280px}
+.inserted{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:rgba(122,31,51,.25);border:1px solid var(--burg2);border-radius:10px;padding:10px 14px;font-family:var(--type);font-weight:700;animation:pop .5s ease both}
+.qlist{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.qlist li{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--navy3);border-radius:10px;padding:10px 12px;font-weight:600;font-size:16px}
+.qlist li.ok{background:rgba(61,154,105,.16)}
+.qlist li .q{display:flex;align-items:center;gap:10px;min-width:0}
+
+/* suspects */
+.suspects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sus{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--navy2);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s}
+.sus:hover,.sus:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+.sus.on{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2)}
+.sus .pic svg{display:block;width:100%;height:auto}
+.sus .meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}
+.sus .meta b{font-family:var(--display);font-size:21px}
+.sus .meta span{font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.tag{align-self:flex-start;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border-radius:5px;background:var(--navy3);color:var(--muted)}
+.tag.ok{background:rgba(61,154,105,.2);color:var(--green2)}
+.dossier{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;animation:rise .35s ease both}
+.dossier .pic{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.dossier .pic svg{display:block;width:100%;height:auto}
+.stmt{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.stmt li{font-family:var(--display);font-style:italic;font-size:20px;line-height:1.3}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qtile{background:var(--navy3);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.qtile .hint{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.qtile .model{font-size:19px;font-weight:700;color:var(--gold2)}
+.qtile .ans{font-family:var(--display);font-style:italic;font-size:18px;color:var(--text);border-left:3px solid var(--green);padding-left:10px}
+.linkbtn{all:unset;cursor:pointer;color:var(--gold2);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.file-box{display:flex;flex-direction:column;gap:2px}
+
+/* evidence board */
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+.evlist{display:flex;flex-direction:column;gap:12px}
+.ev{display:flex;gap:12px;align-items:flex-start;background:var(--paper);color:var(--ink);border-radius:4px;padding:12px 14px;box-shadow:0 8px 18px rgba(0,0,0,.35);cursor:grab;border:2px solid transparent;user-select:none;font-family:var(--type)}
+.ev.picked{border-color:var(--gold);transform:translateX(4px)}
+.ev.linked{opacity:.45;cursor:default;box-shadow:none}
+.ev .lt{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;color:var(--burg);flex:none;width:26px}
+.ev .tt{font-family:var(--body);font-weight:700;font-size:15px}
+.ev .ss{font-size:13px;color:#5d4f37}
+.ev .opn{margin-left:auto;align-self:center;flex:none;font:700 11px var(--body);letter-spacing:.12em;color:#7a6338;background:none;border:1px solid #b9a77d;border-radius:5px;padding:5px 7px;cursor:pointer}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.col{border:1.5px dashed var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:230px;cursor:pointer;transition:border-color .2s,background .2s}
+.col.ready{border-color:var(--gold);background:rgba(201,162,74,.06)}
+.col.over{border-color:var(--gold2);background:rgba(201,162,74,.12)}
+.col .who{display:flex;align-items:center;gap:8px}
+.col .who svg{width:44px;height:52px;border-radius:6px;flex:none}
+.col .who b{font-family:var(--display);font-size:18px;line-height:1.1}
+.chip{display:flex;align-items:center;gap:8px;background:rgba(61,154,105,.18);border:1px solid rgba(61,154,105,.5);border-radius:8px;padding:6px 8px;font-size:13px;font-weight:600;animation:pop .3s ease both}
+.chip .l{font-family:var(--display);font-size:18px;color:var(--gold2)}
+.liar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.liar button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--navy3);text-align:center;font-family:var(--display);font-size:20px;font-weight:700}
+.liar button svg{width:90px;height:105px;border-radius:8px}
+.liar button:hover,.liar button:focus-visible{border-color:var(--gold)}
+.liar button.on{border-color:var(--burg2);background:rgba(122,31,51,.3)}
+.frame{font-family:var(--type);font-size:17px;background:var(--navy);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--gold2)}
+
+/* interrogation */
+.iroom{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse 60% 70% at 50% -10%,rgba(232,205,134,.22),rgba(232,205,134,0) 60%),linear-gradient(#111b2c,#0a1220);padding:22px}
+.lamp{position:absolute;top:0;left:50%;width:120px;height:26px;transform:translateX(-50%);background:#2a2f3a;border-radius:0 0 60px 60px;box-shadow:0 10px 40px rgba(232,205,134,.35)}
+.ipick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 18px}
+.ipick button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line);background:rgba(20,34,56,.9);font-weight:700}
+.ipick button svg{width:36px;height:42px;border-radius:50%}
+.ipick button.on{border-color:var(--gold2);color:var(--gold2)}
+.istage{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:start}
+.istage .pic svg{display:block;width:100%;height:auto;border-radius:10px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.iq{display:flex;flex-direction:column;gap:10px}
+.newev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.newev .paper{font-size:13.5px;padding:14px;min-height:120px}
+.locked{border:1.5px dashed var(--line);border-radius:6px;display:grid;place-items:center;color:var(--muted);font-size:13px;min-height:120px;text-align:center;padding:10px}
+.locked svg{width:20px;height:20px;display:block;margin:0 auto 6px}
+
+/* report */
+.report{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rbox{background:var(--paper);color:var(--ink);border-radius:4px;padding:16px 18px;box-shadow:0 10px 22px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px}
+.rbox .h{font-family:var(--display);font-weight:700;font-size:26px;color:var(--burg);line-height:1}
+.rbox .s{font-family:var(--type);font-size:14px;color:#5d4f37}
+.rbox input{background:#f8f2e2;border:1px solid #c9b891;border-radius:6px;padding:10px;font:500 16px var(--type);color:var(--ink);width:100%}
+.whopick{display:flex;gap:10px;flex-wrap:wrap}
+.whopick button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:8px;border:2px solid transparent;font:700 13px var(--body)}
+.whopick button svg{width:62px;height:72px;border-radius:6px}
+.whopick button.on{border-color:var(--burg)}
+.evchips{display:flex;gap:6px;flex-wrap:wrap}
+.evchips button{all:unset;cursor:pointer;font:600 12.5px var(--body);padding:6px 9px;border-radius:6px;border:1px solid #c9b891;background:#f8f2e2}
+.evchips button.on{background:var(--burg);color:#fff;border-color:var(--burg)}
+.sol{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.sol li{font-family:var(--display);font-size:22px;line-height:1.3;animation:rise .5s ease both;display:flex;gap:12px}
+.sol li .t{font-family:var(--type);font-size:14px;color:var(--gold);min-width:84px;padding-top:6px}
+
+/* closed */
+.closed{text-align:center;align-items:center}
+.closed h1{font-size:clamp(46px,8vw,92px);letter-spacing:.02em}
+.closed .bigstamp{display:inline-block;border:4px solid var(--burg2);color:var(--burg2);font:700 clamp(28px,5vw,48px)/1 var(--display);letter-spacing:.08em;padding:10px 22px;transform:rotate(-6deg);animation:stamp .6s cubic-bezier(.2,1.6,.4,1) .2s both}
+.gem{width:min(220px,60vw);animation:float 4s ease-in-out infinite}
+.gem-wrap{position:relative;display:grid;place-items:center}
+.spark{position:absolute;width:8px;height:8px;background:var(--gold2);transform:rotate(45deg);animation:twinkle 1.8s ease-in-out infinite}
+.notebook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;text-align:left}
+.notebook .paper ul{margin:0;padding-left:18px}
+.notebook .paper .p{font-family:var(--display);font-size:40px;font-weight:700;color:var(--burg);line-height:1}
+.stats{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-family:var(--display);font-size:40px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* help */
+details.help{background:var(--navy2);border:1px solid var(--line);border-radius:12px}
+details.help summary{cursor:pointer;padding:11px 14px;font-weight:600;font-size:14px;color:var(--muted);list-style:none;display:flex;align-items:center;gap:8px}
+details.help summary::-webkit-details-marker{display:none}
+details.help summary svg{width:16px;height:16px}
+details.help[open] summary{color:var(--gold2)}
+.frames{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 14px}
+.frames span{font-family:var(--type);background:var(--navy3);border-radius:7px;padding:6px 10px;font-size:15px}
+
+/* overlays */
+.modal{position:fixed;inset:0;z-index:90;background:rgba(5,9,16,.78);display:grid;place-items:center;padding:20px}
+.modal-card{max-width:560px;width:100%;max-height:86vh;overflow:auto;animation:pop .3s ease both}
+.modal-card.wide{max-width:760px}
+.x-btn{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid #b9a77d;background:#f8f2e2;color:var(--ink);cursor:pointer;font-size:18px;line-height:1;z-index:2}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:85;background:var(--navy2);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,0,0,.5);display:flex;flex-direction:column;animation:slide .3s ease both}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 14px;border-bottom:1px solid var(--line)}
+.drawer .body{overflow:auto;padding:18px 18px calc(30px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
+.drawer h4{margin:0 0 6px;font:700 12px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.drawer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.empty{color:var(--muted);font-style:italic;font-size:14px}
+.tm{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:80;width:min(400px,calc(100% - 28px));max-height:55vh;overflow:auto;background:#1a1408;border:1px dashed var(--gold);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;color:#f1e4c2;box-shadow:0 20px 40px rgba(0,0,0,.5);animation:rise .3s ease both}
+.tm h5{margin:0 0 8px;font:700 11px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);display:flex;justify-content:space-between;gap:8px}
+.tm ul{margin:4px 0 8px;padding-left:18px}
+.tm b{color:var(--gold2)}
+.tm .close{background:none;border:0;color:var(--gold2);cursor:pointer;font-size:16px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;z-index:95;background:var(--navy3);border:1px solid var(--gold);padding:11px 18px;border-radius:999px;font-weight:700;letter-spacing:.02em;transition:all .3s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.good{border-color:var(--green);color:var(--green2)}
+.toast.warn{border-color:var(--burg2);color:#ffd2dc}
+.shake{animation:shake .4s ease}
+
+@keyframes rise{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:.001;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateX(30px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes stamp{from{transform:rotate(-6deg) scale(2.2);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:rotate(45deg) scale(.3)}50%{opacity:1;transform:rotate(45deg) scale(1)}}
+@keyframes flick{0%,100%{opacity:.95}50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media (max-width:980px){
+  .intro,.m1,.board{grid-template-columns:1fr}
+  .docs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .newev{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .suspects,.cols,.liar,.notebook{grid-template-columns:1fr}
+  .dossier,.istage{grid-template-columns:1fr}
+  .dossier .pic,.istage .pic{max-width:180px}
+  .qgrid,.report{grid-template-columns:1fr}
+  .brand span.full{display:none}
+  .icon-btn .lbl{display:none}
+}
+@media (max-width:440px){.docs,.newev{grid-template-columns:1fr}}
+.turn{background:var(--gold);color:#16120a;border-color:var(--gold);font-weight:800;font-size:15px}
+.turn:hover{background:var(--gold2);border-color:var(--gold2)}
+.talkbox{background:rgba(232,205,134,.12);border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;color:var(--gold2);font-weight:600;font-size:15px}
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.howto li{background:var(--navy2);border:1px solid var(--line);border-radius:10px;padding:10px 10px;font-size:14px;font-weight:600;line-height:1.3}
+.howto b{display:block;color:var(--gold2);font-family:var(--display);font-size:22px}
+.players{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:700px){.howto,.players{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cboard{background:linear-gradient(180deg,#1a2a46,#142238);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+.cboard h4{margin:0 0 10px;font:700 12px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.cb-story{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.cb-story li{display:flex;gap:10px;font-size:16px;line-height:1.35;font-weight:500}
+.cb-story li i{font-style:normal;flex:none;width:26px;text-align:center}
+.cb-story li.new{animation:pop .5s ease both;color:var(--gold2);font-weight:700}
+.cb-sus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cb-p{background:var(--navy);border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:13.5px;font-weight:700;line-height:1.25}
+.cb-p svg{display:block;width:100%;max-width:70px;height:auto;border-radius:6px;margin:0 auto 4px}
+.cb-p span{font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.cb-p.true{border-color:rgba(61,154,105,.7)} .cb-p.true span{color:var(--green2)}
+.cb-p.lie{border-color:var(--burg2);background:rgba(122,31,51,.35)} .cb-p.lie span{color:#ffd2dc}
+.cb-star{margin:12px 0 0;font-size:16px;font-weight:600}
+.tag.bad{background:rgba(122,31,51,.4);color:#ffd2dc}
+.frame.say{font-size:19px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px}
+.vbtn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font:800 24px var(--body);letter-spacing:.06em;padding:18px;border-radius:14px;border:2px solid var(--line);background:var(--navy3)}
+.vbtn.t:hover,.vbtn.t:focus-visible{border-color:var(--green);background:rgba(61,154,105,.2)}
+.vbtn.l:hover,.vbtn.l:focus-visible{border-color:var(--burg2);background:rgba(122,31,51,.3)}
+.qgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pk{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--navy3);font:700 18px var(--body)}
+.pk svg{width:90px;height:105px;border-radius:8px}
+.pk:hover,.pk:focus-visible{border-color:var(--gold)} .pk.on{border-color:var(--burg2);background:rgba(122,31,51,.3)}
+.m4map{border-radius:12px;overflow:hidden;margin-bottom:12px;max-width:640px}
+.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rm{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:14px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--navy3);font:700 16px var(--body)}
+.rm:hover,.rm:focus-visible{border-color:var(--gold)} .rm.on{border-color:var(--green);background:rgba(61,154,105,.2)}
+.lockers{display:flex;gap:12px;flex-wrap:wrap}
+.lk{all:unset;box-sizing:border-box;cursor:pointer;width:84px;height:130px;border-radius:8px;border:2px solid #2b3a52;background:linear-gradient(#5b6b85,#47566e);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;position:relative}
+.lk span{font:700 18px var(--type);color:var(--paper)}
+.lk::after{content:"";position:absolute;left:14px;right:14px;top:44px;height:34px;background:repeating-linear-gradient(#2b3a52 0 3px,transparent 3px 9px);opacity:.8}
+.lk:hover,.lk:focus-visible{border-color:var(--gold2);transform:translateY(-3px)}
+.lk.open{background:#0b1322;border-color:var(--gold)} .lk.open::after{display:none} .lk em{font-style:normal;font-size:44px;margin-top:20px}
+.gemrow{display:flex;gap:18px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.gemrow .gem{width:90px;animation:float 4s ease-in-out infinite}
+.sol li{align-items:baseline}
+.suspects .sus{flex-direction:row;align-items:center}
+.suspects .sus .pic{width:92px;flex:none}
+.cboard.long{grid-template-columns:1fr}
+.cboard.long .cb-story{columns:2;column-gap:28px}
+.cboard.long .cb-story li{break-inside:avoid;margin-bottom:7px}
+.cboard.long .cb-sus{max-width:420px}
+@media (max-width:980px){.cboard{grid-template-columns:1fr}.qgrid.three{grid-template-columns:1fr}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="icon-btn" href="material-de-aula.html" aria-label="Sair" title="Voltar para Material de Aula">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    </a>
+    <button class="brand" data-act="home" aria-label="Back to the start">
+      <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 25,15 38,16 28,25 31,38 20,31 9,38 12,25 2,16 15,15" fill="#e8cd86" stroke="#c9a24a" stroke-width="1.5"/><polygon points="20,3 25,15 38,16 28,25 31,38 20,31 9,38 12,25 2,16 15,15" fill="none"/></svg>
+      <span>The Missing <em>Star</em></span>
+    </button>
+    <nav class="track" id="track" aria-label="Missions"></nav>
+    <div class="tools">
+      <button class="icon-btn turn" id="turnBtn" data-act="turn" title="Next student" style="display:none"></button>
+      <button class="icon-btn" data-act="restart" title="Restart the game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="lbl">Restart</span></button>
+      <button class="icon-btn t" data-act="guide" title="Teacher's guide (G)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span class="lbl">Guide</span></button>
+      <button class="icon-btn t" id="tmBtn" data-act="tm" title="Teacher mode (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg><span class="lbl">TM</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="stage"></main>
+<div id="layer"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='missingStarKids_v2';
+function fresh(){return {view:'intro',players:['','','',''],turn:0,unlocked:1,
+ m1:{found:{},sel:null},m2:{placed:{},pick:null,q:{},done:false},
+ m3:{who:null,asked:{},ev:{},verdict:{}},m4:{ev:{},thief:null,room:null,locker:null},tm:false};}
+var S;try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){S=null;}
+if(!S||typeof S!=='object'){S=fresh();}else{var F0=fresh();for(var k0 in F0){if(!(k0 in S))S[k0]=F0[k0];}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function pl(){return (S.players||[]).filter(function(x){return x&&x.trim();});}
+function turnName(){var p=pl();return p.length?p[S.turn%p.length]:'';}
+function updTurn(){var b=document.getElementById('turnBtn');if(!b)return;var n=turnName();b.style.display=n?'':'none';b.textContent='🎤 '+n;}
+function nextTurn(){var p=pl();if(!p.length)return;S.turn=(S.turn+1)%p.length;updTurn();save();}
+function $(s){return document.querySelector(s);}
+function cnt(o){return Object.keys(o||{}).filter(function(k){return o[k];}).length;}
+function esc(s){return String(s).replace(/[<>&"]/g,'');}
+/* ---------- audio ---------- */
+var voice=null,ttsTimer=null;
+function pickVoice(){if(!window.speechSynthesis)return null;var v=window.speechSynthesis.getVoices();if(!v.length)return null;
+  var NOV=/\b(albert|bad news|bahh|bells|boing|bubbles|cellos|wobble|deranged|good news|hysterical|pipe organ|trinoids|whisper|zarvox|jester|organ|superstar|fred|ralph)\b/i;
+  var en=v.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf('en')===0&&!NOV.test(x.name);});if(!en.length)return null;
+  var us=en.filter(function(x){return x.lang.toLowerCase()==='en-us';});var pool=us.length?us:en;
+  return pool.filter(function(x){return /siri|google|natural|online|enhanced|premium/i.test(x.name);})[0]||pool[0];}
+if(window.speechSynthesis){voice=pickVoice();window.speechSynthesis.onvoiceschanged=function(){voice=pickVoice();};}
+function speakEn(t){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();clearTimeout(ttsTimer);
+  ttsTimer=setTimeout(function(){var u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='en-US';u.rate=.8;u.pitch=1;u.volume=1;if(voice)u.voice=voice;window.speechSynthesis.speak(u);},60);}
+
+/* ---------- icons ---------- */
+var I={
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M5 12l5 5 9-10"/></svg>',
+ key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>',
+ spk:'<svg viewBox="0 0 24 24" fill="none" stroke="#e8cd86" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+ arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>'
+};
+function clock(h,m){var a=(h%12)*30+m*.5,b=m*6;function p(ang,l){var r=(ang-90)*Math.PI/180;return (13+l*Math.cos(r)).toFixed(1)+' '+(13+l*Math.sin(r)).toFixed(1);}
+ return '<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="#efe5ca" stroke="#c9a24a" stroke-width="1.5"/><path d="M13 13L'+p(a,6)+'" stroke="#2a241b" stroke-width="2" stroke-linecap="round"/><path d="M13 13L'+p(b,8.5)+'" stroke="#2a241b" stroke-width="1.4" stroke-linecap="round"/></svg>';}
+function spk(t){return '<button class="speak" data-act="say" data-arg="'+encodeURIComponent(t)+'" aria-label="Listen">'+I.spk+'</button>';}
+function tb(act,arg,label){return '<button class="tbtn" data-act="'+act+'"'+(arg!=null?' data-arg="'+arg+'"':'')+'>'+I.key+'<span>'+label+'</span><small>teacher</small></button>';}
+function help(frames){return '<details class="help"><summary>'+I.chat+'Speaking help</summary><div class="frames">'+frames.map(function(f){return '<span>'+f+'</span>';}).join('')+'</div></details>';}
+
+/* ---------- art ---------- */
+function portrait(id){
+ var P={ben:{bg:'#24395c',skin:'#c48d66',hair:'#2b211b',cloth:'#2a6fb0'},lily:{bg:'#3a1e2b',skin:'#ecc6a6',hair:'#8a3b22',cloth:'#efe5ca'},max:{bg:'#26303e',skin:'#d9a47c',hair:'#3b2a1a',cloth:'#d23b3b'}}[id];
+ var s='<svg viewBox="0 0 120 140" role="img" aria-label="'+id+'"><rect width="120" height="140" fill="'+P.bg+'"/><circle cx="60" cy="62" r="46" fill="#ffffff" opacity=".04"/>';
+ if(id==='lily')s+='<path d="M33 58 C28 92 30 116 40 124 L80 124 C90 116 92 92 87 58 Z" fill="'+P.hair+'"/>';
+ s+='<path d="M12 140 C14 112 34 101 60 101 C86 101 106 112 108 140 Z" fill="'+P.cloth+'"/>';
+ s+='<rect x="52" y="78" width="16" height="26" fill="'+P.skin+'"/><ellipse cx="60" cy="61" rx="21" ry="25" fill="'+P.skin+'"/>';
+ s+='<ellipse cx="52" cy="63" rx="2.2" ry="2.6" fill="#1a1410"/><ellipse cx="68" cy="63" rx="2.2" ry="2.6" fill="#1a1410"/>';
+ s+='<path d="M47 56 q5 -3 10 0 M63 56 q5 -3 10 0" stroke="#2a1d14" stroke-width="1.6" fill="none"/><path d="M60 64 l-2 8 h4" stroke="#00000033" stroke-width="1.4" fill="none"/>';
+ if(id==='ben'){s+='<path d="M52 77 q8 5 16 0" stroke="#5a2f22" stroke-width="2" fill="none"/>';
+  s+='<path d="M36 50 C38 30 82 30 84 50 Z" fill="#14171d"/><path d="M36 50 C38 30 82 30 84 50 Z" fill="#2a6fb0"/><rect x="33" y="47" width="54" height="6" rx="3" fill="#1d4f80"/>';
+  s+='<path d="M48 104 L60 130 L72 104" fill="none" stroke="#e8cd86" stroke-width="2.5"/><circle cx="60" cy="130" r="6" fill="#e8cd86" stroke="#9a7d2f" stroke-width="1.5"/><rect x="58" y="124" width="4" height="4" fill="#9a7d2f"/>';}
+ if(id==='lily'){s+='<path d="M52 77 q8 5 16 0" stroke="#9c4a3c" stroke-width="2.2" fill="none"/>';
+  s+='<path d="M36 70 C33 40 45 32 60 32 C77 32 88 42 84 72 L84 84 C79 76 80 60 74 48 C66 54 52 55 45 50 C41 60 41 74 36 84 Z" fill="'+P.hair+'"/><circle cx="60" cy="26" r="9" fill="'+P.hair+'"/>';
+  s+='<path d="M40 110 L80 110 L84 140 L36 140 Z" fill="#e8cd86" opacity=".0"/><circle cx="44" cy="120" r="4" fill="#d23b3b"/><circle cx="72" cy="128" r="4" fill="#3d9a69"/><circle cx="58" cy="132" r="3.5" fill="#5BC4E8"/><circle cx="82" cy="116" r="3" fill="#f0b429"/>';}
+ if(id==='max'){s+='<path d="M52 76 q8 6 16 0" stroke="#7a3a2a" stroke-width="2.2" fill="none"/><circle cx="46" cy="70" r="3" fill="#e0956f" opacity=".5"/><circle cx="74" cy="70" r="3" fill="#e0956f" opacity=".5"/>';
+  s+='<path d="M39 56 C38 34 82 30 82 54 C74 46 64 42 56 44 C48 44 43 48 39 56 Z" fill="'+P.hair+'"/>';
+  s+='<path d="M48 103 L60 112 L72 103" fill="#9c2626"/><text x="60" y="132" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#fff">10</text>';}
+ return s+'</svg>';}
+
+function gemSVG(cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 200 190" aria-hidden="true"><defs><linearGradient id="gstar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d9a52f"/></linearGradient></defs><polygon points="100,10 124,68 188,74 140,116 154,180 100,146 46,180 60,116 12,74 76,68" fill="url(#gstar)" stroke="#c9a24a" stroke-width="4" stroke-linejoin="round"/><polygon points="100,34 114,72 152,76 123,102 132,142 100,122 68,142 77,102 48,76 86,72" fill="#fff3c4" opacity=".55"/><circle cx="82" cy="70" r="5" fill="#fff" opacity=".8"/></svg>';}
+
+function mapSVG(){
+ var R=[['Pool',20,20,130,105,0],['Trophy Room',165,20,130,105,1],['Art Room',310,20,130,105,0],['Gym',455,20,125,105,0],['Changing Room',20,215,130,105,0],['Storage Room',165,215,130,105,0],['Control Room',310,215,130,105,0],['Main Entrance',455,215,125,105,0]];
+ var s='<svg viewBox="0 0 600 340" role="img" aria-label="Map of Star Kids Club" style="display:block;width:100%;height:auto"><rect width="600" height="340" fill="#f6efdc"/><rect x="20" y="138" width="560" height="64" fill="#e6dcc0"/><text x="300" y="176" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13" fill="#6b5a3a" letter-spacing="3">CORRIDOR</text>';
+ R.forEach(function(r){s+='<rect x="'+r[1]+'" y="'+r[2]+'" width="'+r[3]+'" height="'+r[4]+'" fill="'+(r[5]?'#f1d9de':'#fbf7ec')+'" stroke="#2a241b" stroke-width="2"/><text x="'+(r[1]+r[3]/2)+'" y="'+(r[2]+r[4]/2+5)+'" text-anchor="middle" font-family="Libre Franklin, Arial, sans-serif" font-weight="700" font-size="14" fill="'+(r[5]?'#7a1f33':'#2a241b')+'">'+r[0]+'</text>';});
+ s+='<polygon points="230,48 241,62 230,80 219,62" fill="#d9a52f"/><text x="300" y="334" text-anchor="middle" font-family="Courier Prime, monospace" font-size="11" fill="#6b5a3a">STAR KIDS CLUB · GROUND FLOOR</text></svg>';
+ return s;}
+
+function hotelSVG(){
+ var w='',stars='';
+ for(var r=0;r<4;r++)for(var c=0;c<9;c++){var x=118+c*42,y=128+r*42,lit=((r*9+c)*7)%5===1;var sp=(r===1&&c===4);
+  w+='<rect x="'+x+'" y="'+y+'" width="22" height="28" rx="11" ry="3" fill="'+(sp?'#e8cd86':(lit?'#d6b86a':'#1a2a45'))+'"'+(sp?' style="animation:flick 2.4s infinite"':'')+' opacity="'+(lit&&!sp?.75:1)+'"/>';}
+ for(var i=0;i<26;i++){stars+='<circle cx="'+((i*137)%600)+'" cy="'+((i*53)%90+6)+'" r="'+(i%3?0.9:1.4)+'" fill="#efe5ca" opacity="'+(0.3+(i%4)*0.15)+'"/>';}
+ return '<svg viewBox="0 0 600 380" role="img" aria-label="Star Kids Club at night"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070d18"/><stop offset="1" stop-color="#1d2f4d"/></linearGradient></defs>'+
+ '<rect width="600" height="380" fill="url(#hsky)"/>'+stars+'<circle cx="520" cy="56" r="22" fill="#efe5ca"/><circle cx="530" cy="50" r="20" fill="#0b1322"/>'+
+ '<rect x="40" y="200" width="70" height="180" fill="#121d31"/><rect x="490" y="180" width="80" height="200" fill="#121d31"/>'+
+ '<rect x="96" y="104" width="408" height="276" fill="#d9ccab"/><rect x="96" y="104" width="408" height="276" fill="#0f1a2e" opacity=".55"/>'+
+ '<polygon points="86,106 300,52 514,106" fill="#c9bb98"/><polygon points="86,106 300,52 514,106" fill="#0f1a2e" opacity=".5"/><polygon points="120,100 300,62 480,100" fill="none" stroke="#c9a24a" stroke-width="1.5" opacity=".7"/>'+
+ '<rect x="96" y="104" width="408" height="8" fill="#c9a24a" opacity=".8"/>'+w+
+ '<rect x="96" y="300" width="408" height="80" fill="#0f1a2e" opacity=".55"/>'+
+ '<rect x="250" y="312" width="100" height="68" rx="50" ry="10" fill="#e8cd86" opacity=".85"/><rect x="262" y="322" width="76" height="58" fill="#3a2a1a"/>'+
+ [120,170,220,380,430,480].map(function(x){return '<rect x="'+x+'" y="306" width="10" height="74" fill="#d9ccab" opacity=".6"/>';}).join('')+
+ '<rect x="170" y="282" width="260" height="22" fill="#0e1828" stroke="#c9a24a" stroke-width="1.5"/>'+
+ '<text x="300" y="298" text-anchor="middle" fill="#e8cd86" font-family="Bodoni Moda, Georgia, serif" font-size="13" font-weight="700" letter-spacing="3">STAR KIDS CLUB</text>'+
+ '<polygon points="300,8 309,32 335,34 315,50 322,76 300,62 278,76 285,50 265,34 291,32" fill="#e8cd86" stroke="#c9a24a" stroke-width="2"/><rect x="0" y="372" width="600" height="8" fill="#060b14"/></svg>';}
+function roomSVG(){
+ var f=S.m1.found,sl=S.m1.sel;
+ function g(id,hit,inner){return '<g class="hot'+(sl===id?' sel':'')+'" data-act="m1obj" data-arg="'+id+'" tabindex="0" role="button" aria-label="'+M1[id].label+'">'+(hit?'<rect x="'+hit[0]+'" y="'+hit[1]+'" width="'+hit[2]+'" height="'+hit[3]+'" fill="#000" fill-opacity="0"/>':'')+inner+'</g>';}
+ function mk(id,x,y){return f[id]?'<g transform="translate('+x+' '+y+')" pointer-events="none"><circle r="9" fill="#3d9a69" stroke="#efe5ca" stroke-width="2"/><path d="M-4 0l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none"/></g>':'';}
+ var stars='';for(var i=0;i<8;i++){stars+='<circle cx="'+(62+(i*37)%126)+'" cy="'+(64+(i*29)%60)+'" r="1" fill="#efe5ca" opacity=".7"/>';}
+ return '<svg class="room" viewBox="0 0 800 480" role="img" aria-label="The Trophy Room"><defs>'+
+ '<pattern id="wp" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#1b2c48"/><path d="M13 4l5 9-5 9-5-9z" fill="#21365a"/></pattern>'+
+ '<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a20"/><stop offset="1" stop-color="#1e140d"/></linearGradient>'+
+ '<radialGradient id="glow" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#e8cd86" stop-opacity=".18"/><stop offset=".6" stop-color="#e8cd86" stop-opacity="0"/></radialGradient></defs>'+
+ '<rect width="800" height="340" fill="url(#wp)"/><rect y="262" width="800" height="78" fill="#15233a"/><rect y="260" width="800" height="3" fill="#c9a24a" opacity=".55"/>'+
+ '<rect y="340" width="800" height="140" fill="url(#fl)"/>'+[372,410,452].map(function(y){return '<line x1="0" y1="'+y+'" x2="800" y2="'+y+'" stroke="#000" stroke-opacity=".25"/>';}).join('')+
+ '<ellipse cx="310" cy="414" rx="236" ry="46" fill="#5a1a2a"/><ellipse cx="310" cy="414" rx="220" ry="38" fill="none" stroke="#c9a24a" stroke-opacity=".5" stroke-width="2"/>'+
+ '<rect width="800" height="480" fill="url(#glow)" pointer-events="none"/>'+
+ // window
+ g('window',[38,36,176,196],'<rect x="50" y="50" width="150" height="170" fill="#0a111f" stroke="#d6c7a1" stroke-width="6"/>'+stars+'<circle cx="160" cy="88" r="14" fill="#efe5ca"/><circle cx="167" cy="83" r="12" fill="#0a111f"/><line x1="125" y1="50" x2="125" y2="220" stroke="#d6c7a1" stroke-width="4"/><line x1="50" y1="135" x2="200" y2="135" stroke="#d6c7a1" stroke-width="4"/><line x1="36" y1="40" x2="214" y2="40" stroke="#c9a24a" stroke-width="4"/><path d="M40 40h34c-10 60-6 130 6 196H40z" fill="#7a1f33"/><path d="M210 40h-34c10 60 6 130-6 196h40z" fill="#7a1f33"/><path d="M60 40c-6 60-2 130 8 196M190 40c6 60 2 130-8 196" stroke="#5c1525" stroke-width="2" fill="none"/>')+mk('window',204,46)+
+ // photo
+ g('photo',null,'<rect x="250" y="70" width="96" height="76" fill="#0f1a2e" stroke="#c9a24a" stroke-width="6"/><polygon points="298,82 306,100 325,102 311,114 315,134 298,124 281,134 285,114 271,102 290,100" fill="#e8cd86" stroke="#c9a24a" stroke-width="1.5"/><rect x="278" y="152" width="40" height="7" fill="#c9a24a" opacity=".8"/>')+mk('photo',346,66)+
+ // clock
+ g('clock',null,'<circle cx="420" cy="96" r="34" fill="#efe5ca" stroke="#c9a24a" stroke-width="4"/>'+[0,90,180,270].map(function(a){var r=a*Math.PI/180;return '<line x1="'+(420+27*Math.sin(r))+'" y1="'+(96-27*Math.cos(r))+'" x2="'+(420+31*Math.sin(r))+'" y2="'+(96-31*Math.cos(r))+'" stroke="#2a241b" stroke-width="3"/>';}).join('')+'<line x1="420" y1="96" x2="420" y2="120" stroke="#2a241b" stroke-width="4" stroke-linecap="round"/><line x1="420" y1="96" x2="420" y2="70" stroke="#2a241b" stroke-width="2.5" stroke-linecap="round"/><circle cx="420" cy="96" r="3" fill="#7a1f33"/>')+mk('clock',452,64)+
+ // camera
+ g('camera',[660,14,70,52],'<rect x="702" y="16" width="8" height="18" fill="#7d8796"/><g transform="rotate(20 694 42)"><rect x="668" y="32" width="50" height="22" rx="4" fill="#c7ccd4"/><rect x="660" y="35" width="10" height="16" rx="2" fill="#9aa2ae"/><circle cx="664" cy="43" r="5" fill="#1a1d22"/><circle cx="710" cy="38" r="2.6" fill="#4a4f57"/></g>')+mk('camera',740,24)+
+ // door
+ g('door',[594,96,160,246],'<rect x="620" y="100" width="130" height="240" fill="#2b1c14" stroke="#8a6a3a" stroke-width="4"/><rect x="638" y="120" width="94" height="90" fill="none" stroke="#4a3324" stroke-width="3"/><rect x="638" y="226" width="94" height="98" fill="none" stroke="#4a3324" stroke-width="3"/><circle cx="736" cy="232" r="5" fill="#c9a24a"/><rect x="598" y="204" width="14" height="24" rx="2" fill="#1a1d22" stroke="#7d8796"/><circle cx="605" cy="211" r="2.2" fill="#3d9a69"/>')+mk('door',752,98)+
+ // cabinet (static) + box
+ '<rect x="455" y="150" width="130" height="190" fill="#4a3324" stroke="#2a1b12" stroke-width="3"/><rect x="465" y="160" width="110" height="170" fill="#170f0a"/><rect x="465" y="246" width="110" height="5" fill="#4a3324"/><rect x="474" y="282" width="12" height="44" fill="#2f4a6d"/><rect x="488" y="288" width="10" height="38" fill="#7a1f33"/><rect x="500" y="284" width="12" height="42" fill="#6b5a3a"/><path d="M455 150L424 163V328L455 340Z" fill="#5a3f2c" stroke="#2a1b12" stroke-width="2"/><circle cx="432" cy="250" r="3.5" fill="#c9a24a"/>'+
+ g('box',[480,198,80,50],'<rect x="488" y="214" width="64" height="32" fill="#9b7a45" stroke="#5a4426" stroke-width="2"/><rect x="484" y="206" width="72" height="10" fill="#b08b52" stroke="#5a4426" stroke-width="1.5"/>')+mk('box',560,204)+
+ // table
+ '<rect x="168" y="298" width="284" height="14" rx="2" fill="#6b4a31"/><rect x="176" y="312" width="268" height="12" fill="#4f3523"/><rect x="186" y="324" width="12" height="88" fill="#4f3523"/><rect x="422" y="324" width="12" height="88" fill="#4f3523"/>'+
+ // jewel box
+ g('jewelbox',[204,232,84,68],'<polygon points="214,270 278,270 270,238 222,238" fill="#5e1727" stroke="#c9a24a" stroke-width="1.5"/><polygon points="224,244 268,244 273,266 219,266" fill="#efe5ca" opacity=".9"/><rect x="214" y="270" width="64" height="28" fill="#7a1f33" stroke="#c9a24a" stroke-width="1.5"/><ellipse cx="246" cy="271" rx="18" ry="3" fill="#2a0c14"/>')+mk('jewelbox',282,236)+
+ // key
+ g('key',[338,276,58,24],'<g transform="translate(360 290)"><circle r="6" fill="none" stroke="#d9dde3" stroke-width="2.6"/><line x1="6" y1="0" x2="28" y2="0" stroke="#d9dde3" stroke-width="2.6"/><path d="M22 0v6M26 0v5" stroke="#d9dde3" stroke-width="2.4"/><rect x="-17" y="-7" width="9" height="12" fill="#efe5ca" transform="rotate(-18)"/></g>')+mk('key',394,278)+
+ // chair + card
+ g('card',[64,206,98,196],'<rect x="80" y="214" width="66" height="88" rx="10" fill="#5a3d29"/><rect x="88" y="222" width="50" height="72" rx="8" fill="#7a1f33"/><rect x="70" y="300" width="86" height="16" rx="3" fill="#6b4a31"/><rect x="76" y="316" width="8" height="82" fill="#4f3523"/><rect x="142" y="316" width="8" height="82" fill="#4f3523"/><g transform="rotate(-8 113 296)"><rect x="98" y="288" width="32" height="18" rx="2" fill="#f4f0e6" stroke="#c9a24a"/><rect x="98" y="291" width="32" height="4" fill="#7a1f33"/></g>')+mk('card',156,292)+
+ // bag + note
+ g('note',[460,360,104,80],'<rect x="498" y="378" width="22" height="20" fill="#f4f0e6" transform="rotate(12 509 388)"/><path d="M470 434L478 394H548L556 434Z" fill="#8a5a3a" stroke="#4a2e1c" stroke-width="2"/><path d="M490 394C492 368 534 368 536 394" fill="none" stroke="#4a2e1c" stroke-width="4"/><rect x="507" y="400" width="12" height="7" rx="1" fill="#c9a24a"/>')+mk('note',560,372)+
+ '</svg>';}
+function lockerSVG(){var s='<svg viewBox="0 0 320 170" style="display:block;width:100%;max-width:340px;height:auto" aria-label="Locker 7, open, with the Golden Star inside"><rect width="320" height="170" fill="#1d2f4d"/>';
+ for(var i=0;i<5;i++){var x=14+i*60,n=i+5;s+='<rect x="'+x+'" y="14" width="52" height="142" fill="#53627a" stroke="#2b3a52" stroke-width="2"/><text x="'+(x+26)+'" y="34" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13" font-weight="700" fill="#efe5ca">'+n+'</text><rect x="'+(x+8)+'" y="46" width="36" height="3" fill="#2b3a52"/><rect x="'+(x+8)+'" y="54" width="36" height="3" fill="#2b3a52"/>';
+  if(n===7){s+='<rect x="'+x+'" y="14" width="52" height="142" fill="#0b1322"/><path d="M'+(x+52)+' 14l18 8v126l-18 8z" fill="#7d8ba3"/><text x="'+(x+26)+'" y="34" text-anchor="middle" font-family="Courier Prime, monospace" font-size="13" font-weight="700" fill="#e8cd86">7</text><polygon points="'+(x+26)+',84 '+(x+31)+',96 '+(x+44)+',97 '+(x+34)+',105 '+(x+38)+',118 '+(x+26)+',111 '+(x+14)+',118 '+(x+18)+',105 '+(x+8)+',97 '+(x+21)+',96" fill="#e8cd86" stroke="#c9a24a"/>';}}
+ return s+'</svg>';}
+var M1={
+ key:{label:'Key',gate:true,q:'What is it? What color is it?',a:'It’s a key. It’s silver.',title:'A small key',text:'A silver key. The label says: <b>LOCKER 7 · CHANGING ROOM</b>.',talk:'Your turn! Ask a friend: “Do you have a key at home?”'},
+ note:{label:'Bag',gate:true,q:'What is it? Where is it?',a:'It’s a note. It’s in the bag.',title:'A note in the bag',text:'<span class="hand">Miss Lily — Surprise gift for the winners! Storage Room at 5:15. Shhh! Don’t tell the kids! — Mrs. Reed</span>',talk:'Your turn! Ask a friend: “Do you like surprises?”'},
+ box:{label:'Box in the cabinet',gate:true,q:'What is it? What color is it?',a:'It’s a box. It’s brown.',title:'A small box',text:'In the box: <b>red soccer bibs</b>. The label says: <b>SOCCER TEAM</b>. One bib is missing!',talk:'Your turn! Ask a friend: “Do you play soccer?”'},
+ photo:{label:'Poster',title:'The poster',text:'The poster is on the wall. It’s the <b>Golden Star</b>! It is gold and very special. The winner of the Talent Show takes it home.'},
+ card:{label:'Chair',gate:true,q:'What is it? What color is it?',a:'It’s a card. It’s white and red.',title:'A club card!',text:'CLUB CARD · <b>L. Moore</b> · Art Teacher.<br>This card opens the Trophy Room door.',talk:'Your turn! Say two things in your bag: “I have a… I have a…”'},
+ jewelbox:{label:'Display case',title:'The display case',text:'The display case is on the table. It is open. It is empty! The Golden Star isn’t here.'},
+ clock:{label:'Clock',title:'The clock',text:'The clock is on the wall. It says 6:00. The alarm starts at 6:00.'},
+ window:{label:'Window',title:'The window',text:'The window is closed. It is locked. The thief doesn’t use the window.'},
+ door:{label:'Door',title:'The door',text:'The door opens with a club card. The card reader is next to the door.'},
+ camera:{label:'Camera',title:'The camera',text:'The camera is on the wall, over the door. The red light is off. The camera is off!'}
+};
+var M1MAIN=['key','note','box','card'];
+var M1NAME={key:'The key',note:'The note',box:'The box',card:'The club card'};
+var DOCS={
+ a:'<h4>Club timetable</h4><p class="big">Friday classes</p><p>4:00 Swimming · Pool<br>4:30 Art · Art Room<br>5:00 Soccer · Gym<br>Classes <b>start at 4:00</b>.</p>',
+ b:'<span class="stamp">STAFF ONLY</span><h4>Club log</h4><table><tr><td><b>5:00</b></td><td>Trophy Room check.<br>The Golden Star is in the case. OK ✓<br><i>— Mrs. Reed</i></td></tr></table>',
+ c:'<span class="stamp">CAMERA</span><h4>Camera report</h4><p class="big">Trophy Room</p><p>The camera is OFF at <b>5:15 p.m.</b></p>',
+ d:'<span class="stamp">URGENT</span><h4>Alarm report</h4><p class="big x">ALARM!</p><p>Time: <b>6:00 p.m.</b><br>The Golden Star isn’t in the case!</p>'
+};
+var DORDER=['a','b','c','d'];
+var SLOTS=[['s4','4:00 p.m.',4,0],['s5','5:00 p.m.',5,0],['s515','5:15 p.m.',5,15],['s6','6:00 p.m.',6,0]];
+var CARDS={c1:['Classes start.','s4'],c2:['Star check: the Star is in the case.','s5'],c3:['The camera stops.','s515'],c4:['ALARM! The Star is missing!','s6']};
+var CORDER=['c4','c1','c3','c2'];
+var Q2=[['What time do the classes start?','They start at 4:00.'],['What time is the Star check?','It’s at 5:00.'],['What time does the camera stop?','It stops at 5:15.'],['What time is the alarm?','It’s at 6:00.']];
+var SUS={
+ ben:{name:'Coach Ben',short:'Ben',job:'Swimming Coach',say:'I always teach swimming on Fridays. At 5:30, I’m in the Pool.',
+  ev:'<span class="stamp">EVIDENCE</span><h4>Pool camera · 5:30 p.m.</h4><p>The camera shows <b>Coach Ben</b> in the Pool. He teaches swimming.</p>',ans:'true',
+  why:'Coach Ben is in the Pool at 5:30. The camera says so. His statement is TRUE.',
+  qs:[['What do you do on Fridays?','I teach swimming at 4:00. I always teach on Fridays.'],['Do you go to the Trophy Room?','No, I don’t. I never go to the Trophy Room.'],['What do you need for class?','I need a whistle, a towel and a swim cap.']]},
+ lily:{name:'Miss Lily',short:'Lily',job:'Art Teacher',say:'I usually teach art on Fridays. But at 5:30, I’m in the Storage Room. I wrap a gift with Mrs. Reed.',
+  ev:'<span class="stamp">EVIDENCE</span><h4>Storage Room register</h4><p>Friday<br><b>5:15 – 6:00 p.m.</b><br>Miss L. Moore and Mrs. Reed<br><i>(a surprise gift!)</i></p>',ans:'true',
+  why:'Miss Lily is in the Storage Room at 5:30. The register says so. Her statement is TRUE.',
+  qs:[['What time do you teach art?','I teach art at 4:30. I usually teach on Fridays.'],['What do you like?','I like painting and I like pizza!'],['What do you need for art class?','I need paint, brushes and paper.']]},
+ max:{name:'Max',short:'Max',job:'Junior Helper',say:'I always help with soccer on Fridays. At 5:30, I’m in the Gym with the soccer team.',
+  ev:'<span class="stamp">EVIDENCE</span><h4>Gym register · Friday 5:30 p.m.</h4><table><tr><td>Soccer team</td><td>8 players ✓</td></tr><tr><td><b>Max</b></td><td class="x"><b>ABSENT ✗</b></td></tr></table><p style="margin:8px 0 0"><i>Max is not in the Gym from 5:15 to 6:00.</i></p>',ans:'lie',
+  why:'Max says “I’m in the Gym.” But the Gym register says ABSENT. Max is LYING!',
+  qs:[['How often do you play soccer?','I play soccer three times a week. I usually play on Mondays, Wednesdays and Fridays.'],['Where are you at 5:30?','I’m in the Gym. I help with the soccer class.'],['What do you eat after soccer?','I usually eat a sandwich and an apple.']]}
+};
+var SORDER=['ben','lily','max'];
+var EV4={
+ key:{t:'The key',q:'Whose key is it? (Locker 7)',a:'Locker 7 is Max’s locker.',h:'<h4>Changing Room · Lockers</h4><p>Locker 5: Zoe<br>Locker 6: Leo<br><b>Locker 7: Max</b></p>'},
+ card:{t:'The club card',q:'Who has Miss Lily’s card?',a:'Max has the card. Miss Lily gives it to him at 4:45.',h:'<h4>Miss Lily’s statement</h4><p>At <b>4:45 p.m.</b>, Max says: “I need your card, please.”<br>I give my club card to <b>Max</b>.</p>'},
+ cam:{t:'The corridor camera',q:'Who is at the Trophy Room door at 5:30?',a:'A boy with a red shirt is at the door.',h:'<span class="stamp">CAMERA 4</span><h4>Corridor camera</h4><p><b>5:30 p.m.</b><br>A boy with a <b>red shirt</b> is at the Trophy Room door.</p>'}
+};
+var EV4ORDER=['key','card','cam'];
+var ROOMS=['Pool','Trophy Room','Art Room','Gym','Changing Room','Storage Room','Control Room','Main Entrance'];
+var LOCK={5:'Locker 5 is Zoe’s locker. Check the locker list!',6:'Locker 6 is Leo’s locker. Check the locker list!',8:'Locker 8 is empty. Check the locker list!',9:'Locker 9 is empty. Check the locker list!'};
+var SOL=[['4:45 p.m.','Max needs a card. Miss Lily gives him her card.'],['5:15 p.m.','Max turns off the Trophy Room camera.'],['5:30 p.m.','Max opens the Trophy Room door with the card.'],['5:32 p.m.','He takes the Golden Star.'],['5:40 p.m.','He puts the Star in Locker 7.'],['6:00 p.m.','ALARM! Mrs. Reed opens Locker 7. The Star is there! Max says sorry.']];
+var TMN={
+ intro:'<p>Digite os nomes dos 4 alunos (um por caixinha). O botão <b>🎤 nome</b> no topo avança sozinho a cada resposta que você confirma.</p><p>Leia a introdução em voz alta (botão Listen). Mensagem para as crianças: <i>“Uma pessoa está mentindo. Vocês vão descobrir quem é e onde está a Golden Star!”</i></p><p>Observe o <b>Case Board</b> (quadro do caso) nas missões: ele conta a história aos poucos.</p>',
+ 1:'<p>Os alunos escolhem um objeto. Nos 4 principais (key, bag, box, chair), <b>o aluno da vez responde antes</b> e só depois você clica em <b>Show the answer</b>.</p><ul><li>What is it? What color is it? → <i>It’s a key. It’s silver.</i></li><li>Aceite frases curtas: <i>A key. Silver.</i> e peça a frase completa.</li></ul><p>Gancho para a próxima missão: o cartão é da <b>L. Moore</b> (Miss Lily!). Pergunte: <i>“Is it Miss Lily’s card?”</i> sem concluir ainda.</p>',
+ 2:'<p>Leiam os 4 documentos. Depois toque no cartão do evento e toque no horário certo.</p><ul><li>What time do the classes start? → <i>They start at 4:00.</i></li><li>What time is the Star check? → <i>It’s at 5:00.</i></li><li>What time does the camera stop? → <i>It stops at 5:15.</i></li><li>What time is the alarm? → <i>It’s at 6:00.</i></li></ul><p>Conclusão visual: o roubo acontece <b>entre 5:15 e 6:00</b>.</p>',
+ 3:'<p>Você interpreta os suspeitos. Para cada um: (1) leiam a fala; (2) o aluno da vez faz as perguntas; (3) abram a evidência; (4) a turma decide <b>TRUE</b> ou <b>LIE</b>.</p><p>Gabarito: <b>Ben = TRUE · Lily = TRUE · Max = LIE</b>.</p><p>Se erram, não diga: <i>“Read the evidence again. Where is he at 5:30?”</i></p>',
+ 4:'<p>Passo 1: abram as 3 pistas (key, card, camera) e peçam que respondam com <i>He has… / It’s Max’s… / A boy with a red shirt…</i></p><p>Passo 2: <b>Max</b> é o ladrão. Passo 3: sala certa = <b>Changing Room</b>. Passo 4: armário certo = <b>Locker 7</b>.</p><p>Deixe as crianças explicarem o porquê: <i>The key is Locker 7. Locker 7 is Max’s.</i></p>',
+ closed:'<p>Fechamento de 2 minutos: cada aluno conta a história de volta com uma frase da lista. Depois, cada um diz uma frase sobre <b>a própria vida</b>: <i>I always… / I need… / At 7:00 I…</i>. Aula extra: sem homework.</p>'
+};
+
+var GUIDE="<style>body{font-family:Georgia,serif;background:#f6efdc;color:#2a241b;margin:0;padding:22px;line-height:1.55;font-size:15px}h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;color:#7a1f33;border-bottom:1px solid #c9b891;padding-bottom:4px;margin:24px 0 8px;font-family:Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}h3{font-size:15px;margin:16px 0 4px;font-family:Arial,sans-serif}ul,ol{padding-left:20px;margin:6px 0}li{margin:3px 0}i{color:#5d4f37}.tip{background:#efe2bd;border-left:4px solid #c9a24a;padding:8px 12px;margin:10px 0}small{color:#6b5a3a}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #c9b891;padding:5px 7px;text-align:left;vertical-align:top}th{background:#efe2bd}<\/style>\n<h1>The Missing Star · Guia da professora<\/h1>\n<small>Aula extra investigativa · Kids A1 · 4 alunos · 60 min (pode ser dividida em 2 aulas) · sem homework<\/small>\n<h2>Visão geral<\/h2>\n<p>Os alunos viram detetives do clube <b>Star Kids Club<\/b>. A <b>Golden Star<\/b> (troféu do Talent Show) sumiu da Trophy Room e <b>uma pessoa está mentindo<\/b>. O objetivo das crianças é simples e claro: <b>descobrir quem mente e onde está a Golden Star<\/b>, chegando lá <b>sozinhas<\/b>, juntando as pistas.<\/p>\n<p>O jogo tem <b>4 missões curtas<\/b> e um <b>Case Board<\/b> (quadro do caso) sempre visível no topo: cada pista nova vira uma frase na história e cada suspeito ganha um selo <b>TRUE ✓<\/b> ou <b>LIE ✗<\/b>. Assim a turma enxerga a história crescendo e usa o quadro para concluir.<\/p>\n<h3>O que a aula revisa<\/h3>\n<ul>\n<li><b>Objetos e cores:<\/b> <i>What is it? What color is it? It’s a key. It’s silver.<\/i> (missão 1).<\/li>\n<li><b>Horas e dias:<\/b> <i>What time is it? It’s at 5:00. On Fridays.<\/i> (missão 2).<\/li>\n<li><b>Rotina e frequência:<\/b> <i>I always / usually / never…<\/i>, <i>How often do you…?<\/i> (missão 3).<\/li>\n<li><b>Present simple:<\/b> afirmativa, negativa e perguntas com <i>do / does<\/i> (missão 3).<\/li>\n<li><b>Want / need:<\/b> <i>I need a whistle. What do you need?<\/i> (missão 3).<\/li>\n<li><b>Verbo to be + lugares:<\/b> <i>He’s in the Pool. He isn’t in the Gym.<\/i> (missões 3 e 4).<\/li>\n<li><b>Família, pets e comida:<\/b> momentos <i>Your turn!<\/i> sobre a vida real.<\/li>\n<\/ul>\n<div class=\"tip\"><b>Importante:<\/b> a história é contada no <b>presente<\/b>, porque eles ainda não estudaram o passado. Se perguntarem, diga só: “na história, tudo acontece agora”.<\/div>\n<div class=\"tip\"><b>Aula comunicativa:<\/b> depois das pistas há caixinhas <b>💬 Your turn<\/b> para falarem da vida real (<i>Do you have a key at home? Do you like surprises?<\/i>). Não pule: é aí que o inglês sai da história.<\/div>\n<h2>Antes da aula<\/h2>\n<ul>\n<li>Abra o jogo em uma aba e compartilhe <b>só essa aba<\/b>. Abra este guia em janela separada (tecla <b>G<\/b> ou botão <b>Guide<\/b>).<\/li>\n<li>Clique em <b>Restart<\/b> para começar do zero. O progresso fica salvo no navegador (dá para parar e continuar na próxima aula).<\/li>\n<li>Digite os <b>nomes dos 4 alunos<\/b>. O botão <b>🎤 nome<\/b> no topo mostra a vez e passa para o próximo sozinho a cada resposta confirmada.<\/li>\n<li>Botões com borda tracejada e a palavra <b>teacher<\/b> são seus: clique <b>depois<\/b> que o aluno falar.<\/li>\n<li>Deixe o som ligado: os botões 🔊 leem as frases em inglês.<\/li>\n<\/ul>\n<div class=\"tip\"><b>Solução:<\/b> o <b>Max<\/b> (Junior Helper) é o ladrão <b>e<\/b> o mentiroso. Ele pede o cartão da Miss Lily às 4:45, desliga a câmera às 5:15, entra na Trophy Room às 5:30 com o cartão dela e esconde a Golden Star no <b>Locker 7<\/b> (o armário dele). Coach Ben (Pool) e Miss Lily (Storage Room, com a Mrs. Reed) falam a verdade. O cartão da Miss Lily é só uma <b>pista falsa<\/b>: ela o emprestou ao Max.<\/div>\n<h2>Tempo sugerido (60 min)<\/h2>\n<table><tr><th>Min<\/th><th>Etapa<\/th><\/tr><tr><td>0-5<\/td><td>Intro<\/td><\/tr><tr><td>5-17<\/td><td>Missão 1 · Find the Clues<\/td><\/tr><tr><td>17-27<\/td><td>Missão 2 · Fix the Timeline<\/td><\/tr><tr><td>27-42<\/td><td>Missão 3 · Who Is Lying?<\/td><\/tr><tr><td>42-55<\/td><td>Missão 4 · Find the Golden Star<\/td><\/tr><tr><td>55-60<\/td><td>Fechamento<\/td><\/tr><\/table>\n<h2>Durante a aula · passo a passo<\/h2>\n<h3>⏱️ 0-5 min | Intro<\/h3>\n<p>Digite os nomes e use o botão <b>Listen<\/b>. Pergunte: <i>What day is it? What is missing? How many people are lying?<\/i> (<i>It’s Friday. The Golden Star. One.<\/i>). Mostre os 4 passos da tela e explique em português que <b>eles<\/b> vão resolver o caso.<\/p>\n<h3>⏱️ 5-17 min | Missão 01 · Find the Clues<\/h3>\n<p>Os alunos escolhem objetos na sala. Nos 4 principais, o aluno da vez <b>responde antes<\/b> e só então você clica em <b>Show the answer<\/b>.<\/p>\n<ul><li>Key → <i>It’s a key. It’s silver.<\/i><\/li><li>Bag → <i>It’s a note. It’s in the bag.<\/i><\/li><li>Box → <i>It’s a box. It’s brown.<\/i><\/li><li>Chair → <i>It’s a card. It’s white and red.<\/i><\/li><\/ul>\n<p>Depois de cada pista, aparece <b>💬 Your turn<\/b>. Os objetos extras (poster, relógio, câmera, janela, porta, vitrine) são opcionais e dão pistas de contexto: a câmera está desligada, a vitrine está vazia.<\/p>\n<p><b>Erros comuns:<\/b> “Is a key” (falta o <i>It<\/i>). Corrija com recast. <b>Gancho:<\/b> o cartão é da <b>L. Moore<\/b> (Miss Lily). Pergunte “Is it Miss Lily’s card?” sem concluir nada ainda.<\/p>\n<h3>⏱️ 17-27 min | Missão 02 · Fix the Timeline<\/h3>\n<p>Os 4 documentos ficam sempre visíveis. Eles leem, tocam no cartão do evento e depois no horário certo (erro dá uma dica e pode tentar de novo). Faça as 4 perguntas da tela:<\/p>\n<ul><li>What time do the classes start? → <i>They start at 4:00.<\/i><\/li><li>What time is the Star check? → <i>It’s at 5:00.<\/i><\/li><li>What time does the camera stop? → <i>It stops at 5:15.<\/i><\/li><li>What time is the alarm? → <i>It’s at 6:00.<\/i><\/li><\/ul>\n<p>Ao terminar, o Case Board diz: <b>o ladrão leva a Star entre 5:15 e 6:00<\/b>. <b>Erros comuns:<\/b> “It start” e “What time start?”. Modele <i>What time <b>does<\/b> it start?<\/i>. <b>Comunicativo:<\/b> <i>What time do YOU start school? What time do you have lunch?<\/i><\/p>\n<h3>⏱️ 27-42 min | Missão 03 · Who Is Lying?<\/h3>\n<p>Três suspeitos dizem onde estão às 5:30. Para cada um, siga a mesma rotina:<\/p>\n<ul><li><b>1.<\/b> Leiam a fala do suspeito (🔊).<\/li><li><b>2.<\/b> O aluno da vez faz as perguntas em voz alta; você responde como o suspeito (botão <b>Answer<\/b>).<\/li><li><b>3.<\/b> Abram a evidência (<b>Open the evidence<\/b>).<\/li><li><b>4.<\/b> A turma decide: <b>TRUE ✓<\/b> ou <b>LIE ✗<\/b>.<\/li><\/ul>\n<p>Gabarito: <b>Ben = TRUE<\/b> (câmera da piscina) · <b>Lily = TRUE<\/b> (registro da Storage Room) · <b>Max = LIE<\/b> (registro da Gym diz ABSENT). Se errarem, não diga a resposta: <i>Read the evidence again. Where is he at 5:30?<\/i> Cada acerto vira uma frase no Case Board.<\/p>\n<p><b>Erros comuns:<\/b> “How often you play soccer?” → <i>How often <b>do<\/b> you play…?<\/i>; “He don’t go” → <i>He <b>doesn’t<\/b> go<\/i>.<\/p>\n<div class=\"tip\"><b>Ponto de corte:<\/b> para dividir a aula, termine aqui. O progresso fica salvo. Na próxima aula, aqueça 3 min: <i>Who is lying? Where is Max?<\/i> e vá para a missão 4.<\/div>\n<h3>⏱️ 42-55 min | Missão 04 · Find the Golden Star<\/h3>\n<p>São 4 passos na mesma tela, e cada um só aparece quando o anterior está certo:<\/p>\n<ul><li><b>Passo 1 · Follow the clues:<\/b> abram as 3 pistas (key, card, camera). Peça frases: <i>The key is Locker 7. Locker 7 is Max’s. Miss Lily gives the card to Max. A boy with a red shirt is at the door.<\/i><\/li><li><b>Passo 2 · Quem é o ladrão e mentiroso?<\/b> Eles escolhem o Max sozinhos. Se errarem: <i>Who has the key, the card and the red shirt?<\/i><\/li><li><b>Passo 3 · Em que sala fica o armário do Max?<\/b> <i>Changing Room.<\/i> (a chave diz “Changing Room”).<\/li><li><b>Passo 4 · Abram o armário certo:<\/b> <i>Locker 7.<\/i> A Golden Star aparece.<\/li><\/ul>\n<p>Antes de abrir cada passo, peça a justificativa em inglês simples: <i>It’s Max, because he has the key.<\/i> Aceite frases curtas e depois peça a frase completa.<\/p>\n<h3>⏱️ 55-60 min | Fechamento<\/h3>\n<p>Na tela final, a turma <b>conta a história de volta<\/b> usando a linha do tempo (4:45 → 6:00). Depois, o caderno em 3 colunas: <b>WHEN<\/b>, <b>HOW OFTEN<\/b> e <b>WANT / NEED<\/b>. Cada aluno diz <b>uma frase nova sobre a própria vida<\/b> (<i>I always… / I need… / At 7:00 I…<\/i>).<\/p>\n<h2>Estratégias de correção<\/h2>\n<ul>\n<li>Não dê a resposta: pergunte <i>Do or does? Is or are?<\/i> e espere.<\/li>\n<li>Recast: o aluno diz “He don’t go” → você responde “Yes! He <b>doesn’t<\/b> go to the Trophy Room.” e segue.<\/li>\n<li>Feedback curto e positivo: <i>Great thinking! Look again! Check the evidence!<\/i><\/li>\n<li>Com 4 alunos, o botão 🎤 garante a vez de todos. Se alguém travar, a turma ajuda com o <b>Speaking help<\/b>.<\/li>\n<li>Tradução só quando a criança estiver realmente perdida: primeiro gesto, desenho, figura.<\/li>\n<\/ul>\n<h2>Depois da aula<\/h2>\n<ul>\n<li>Observe se conseguem: perguntar com <i>do / does<\/i>, usar frequência (<i>always, usually, never<\/i>), falar horários e justificar uma conclusão com <i>because<\/i>.<\/li>\n<li>Anote 1 ou 2 padrões de erro (por exemplo, o -s da 3ª pessoa) para retomar no aquecimento da próxima aula.<\/li>\n<\/ul>\n";
+var WHERE={ben:'I’m in the Pool',lily:'I’m in the Storage Room',max:'I’m in the Gym'};
+var MS=['Clues','Timeline','Who’s lying?','The Star'];
+function isDone(n){
+ if(n===1)return M1MAIN.every(function(k){return S.m1.found[k];});
+ if(n===2)return !!S.m2.done;
+ if(n===3)return SORDER.every(function(k){return S.m3.verdict[k];});
+ if(n===4)return S.m4.locker===7;return false;}
+function unlock(n){if(S.unlocked<n)S.unlocked=n;}
+function track(){return MS.map(function(l,i){var n=i+1,d=isDone(n),now=S.view==='m'+n;
+ return '<button class="step'+(now?' now':'')+(d&&!now?' done':'')+'" data-act="go" data-arg="m'+n+'"'+(n>S.unlocked?' disabled':'')+'><span class="n">'+(d?I.check:n)+'</span>'+l+'</button>';}).join('');}
+function head(n,place,title,lede){return '<div class="head"><p class="eyebrow">Mission 0'+n+' · '+place+'</p><h2>'+title+'</h2><p class="lede">'+lede+'</p></div>';}
+function nextBtn(to,label){return '<button class="btn" data-act="go" data-arg="'+to+'">'+label+I.arrow+'</button>';}
+function banner(strong,txt,to,label,alert){return '<div class="banner'+(alert?' alert':'')+'"><div><strong>'+strong+'</strong>'+txt+'</div>'+(to?nextBtn(to,label):'')+'</div>';}
+
+/* ---- case board: the story grows with the investigation ---- */
+function board(){
+ var L=[['⭐','It’s Friday, 6:00 p.m. The Golden Star is missing from the Trophy Room!']];
+ if(isDone(1))L.push(['🔎','Clues: a key (Locker 7), a club card (L. Moore), a note, red soccer bibs.']);
+ if(isDone(2))L.push(['⏰','The Star is OK at 5:00. The camera stops at 5:15. The alarm is at 6:00. The thief takes the Star between 5:15 and 6:00!']);
+ SORDER.forEach(function(k){var v=S.m3.verdict[k];if(v)L.push([v==='true'?'✅':'❌',SUS[k].short+' says: “At 5:30, '+WHERE[k]+'.” '+(v==='true'?'TRUE':'LIE!')]);});
+ if(S.m4.ev.key)L.push(['🗝️','The key opens Locker 7. Locker 7 is Max’s.']);
+ if(S.m4.ev.card)L.push(['🪪','Miss Lily gives her card to Max at 4:45.']);
+ if(S.m4.ev.cam)L.push(['📹','At 5:30, a boy with a red shirt is at the Trophy Room door.']);
+ if(S.m4.thief==='max')L.push(['🕵️','Max is the thief and the liar!']);
+ if(S.m4.room)L.push(['🚪','Max’s locker is in the Changing Room.']);
+ if(S.m4.locker===7)L.push(['⭐','The Golden Star is in Locker 7! Case closed!']);
+ var sus=SORDER.map(function(k){var v=S.m3.verdict[k];return '<div class="cb-p'+(v?' '+(v==='lie'?'lie':'true'):'')+'">'+portrait(k)+SUS[k].short+'<br><span>'+(v==='lie'?'LIE ✗':v==='true'?'TRUE ✓':'?')+'</span></div>';}).join('');
+ var star=S.m4.locker===7?'<b>Locker 7!</b>':S.m4.room?'<b>Changing Room?</b>':'<b>Missing…</b>';
+ return '<section class="cboard'+(L.length>6?' long':'')+'"><div><h4>📌 The Case Board · our story so far</h4><ol class="cb-story">'+L.map(function(x,i){return '<li'+(i===L.length-1?' class="new"':'')+'><i>'+x[0]+'</i><span>'+x[1]+'</span></li>';}).join('')+'</ol></div>'+
+  '<div><h4>The suspects</h4><div class="cb-sus">'+sus+'</div><p class="cb-star">⭐ The Golden Star: '+star+'</p></div></section>';}
+
+/* ---- intro ---- */
+function vIntro(){
+ var going=S.unlocked>1||S.m1&&cnt(S.m1.found)>0,P=S.players||[];
+ var inp=[0,1,2,3].map(function(i){return '<div class="field"><label for="p'+(i+1)+'">Detective '+(i+1)+'</label><input id="p'+(i+1)+'" type="text" maxlength="16" placeholder="Name" value="'+esc(P[i]||'')+'"></div>';}).join('');
+ var tts='Welcome, Detectives! It is Friday. The Golden Star is missing from the Trophy Room! The Talent Show is tomorrow. One person is lying. Your mission: find the liar, and find the Golden Star!';
+ return '<section class="scene"><div class="intro"><div class="art">'+hotelSVG()+'</div><div style="display:flex;flex-direction:column;gap:18px">'+
+ '<h1>The Missing Star<em>An English mystery · Star Kids Club</em></h1>'+
+ '<div class="welcome"><span class="stamp">TOP SECRET</span><p class="lab">WELCOME, DETECTIVES!</p><p>The Golden Star is missing!</p><p>The Talent Show is tomorrow.</p><p><b>One person is lying.</b></p><p>Find the liar. Find the Golden Star!</p></div>'+
+ '<ul class="howto"><li><b>1</b>Find the clues</li><li><b>2</b>Fix the timeline</li><li><b>3</b>Who is lying?</li><li><b>4</b>Find the Star!</li></ul>'+
+ '<div class="players">'+inp+'</div>'+
+ '<div class="row"><button class="btn" data-act="start">'+I.search+(going?'Continue investigation':'Start investigation')+'</button><button class="btn ghost small" data-act="say" data-arg="'+encodeURIComponent(tts)+'">'+I.spk+' Listen</button></div>'+
+ '</div></div></section>';}
+
+/* ---- mission 1 ---- */
+function vM1(){
+ var f=S.m1.found,sel=S.m1.sel,o=sel&&M1[sel],n=M1MAIN.filter(function(k){return f[k];}).length,panel;
+ if(!o){panel='<h3>Find 4 clues</h3><p style="margin:0;color:var(--muted)">Tap an object in the room. Look for the key, the bag, the box and the chair.</p><div class="frame">What is it? What color is it?</div>';}
+ else{panel='<p class="eyebrow">'+o.label+'</p><h3>'+o.title+'</h3>';
+  if(o.gate){panel+='<div class="qbig">'+o.q+'</div><div class="row">'+spk(o.q)+(f[sel]?'':tb('reveal1',sel,'Show the answer'))+'</div>';
+   if(f[sel])panel+='<div class="answer">'+spk(o.a)+o.a+'</div><p style="margin:0">'+o.text+'</p>'+(o.talk?'<div class="talkbox">💬 '+o.talk+'</div>':'');}
+  else panel+='<p style="margin:0">'+o.text+'</p>';}
+ var cl=M1MAIN.map(function(k){return '<li class="'+(f[k]?'ok':'')+'"><span class="b">'+(f[k]?I.check:'')+'</span>'+M1NAME[k]+'</li>';}).join('');
+ return '<section class="scene">'+head(1,'The Trophy Room','Find the Clues','Tap the objects. Ask: <b>What is it? What color is it?</b> Find 4 clues.')+board()+
+ '<div class="m1"><div class="room-wrap">'+roomSVG()+'<span class="room-tip">Tap the objects</span></div><div class="panel clue-card">'+panel+'<ul class="checklist">'+cl+'</ul><div class="meter"><i style="width:'+(n*25)+'%"></i></div></div></div>'+
+ help(['It’s a…','It’s (color).','It’s in the…','I have a…'])+
+ (n===4?banner('Good job, Detectives!','You find 4 clues. Look at the Case Board!','m2','Next: Timeline'):'')+'</section>';}
+
+/* ---- mission 2 ---- */
+function vM2(){
+ var P=S.m2.placed,pick=S.m2.pick,used={};Object.keys(P).forEach(function(s){used[P[s]]=1;});
+ var docs=DORDER.map(function(k){return '<div class="paper">'+DOCS[k]+'</div>';}).join('');
+ var slots=SLOTS.map(function(s){var c=P[s[0]];return '<div class="slot'+(c?' filled':pick?' ready':'')+'" data-act="m2slot" data-arg="'+s[0]+'" tabindex="0" role="button"><div class="time">'+clock(s[2],s[3])+s[1]+'</div>'+(c?'<div class="ecard placed">'+CARDS[c][0]+'</div>':'')+'</div>';}).join('');
+ var tray=CORDER.filter(function(c){return !used[c];}).map(function(c){return '<div class="ecard'+(pick===c?' picked':'')+'" data-act="m2pick" data-arg="'+c+'" tabindex="0" role="button">'+CARDS[c][0]+'</div>';}).join('');
+ var qs=Q2.map(function(q,i){var ok=S.m2.q[i];return '<li class="'+(ok?'ok':'')+'"><span class="q">'+spk(q[0])+'<span>'+q[0]+(ok?' → <i style="color:var(--green2)">'+q[1]+'</i>':'')+'</span></span>'+(ok?'':tb('q2',i,'Answer'))+'</li>';}).join('');
+ return '<section class="scene">'+head(2,'Friday afternoon','Fix the Timeline','Read the 4 documents. Then tap an event card, and tap the right time.')+board()+
+ '<div class="docs">'+docs+'</div>'+
+ '<div class="panel"><p class="eyebrow" style="margin-bottom:12px">The timeline</p><div class="timeline">'+slots+'</div>'+(tray?'<p class="eyebrow" style="margin:16px 0 10px">Events · tap a card</p><div class="tray">'+tray+'</div>':'')+'</div>'+
+ '<div class="panel"><p class="eyebrow" style="margin-bottom:10px">The teacher asks</p><ul class="qlist">'+qs+'</ul></div>'+
+ help(['It starts at…','It’s at…','It stops at…','The alarm is at…'])+
+ (S.m2.done?banner('The thief takes the Star between 5:15 and 6:00!','Look at the Case Board. Now: who is lying?','m3','Next: Who’s lying?',true):'')+'</section>';}
+
+/* ---- mission 3 ---- */
+function vM3(){
+ var w=S.m3.who,V=S.m3.verdict;
+ var cards=SORDER.map(function(k){var v=V[k];return '<button class="sus'+(w===k?' on':'')+'" data-act="m3who" data-arg="'+k+'"><div class="pic">'+portrait(k)+'</div><div class="meta"><b>'+SUS[k].name+'</b><span>'+SUS[k].job+'</span><span class="tag'+(v==='true'?' ok':v==='lie'?' bad':'')+'">'+(v==='true'?'TRUE ✓':v==='lie'?'LIE ✗':'?')+'</span></div></button>';}).join('');
+ var d='';
+ if(!w)d='<div class="panel"><h3>Who is lying?</h3><p style="margin:6px 0 0;color:var(--muted)">The thief is in the Trophy Room at 5:30. Tap a suspect. Listen. Ask questions. Check the evidence: <b>TRUE</b> or <b>LIE</b>?</p></div>';
+ else{var s=SUS[w],a=S.m3.asked[w]||{},opened=S.m3.ev[w];
+  var qt=s.qs.map(function(q,i){var ok=a[i];return '<div class="qtile"><span class="hint">Ask '+(i+1)+'</span><div class="row">'+spk(q[0])+'<span class="model">'+q[0]+'</span></div>'+(ok?'<div class="ans">'+q[1]+'</div>':tb('ans3',w+'|'+i,'Answer'))+'</div>';}).join('');
+  var vd=V[w]?'<div class="banner'+(V[w]==='lie'?' alert':'')+'"><div><strong>'+(V[w]==='lie'?'LIE ✗':'TRUE ✓')+'</strong>'+s.why+'</div></div>'
+   :opened?'<div class="verdict"><button class="vbtn t" data-act="verdict" data-arg="'+w+'|true">✅ TRUE</button><button class="vbtn l" data-act="verdict" data-arg="'+w+'|lie">❌ LIE</button></div>':'<p class="empty">Open the evidence. Then decide.</p>';
+  d='<div class="panel dossier"><div class="pic">'+portrait(w)+'</div><div style="display:flex;flex-direction:column;gap:14px;min-width:0"><div><p class="eyebrow">'+s.name+' says</p><div class="frame say">“'+s.say+'” '+spk(s.say)+'</div></div>'+
+   '<div class="qgrid">'+qt+'</div>'+
+   '<div><p class="eyebrow" style="margin-bottom:8px">Evidence · 5:30 p.m.</p>'+(opened?'<div class="paper" style="max-width:420px">'+s.ev+'</div>':tb('ev3',w,'Open the evidence'))+'</div>'+vd+'</div></div>';}
+ var all=isDone(3);
+ return '<section class="scene">'+head(3,'The club lobby','Who Is Lying?','Three people say where they are at 5:30. Check the evidence. Is it TRUE or a LIE?')+board()+
+ '<div class="suspects">'+cards+'</div>'+d+
+ help(['Do you…?','How often do you…?','What do you need?','He / She is in the…'])+
+ (all?banner('Max is lying!','But why? And where is the Golden Star? Find the answers.','m4','Next: Find the Star',true):'')+'</section>';}
+
+/* ---- mission 4 ---- */
+function vM4(){
+ var E=S.m4.ev,n=cnt(E),h='';
+ var tiles=EV4ORDER.map(function(k){var e=EV4[k];return '<div class="qtile"><span class="hint">Clue</span><div class="row">'+spk(e.q)+'<span class="model">'+e.q+'</span></div>'+(E[k]?'<div class="ans">'+e.a+'</div><div class="paper" style="font-size:13.5px">'+e.h+'</div>':tb('ev4',k,'Open the clue'))+'</div>';}).join('');
+ h+='<div class="panel"><p class="eyebrow" style="margin-bottom:10px">Step 1 · Follow the clues</p><div class="qgrid three">'+tiles+'</div></div>';
+ if(n===3){
+  var tp=SORDER.map(function(k){return '<button class="pk'+(S.m4.thief===k?' on':'')+'" data-act="m4thief" data-arg="'+k+'">'+portrait(k)+'<b>'+SUS[k].short+'</b></button>';}).join('');
+  h+='<div class="panel"><p class="eyebrow" style="margin-bottom:10px">Step 2 · Who is the thief and the liar?</p><div class="liar">'+tp+'</div>'+(S.m4.thief==='max'?'<div class="answer" style="margin-top:12px">'+spk('Max has the key, the card and the red shirt. Max is the thief.')+'Max has the key. Max has the card. Max has a red shirt!</div>':'')+'</div>';}
+ if(S.m4.thief==='max'){
+  var rb=ROOMS.map(function(r){return '<button class="rm'+(S.m4.room===r?' on':'')+'" data-act="m4room" data-arg="'+r+'">'+r+'</button>';}).join('');
+  h+='<div class="panel"><p class="eyebrow" style="margin-bottom:10px">Step 3 · Where is Max’s locker? Which room?</p><div class="m4map">'+mapSVG()+'</div><div class="rooms">'+rb+'</div></div>';}
+ if(S.m4.room){
+  var lk=[5,6,7,8,9].map(function(x){var o=S.m4.locker===x;return '<button class="lk'+(o?' open':'')+'" data-act="m4lock" data-arg="'+x+'"><span>'+x+'</span>'+(o&&x===7?'<em>⭐</em>':'')+'</button>';}).join('');
+  h+='<div class="panel"><p class="eyebrow" style="margin-bottom:10px">Step 4 · Open the right locker. Where is the Golden Star?</p><div class="lockers">'+lk+'</div>'+
+   (S.m4.locker===7?'<div class="gemrow">'+gemSVG('gem')+'<div class="answer">'+spk('The Golden Star is in Locker 7.')+'The Golden Star is in Locker 7!</div></div>':'<div class="frame" style="margin-top:12px">Look at the locker list: Locker 5 – Zoe · Locker 6 – Leo · Locker 7 – ?</div>')+'</div>';}
+ return '<section class="scene">'+head(4,'The Changing Room','Find the Golden Star','Follow the clues. Find the thief. Find the Golden Star!')+board()+h+
+ help(['He has…','It’s his…','He’s at the…','It’s in…','The Star is in…'])+
+ (S.m4.locker===7?banner('You find the Golden Star!','Max is the thief and the liar. The case is solved!','closed','Close the case ⭐'):'')+'</section>';}
+
+/* ---- closed ---- */
+function vClosed(){
+ var nm=pl().map(esc).join(', ');
+ var sp='';[[8,20],[86,14],[18,70],[92,62],[50,4],[70,88]].forEach(function(p,i){sp+='<span class="spark" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(i*.3)+'s"></span>';});
+ var sol=SOL.map(function(r,i){return '<li style="animation-delay:'+(i*.15)+'s"><span class="t">'+r[0]+'</span><span>'+r[1]+'</span></li>';}).join('');
+ return '<section class="scene closed"><span class="bigstamp">CASE CLOSED</span><div class="gem-wrap">'+gemSVG('gem')+sp+'</div>'+
+ '<h1>Congratulations, Detectives!</h1><p class="lede" style="font-size:20px;margin:0 auto">'+(nm?'Team: '+nm+'<br>':'')+'You find the liar. You find the Golden Star!</p>'+
+ '<div class="panel" style="width:100%;text-align:left"><p class="eyebrow" style="margin-bottom:12px">What happens? Tell the story!</p><ul class="sol">'+sol+'</ul></div>'+
+ '<div style="width:100%"><p class="eyebrow" style="margin:10px 0 12px">Your detective notebook</p><div class="notebook">'+
+ '<div class="paper"><p class="p" style="font-size:30px">WHEN?</p><ul><li>on Fridays</li><li>at 4:00 / at 5:30</li><li>What time does it start?</li></ul></div>'+
+ '<div class="paper"><p class="p" style="font-size:30px">HOW OFTEN?</p><ul><li>I always teach swimming.</li><li>I usually eat a sandwich.</li><li>He never goes there.</li></ul></div>'+
+ '<div class="paper"><p class="p" style="font-size:30px">WANT / NEED</p><ul><li>I need a whistle.</li><li>She needs paint.</li><li>What do you need?</li></ul></div></div></div>'+
+ '<div class="row" style="justify-content:center"><button class="btn ghost" data-act="go" data-arg="m1">Review the case</button><button class="btn" data-act="restart">New investigation</button></div></section>';}
+
+/* ---- shell ---- */
+function render(){var v=S.view,h=v==='intro'?vIntro():v==='closed'?vClosed():({m1:vM1,m2:vM2,m3:vM3,m4:vM4})[v]();
+ $('#stage').innerHTML=h;$('#track').innerHTML=track();updTurn();renderTM();
+ var tb2=$('#tmBtn');if(tb2)tb2.classList.toggle('on',!!S.tm);}
+function go(v){S.view=v;save();render();window.scrollTo(0,0);}
+function layer(h){$('#layer').innerHTML=h;}
+function modal(inner){layer('<div class="modal" data-act="closeLayer" data-self="1"><div class="modal-card" style="position:relative"><button class="x-btn" data-act="closeLayer" aria-label="Close">×</button>'+inner+'</div></div>');}
+function toast(m,t){var el=$('#toast');el.textContent=m;el.className='toast show '+(t||'');clearTimeout(toast._t);toast._t=setTimeout(function(){el.className='toast';},2400);}
+function shake(){var s=$('#stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');}
+function confirmRestart(){modal('<div class="paper" style="padding:26px"><span class="stamp">NEW CASE</span><p class="big">Start a new investigation?</p><p>All progress will be deleted.</p><div class="row" style="margin-top:14px"><button class="btn" data-act="doRestart">Yes, start again</button><button class="btn ghost" data-act="closeLayer">Cancel</button></div></div>');}
+function renderTM(){var el=$('#tmPanel');if(el)el.remove();if(!S.tm)return;
+ var key=S.view==='intro'||S.view==='closed'?S.view:S.view.charAt(1);
+ var d=document.createElement('div');d.className='tm';d.id='tmPanel';
+ d.innerHTML='<h5><span>Teacher mode · '+(key==='intro'?'Intro':key==='closed'?'Final':'Mission 0'+key)+'</span><button class="close" data-act="tm" aria-label="Close teacher mode">×</button></h5>'+TMN[key];
+ document.body.appendChild(d);}
+var gWin=null;
+function guideHTML(){return GUIDE;}
+function openGuide(){
+ if(gWin&&!gWin.closed){try{gWin.focus();}catch(e){}return;}
+ var w=null;try{var L=Math.max(0,(screen.availWidth||screen.width||1200)-540);w=window.open('','guiaMissingStarKids','width=520,height=760,left='+L+',top=40,resizable=yes,scrollbars=yes');}catch(e){w=null;}
+ if(w&&w.document){try{w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>The Missing Star · Guia da professora</title></head><body>'+guideHTML()+'</body></html>');w.document.close();gWin=w;try{window.focus();}catch(e){}return;}catch(e){}}
+ layer('<div class="modal" data-act="closeLayer" data-self="1" style="background:rgba(5,9,16,.5)"><aside class="drawer" role="dialog" aria-label="Teacher guide" style="background:#f6efdc;color:#2a241b"><header style="border-color:#c9b891"><h3>Guia da professora</h3><button class="icon-btn" data-act="closeLayer" style="background:#fff;color:#2a241b">Close</button></header><div class="body">'+guideHTML()+'</div></aside></div>');}
+
+/* ---- events ---- */
+var TURNACTS={reveal1:1,q2:1,ans3:1,ev3:1,verdictOK:1,ev4:1,thiefOK:1,roomOK:1};
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-act]');if(!t)return;
+ if(t.dataset.self&&e.target!==t)return;
+ var a=t.dataset.act,g=t.dataset.arg,adv=null;
+ switch(a){
+  case 'say':speakEn(decodeURIComponent(g));return;
+  case 'start':S.players=[1,2,3,4].map(function(i){var x=$('#p'+i);return x?x.value.trim():'';});S.turn=0;go('m1');return;
+  case 'go':if(g!=='intro'&&g!=='closed'&&+g.charAt(1)>S.unlocked)return;go(g);return;
+  case 'home':go('intro');return;
+  case 'turn':nextTurn();return;
+  case 'guide':openGuide();return;
+  case 'tm':S.tm=!S.tm;save();render();return;
+  case 'restart':confirmRestart();return;
+  case 'doRestart':var tm=S.tm,pp=S.players;S=fresh();S.tm=tm;S.players=pp||S.players;save();layer('');render();window.scrollTo(0,0);toast('New case. Good luck, Detectives!');return;
+  case 'closeLayer':layer('');return;
+  case 'm1obj':S.m1.sel=g;if(!M1[g].gate)S.m1.found[g]=true;break;
+  case 'reveal1':S.m1.found[S.m1.sel]=true;adv=1;if(isDone(1)){unlock(2);toast('4 clues! Look at the Case Board.','good');}break;
+  case 'm2pick':S.m2.pick=S.m2.pick===g?null:g;break;
+  case 'm2slot':
+   if(S.m2.placed[g])return;
+   if(!S.m2.pick){toast('Tap an event card first.');return;}
+   if(CARDS[S.m2.pick][1]===g){S.m2.placed[g]=S.m2.pick;S.m2.pick=null;toast('Yes! That’s right.','good');
+    if(cnt(S.m2.placed)===4){S.m2.done=true;unlock(3);}}
+   else{toast('Not yet. Read the documents again!','warn');shake();return;}
+   break;
+  case 'q2':S.m2.q[g]=true;adv=1;break;
+  case 'm3who':S.m3.who=g;break;
+  case 'ans3':var p3=g.split('|');(S.m3.asked[p3[0]]=S.m3.asked[p3[0]]||{})[p3[1]]=true;adv=1;break;
+  case 'ev3':S.m3.ev[g]=true;adv=1;break;
+  case 'verdict':var pv=g.split('|');
+   if(SUS[pv[0]].ans===pv[1]){S.m3.verdict[pv[0]]=pv[1];adv=1;toast(pv[1]==='lie'?'Yes! Max is lying!':'Yes! That’s TRUE.','good');if(isDone(3))unlock(4);}
+   else{toast('Look at the evidence again. Where is he / she at 5:30?','warn');shake();return;}
+   break;
+  case 'ev4':S.m4.ev[g]=true;adv=1;break;
+  case 'm4thief':
+   if(g==='max'){S.m4.thief='max';adv=1;toast('Yes! Max!','good');}
+   else{toast('No. Who has the key, the card and the red shirt?','warn');shake();return;}
+   break;
+  case 'm4room':
+   if(g==='Changing Room'){S.m4.room=g;adv=1;toast('Yes! Locker 7 is in the Changing Room.','good');}
+   else{toast('No. The key says: Locker 7 · Changing Room.','warn');shake();return;}
+   break;
+  case 'm4lock':
+   if(+g===7){S.m4.locker=7;adv=1;unlock(5);toast('The Golden Star is here!','good');}
+   else{toast(LOCK[g],'warn');shake();return;}
+   break;
+  default:return;
+ }
+ save();render();
+ if(adv)nextTurn();
+});
+document.addEventListener('keydown',function(e){
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-act][tabindex]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return;}
+ var tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;
+ if(e.key==='g'||e.key==='G')openGuide();
+ if(e.key==='t'||e.key==='T'){S.tm=!S.tm;save();render();}
+ if(e.key==='Escape')layer('');
+});
+document.addEventListener('input',function(e){if(/^p[1-4]$/.test(e.target.id)){S.players[+e.target.id.charAt(1)-1]=e.target.value;save();}});
+if(window.speechSynthesis){window.speechSynthesis.onvoiceschanged=function(){voice=null;};}
+render();
+
+})();
+</script>
+
+</body></html>
