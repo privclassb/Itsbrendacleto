@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 24 · Question words · A1 Beginners · Inglês para a Vida Real</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#3C8580;
+  --ink:#24213A; --ink2:#6A6680; --line:#E9E5EF;
+  --plum:#56468A; --plum2:#7A6BAE; --plum-s:#F0EDF7;
+  --rose:#B9707A; --rose-s:#F7ECEC;
+  --teal:#3C8580; --teal-s:#E7F1EF;
+  --gold:#C99A3E; --gold-s:#FAF2E1;
+  --bg:#FAF8F5; --card:#FFFFFF;
+  --shadow:0 1px 2px rgba(36,33,58,.04),0 8px 24px rgba(36,33,58,.06);
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;font-size:clamp(15px,1.4vw,19px);line-height:1.5}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;margin:0;line-height:1.1;letter-spacing:-.015em}
+.i{display:block;flex:none}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.35;z-index:0;pointer-events:none}
+.b1{width:44vw;height:44vw;background:#E4DEF2;top:-18vw;right:-14vw}
+.b2{width:36vw;height:36vw;background:#F2E1E1;bottom:-18vw;left:-14vw}
+
+.top{position:fixed;top:0;left:0;right:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:5;background:rgba(250,248,245,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tag{font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--plum);white-space:nowrap}.left{display:flex;align-items:center;gap:10px;min-width:0}.exit-btn{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;background:#fff;color:var(--ink);text-decoration:none;white-space:nowrap}.exit-btn:hover{background:var(--plum-s)}@media (max-width:640px){.exit-btn{font-size:12px;padding:6px 8px}}
+.tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rose);margin-right:10px;vertical-align:1px}
+.ctl{display:flex;align-items:center;gap:8px}
+.cnt{font-weight:600;color:var(--ink2);font-size:13px;min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+.ctl button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;background:#fff;color:var(--ink)}
+@media (max-width:640px){.bot .dots{gap:4px;flex-wrap:nowrap;overflow:hidden;padding:0 6px}.bot .dots i{flex:none;width:5px;height:5px}.bot .dots i.on{width:14px}.bot .nav{padding:8px 12px;white-space:nowrap}}
+@media (max-width:640px){.top{padding:0 12px}.tag{font-size:10px;letter-spacing:.12em;overflow:hidden;text-overflow:ellipsis;min-width:0}.tag::before{display:none}.ctl{gap:6px}.ctl button{font-size:12px;padding:6px 8px;white-space:nowrap}.cnt{min-width:auto}#fsBtn{display:none}.bot{padding:0 12px}}
+.ctl button:hover{border-color:var(--plum2);color:var(--plum)}
+.bot{position:fixed;bottom:0;left:0;right:0;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:5;background:rgba(250,248,245,.86);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.nav{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--plum);border-radius:10px;padding:9px 18px;cursor:pointer;background:var(--plum);color:#fff}
+#prev{background:#fff;color:var(--plum)}
+.nav:disabled{opacity:.3;cursor:default}
+.dots{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;padding:0 10px}
+.dots i{width:7px;height:7px;border-radius:7px;background:#D8D3E3;cursor:pointer;transition:.25s}
+.dots i.on{width:22px;background:var(--plum)}
+
+.stage{position:fixed;top:58px;bottom:62px;left:0;right:0;z-index:1}
+.slide{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:clamp(16px,2.8vw,40px) clamp(20px,5.5vw,84px);overflow:auto}
+.slide.on{display:flex;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wrap{width:100%;max-width:1160px;margin:auto}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4.5vw,64px);align-items:center}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:14px}
+.eyebrow b{font-family:'Fraunces',serif;font-size:15px;letter-spacing:0;color:var(--plum);font-weight:600}
+.eyebrow::after{content:"";flex:0 0 48px;height:1px;background:currentColor;opacity:.5}
+.title{font-size:clamp(32px,4.6vw,58px)}
+.title em{font-style:italic;color:var(--plum)}
+.lead{font-size:clamp(16px,1.7vw,21px);color:var(--ink2);margin:14px 0 0;max-width:620px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(14px,2vw,24px);box-shadow:var(--shadow)}
+
+.say{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);cursor:pointer;background:#fff;color:var(--plum);display:inline-flex;align-items:center;justify-content:center;padding:0;transition:.15s}
+.say:hover{background:var(--plum);border-color:var(--plum);color:#fff}
+.say.playing{background:var(--plum);border-color:var(--plum);color:#fff;animation:pulse .9s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(86,70,138,.15)}}
+.say.lt{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
+.btn{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--plum);border-radius:10px;padding:9px 16px;cursor:pointer;background:#fff;color:var(--plum);display:inline-flex;align-items:center;gap:8px}
+.btn:hover,.btn.playing{background:var(--plum);color:#fff}
+.btn.solid{background:var(--plum);color:#fff}
+
+/* capa */
+.cover-num{font-family:'Fraunces',serif;font-size:clamp(90px,14vw,190px);line-height:.8;color:var(--plum-s);font-weight:600;-webkit-text-stroke:1.5px var(--plum2);color:transparent}@media (max-width:820px){.cover-num{display:none}}
+.cover .title{font-size:clamp(44px,6.6vw,86px)}
+.cover .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--ink2);font-size:.9em}
+.cover .meta span{display:flex;align-items:center;gap:8px}
+.cover .meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
+svg.ill{width:100%;height:auto;max-height:60vh;display:block}
+
+/* greetings do dia */
+.day{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.5vw,18px);margin-top:26px}
+@media (max-width:820px){.day{grid-template-columns:repeat(2,1fr)}}
+.tod{border-radius:var(--r);padding:20px 18px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;min-height:200px}
+.tod .i{color:var(--c)}
+.tod .when{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-top:auto;padding-top:14px}
+.tod .en{font-family:'Fraunces',serif;font-size:clamp(20px,2.1vw,27px);display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.tod .pt{color:var(--ink2);font-size:.92em}
+.tod.dark{background:var(--ink);color:#fff;border-color:var(--ink)} .tod.dark .pt{color:#BDB8D0}
+.tod.dark .say{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+.note{margin-top:18px;display:flex;align-items:flex-start;gap:12px;color:var(--ink2);background:var(--gold-s);border-radius:12px;padding:12px 16px;max-width:760px}
+.note .i{color:var(--gold);margin-top:2px}
+.note b{color:var(--ink)}
+
+/* listas de vocabulário */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin-top:26px}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+.colh{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.14em;font-size:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.colh .i{color:var(--rose)}
+.vlist{display:grid;gap:10px}
+.vrow{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 18px}
+.vrow .tx{flex:1}
+.vrow .en{font-weight:600;font-size:clamp(16px,1.7vw,20px)}
+.vrow .pt{color:var(--ink2);font-size:.88em}
+.badge{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--rose-s);color:var(--rose);vertical-align:2px}
+
+/* diálogo */
+.dialog{margin-top:16px;display:grid;gap:10px}
+.bub{max-width:80%;padding:12px 16px;border-radius:16px;font-family:'Fraunces',serif;font-size:clamp(17px,1.8vw,22px)}
+.bub small{display:block;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+.bub.a{background:var(--plum);color:#fff;border-bottom-left-radius:4px}
+.bub.b{background:#fff;border:1px solid var(--line);justify-self:end;border-bottom-right-radius:4px}
+
+/* name */
+.qline{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.qbig{font-family:'Fraunces',serif;font-size:clamp(30px,4.2vw,54px);font-weight:500}
+.qbig em{color:var(--plum)}
+.qpt{color:var(--ink2);font-size:.95em;margin-top:6px}
+.contr{display:grid;gap:12px;margin-top:28px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px 16px;align-items:center}
+@media (max-width:820px){.pair{grid-template-columns:1fr;gap:6px}.pair .eq{font-size:20px;line-height:1}.contr{gap:20px}}
+.sent{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-family:'Fraunces',serif;font-size:clamp(20px,2.2vw,28px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sent .lbl{display:block;font-family:'DM Sans',sans-serif;margin-bottom:2px}
+.sent .k{color:var(--plum);font-style:italic} .sent .k2{color:var(--rose);font-style:italic}
+.eq{font-family:'Fraunces',serif;font-size:26px;color:var(--ink2);text-align:center}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+
+/* exercício 1.5 */
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.audio-tag{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.steps3{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:var(--ink2);font-size:.88em}
+.steps3 span b{font-family:'Fraunces',serif;color:var(--plum);margin-right:4px}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,16px);margin-top:22px}
+@media (max-width:820px){.people{grid-template-columns:repeat(2,1fr)}}
+.person{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;align-items:center;gap:14px;position:relative}
+.person > svg{width:clamp(56px,6vw,76px);height:auto;flex:none}
+.person .lt{font-family:'Fraunces',serif;font-weight:600;color:var(--ink2);font-size:14px;position:absolute;top:10px;left:14px}
+.person .nm{flex:1;font-family:'Fraunces',serif;font-size:clamp(19px,2vw,25px);display:flex;align-items:center;gap:10px}
+.person .box{width:38px;height:38px;border-radius:10px;border:1.5px dashed #CFC8DD;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#fff;flex:none}
+.person .box b{display:none}
+:is(.shown .person,.person.shown) .box{border:0;background:var(--teal)} :is(.shown .person,.person.shown) .box b{display:inline}
+
+/* alfabeto */
+.abc{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(6px,.9vw,10px);margin-top:24px}
+@media (max-width:820px){.abc{grid-template-columns:repeat(6,1fr)}}
+.ltb{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3vw,40px);border:1px solid var(--line);border-radius:12px;padding:14px 0;cursor:pointer;color:var(--ink);background:#fff;transition:.15s}
+.ltb:hover,.ltb.playing{background:var(--plum);border-color:var(--plum);color:#fff}
+.ltb.v{color:var(--rose)} .ltb.v:hover,.ltb.v.playing{color:#fff}
+.legend{display:flex;gap:18px;margin-top:14px;color:var(--ink2);font-size:.85em}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* grupos de som */
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,16px);margin-top:24px}
+@media (max-width:820px){.groups{grid-template-columns:repeat(2,1fr)}}
+.grp{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden}
+.grp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.grp .snd{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:baseline;justify-content:space-between}
+.grp .snd b{font-family:'Fraunces',serif;font-size:22px;letter-spacing:0;text-transform:none;color:var(--c);font-weight:600}
+.grp .ls{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.grp .ls button{font-family:'Fraunces',serif;font-size:clamp(18px,1.9vw,24px);width:clamp(38px,3.4vw,46px);height:clamp(38px,3.4vw,46px);border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;color:var(--ink)}
+.grp .ls button:hover,.grp .ls button.playing{background:var(--c);border-color:var(--c);color:#fff}
+.grp.tip{background:var(--gold-s);border-color:transparent}
+.grp.tip p{margin:8px 0 0;font-size:.9em;color:var(--ink)}
+
+/* nome completo */
+.namecard{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-top:24px}
+.namecard .hd{background:var(--plum);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.namecard .hd small{font-size:11px;font-weight:700;letter-spacing:.2em;opacity:.8}
+.namecard .hd b{font-family:'Fraunces',serif;font-weight:500;font-size:24px;font-style:italic}
+.parts{display:grid;grid-template-columns:repeat(3,1fr)}
+.part{padding:16px 14px;border-right:1px solid var(--line)}
+.part:last-child{border-right:0}
+.part .w{font-family:'Fraunces',serif;font-size:clamp(22px,2.5vw,32px)}
+.part .lb{font-weight:600;display:flex;align-items:center;gap:8px;margin-top:8px}
+.part .lp{color:var(--ink2);font-size:.82em}
+.part .lb .say{width:28px;height:28px}
+.full{border-top:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;background:var(--bg)}
+.full span small{font-weight:400;color:var(--ink2)}
+.spell{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.spell button{font-family:'Fraunces',serif;font-size:22px;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--plum);cursor:pointer}
+.spell button.playing,.spell button:hover{background:var(--plum);color:#fff;border-color:var(--plum)}
+.spell .gap{width:14px}
+.mini{font-family:'Fraunces',serif;font-size:clamp(18px,1.9vw,23px)}
+.mini.q{color:var(--ink2);font-style:italic}
+
+/* 1.9 */
+.example{display:inline-flex;align-items:center;gap:12px;margin-top:10px;color:var(--ink2)}
+.example b{font-family:'Fraunces',serif;color:var(--ink);letter-spacing:.06em;font-weight:500;font-size:1.1em}
+.blanks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;margin-top:24px}
+@media (max-width:820px){.blanks{grid-template-columns:repeat(2,1fr)}}
+.blank{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;min-height:60px}
+.blank .num{flex:none;font-family:'Fraunces',serif;color:var(--rose);font-weight:600;width:22px}
+.blank .line{flex:1;border-bottom:1.5px dashed #D6D0E2;height:22px}
+.blank .an{display:none;flex:1;font-family:'Fraunces',serif;font-size:clamp(18px,2vw,23px)}
+.blank .say{display:none}
+:is(.shown .blank,.blank.shown) .line{display:none}:is(.shown .blank,.blank.shown) .an{display:block}:is(.shown .blank,.blank.shown) .say{display:inline-flex}
+
+@media (max-width:600px){.people{grid-template-columns:1fr}.cover-num{display:none}.namecard .hd{flex-direction:column;align-items:flex-start;gap:2px}.part{padding:12px 10px}.blanks{grid-template-columns:1fr 1fr}}
+/* resumo */
+.recap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+@media (max-width:820px){.recap{grid-template-columns:1fr}}
+.recap .card{display:flex;flex-direction:column;gap:10px}
+.recap .card .i{color:var(--plum)}
+.recap .card b{font-family:'Fraunces',serif;font-weight:500;font-size:22px}
+.recap .card span{color:var(--ink2);font-size:.9em}
+.next-up{margin-top:26px;display:inline-flex;gap:10px;align-items:center;color:var(--ink2);font-size:.95em}
+.next-up b{color:var(--ink)}
+.next-up .i{color:var(--rose)}
+
+/* ===== Lesson 24 ===== */
+.wq{display:grid;gap:12px;margin-top:22px;max-width:820px}
+.wq div{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-family:'Fraunces',serif;font-size:clamp(19px,2.2vw,28px);box-shadow:var(--shadow)}
+.wq div>.i{color:var(--plum)} .wq div span{flex:1}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bank span{font-weight:600;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--plum)}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:760px){.pics{grid-template-columns:1fr 1fr}}
+.pic{position:relative;border-radius:14px;overflow:hidden;background:#24213A;height:calc((100vh - 430px)/2);min-height:90px;border:1px solid var(--line)}
+@media (max-width:760px){.pic{height:auto;aspect-ratio:3/2}}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic b{position:absolute;left:8px;top:8px;background:#fff;color:var(--rose);font-family:'Fraunces',serif;border-radius:8px;padding:0 8px}
+.pic .w{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:rgba(250,248,252,.94);font-family:'Fraunces',serif;font-weight:600;font-style:italic;color:var(--teal);transform:translateY(100%);transition:transform .2s}
+.pic.shown .w{transform:none}
+.cr{font-size:11px;color:var(--ink2);text-align:right;margin-top:4px}
+.vg2{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;margin-top:8px;max-width:960px;grid-auto-flow:column;grid-template-rows:repeat(8,auto)}
+@media (max-width:640px){.vg2{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}}
+.fr{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 8px 4px 14px}
+.fr .tx{flex:1;line-height:1.2}
+.fr .en{display:block;font-weight:600;font-size:clamp(14px,1.3vw,18px)}
+@media (max-height:740px){.fg .blank{font-size:18px}.fg{gap:5px}.fr .pt{display:inline;margin-left:6px}.fr .en{display:inline}.fg .blank{padding:4px 14px}}
+.fr .pt{color:var(--ink2);font-size:.8em}
+.fr .say{width:30px;height:30px}
+.bub{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media (max-width:760px){.bub{grid-template-columns:1fr}}
+.bb{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow)}
+.bb .av{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fraunces',serif;font-size:20px;background:var(--c)}
+.bb .tx{flex:1}
+.bb .nm{font-weight:700;color:var(--c);font-size:14px;letter-spacing:.04em}
+.bb p{margin:4px 0 0;font-family:'Fraunces',serif;font-size:clamp(15px,1.55vw,19px);line-height:1.35}
+.tbl{display:grid;grid-template-columns:110px repeat(4,1fr);gap:8px;margin-top:14px}
+@media (max-width:760px){.tbl{grid-template-columns:80px repeat(4,1fr);gap:4px}}
+.tbl .h{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--plum);background:#F0EDF7;border-radius:12px;font-size:14px}
+.tbl .tc{display:flex;align-items:center;justify-content:center;background:#fff;border:1px dashed #D6D0E2;border-radius:12px;min-height:52px;font-family:'Fraunces',serif;font-size:clamp(16px,1.8vw,22px);color:transparent}
+.tbl .tc.shown{color:var(--teal);font-style:italic;font-weight:600;border-style:solid}
+.tbl .ph{border-radius:12px;overflow:hidden;height:calc((100vh - 430px));min-height:90px}
+.tbl .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tbl .wh{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;min-height:46px;font-size:15px;text-align:center;padding:4px}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin-top:16px;max-width:900px}
+@media (max-width:760px){.wl{grid-template-columns:1fr}}
+.wl div{display:flex;align-items:center;gap:12px;border-bottom:1.5px solid var(--line);padding:4px 2px;min-height:40px}
+.wl b{font-family:'Fraunces',serif;color:var(--rose);width:24px}
+.wl span{flex:1;font-family:'Fraunces',serif;font-size:clamp(17px,1.9vw,22px);outline:none;min-height:1.2em}
+.wl span:focus{background:#F6F3FA;border-radius:6px}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+@media (max-width:820px){.pf{grid-template-columns:1fr}}
+.sent .k{color:var(--rose);font-style:italic;font-weight:600}
+.ms{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin-top:16px}
+@media (max-width:760px){.ms{grid-template-columns:1fr}}
+.ms div{display:flex;flex-direction:column;gap:4px;border-bottom:1.5px solid var(--line);padding:6px 2px}
+.ms label{font-family:'Fraunces',serif;font-size:clamp(17px,1.9vw,22px)}
+.ms label b{color:var(--rose);margin-right:6px}
+.ms span{font-family:'Fraunces',serif;font-style:italic;color:var(--teal);font-size:clamp(16px,1.7vw,20px);outline:none;min-height:1.3em}
+.ms span:focus{background:#F6F3FA;border-radius:6px}
+.fg{display:grid;gap:7px;margin-top:12px;max-width:820px}
+.fg .blank{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 14px;font-family:'Fraunces',serif;font-size:clamp(17px,1.8vw,22px)}
+.fg .blank b{color:var(--rose);width:20px}
+.slide .fg .blank{padding:5px 14px!important;min-height:0!important}
+.fg .blank .w{display:inline-block;min-width:150px;border-bottom:1.5px dashed #D6D0E2;color:transparent;font-style:italic;font-weight:600;text-align:center}
+.fg .blank.shown .w{color:var(--teal);border-bottom-color:transparent}
+
+.lh{display:flex;gap:clamp(18px,4vw,60px);flex-wrap:wrap;margin-top:12px}
+.lh div b{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:clamp(28px,3.4vw,44px);color:var(--plum)}
+.lh div span{font:700 12px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.fg .blank .w{min-width:130px}
+.slide .fg .blank{padding:4px 14px!important;min-height:0!important;font-size:clamp(15px,1.6vw,20px)!important}
+.slide .fg{gap:5px;margin-top:8px}
+.db{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:14px}
+@media (max-width:820px){.db{grid-template-columns:1fr}}
+.db div{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-family:'Fraunces',serif;font-size:clamp(15px,1.55vw,19px)}
+.db b{color:var(--rose);width:18px} .db span{flex:1}
+.ad{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ad span{font-weight:600;padding:5px 14px;border-radius:999px}
+
+
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+@media (max-width:820px){.dd{grid-template-columns:1fr}}
+.dcol{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.dcol h4{margin:0;font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,2.8vw,34px);color:var(--c)}
+.dcol .sub{margin:0;color:var(--ink2);font-size:14px}
+.fm{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:2px 0 4px}
+.fm span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:10px;background:#F6F3FA}
+.fm span.k{background:var(--c);color:#fff}
+.fm i{font-style:normal;color:var(--ink2)}
+.dx{border-top:1px solid var(--line);padding-top:6px}
+.dxe{display:flex;align-items:center;gap:8px;font-family:'Fraunces',serif;font-size:clamp(17px,1.8vw,22px)}
+.dxe span{flex:1}.dxe b{color:var(--c)}
+.dxp{font-size:14px;color:var(--ink2)}
+.dxp u{text-decoration:none;color:var(--c);font-weight:700}
+.tipbar{margin-top:12px;background:#F0EDF7;border-radius:14px;padding:10px 16px;font-size:clamp(14px,1.4vw,17px)}
+.tipbar b{color:var(--plum)}
+.qw{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:18px;max-width:820px;grid-auto-flow:column;grid-template-rows:repeat(3,auto)}
+.fr{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 18px}
+.fr .tx{flex:1}.fr .en{display:block;font-family:'Fraunces',serif;font-size:clamp(22px,2.6vw,32px)}.fr .pt{color:var(--ink2);font-size:14px}
+.use{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+@media (max-width:900px){.use{grid-template-columns:1fr 1fr}}
+.uc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;border-top:4px solid var(--c)}
+.uc h4{margin:0;font-family:'Fraunces',serif;font-weight:500;font-size:clamp(20px,2.2vw,28px);color:var(--c)}
+.uc p{margin:2px 0 6px;font-size:clamp(12.5px,1.15vw,14.5px);color:var(--ink2)}
+.uc .ex{display:flex;align-items:center;gap:6px;font-family:'Fraunces',serif;font-size:clamp(14px,1.35vw,17px);padding:2px 0}
+.uc .ex span{flex:1}.uc .say{width:26px;height:26px}
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:8px;grid-auto-flow:column;grid-template-rows:repeat(5,auto)}
+@media (max-width:820px){.mc{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}}
+.mc .blank{display:flex;flex-direction:column;align-items:flex-start!important;text-align:left;gap:3px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+.slide .mc .blank{min-height:0!important}
+.mc .q{font-family:'Fraunces',serif;font-size:clamp(15px,1.55vw,19px)}
+.mc .q b{color:var(--rose);margin-right:6px}
+.mc .w{display:inline-block;min-width:70px;border-bottom:1.5px dashed #D6D0E2;color:transparent;font-style:italic;font-weight:600;text-align:center}
+.mc .blank.shown .w{color:var(--teal);border-bottom-color:transparent}
+.mc .op{display:flex;gap:6px;padding-left:22px}
+.mc .op span{font-size:12.5px;padding:1px 10px;border-radius:999px;background:#F6F3FA;color:var(--ink2)}
+.cq{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;margin-top:10px}
+@media (max-width:820px){.cq{grid-template-columns:1fr}}
+.cq .tq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:clamp(14px,1.35vw,17px)}
+.cq .tq b{color:var(--rose);font-family:'Fraunces',serif;margin-right:6px}
+.cq .tq .a{display:block;color:transparent;font-family:'Fraunces',serif;font-style:italic;font-weight:600;border-bottom:1.5px dashed #D6D0E2;margin-top:3px;min-height:1.3em}
+.cq .tq.shown .a{color:var(--teal);border-bottom-color:transparent}
+.cq .tq.given .a{color:var(--ink2);border-bottom-color:transparent}
+.dl{display:grid;gap:4px;margin-top:6px;max-width:900px}
+.dl .ln{display:flex;gap:14px;align-items:baseline;font-size:clamp(14.5px,1.45vw,18px);padding:3px 12px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.dl .who{flex:none;width:70px;font-weight:700;color:var(--c)}
+.dl .w{display:inline-block;min-width:70px;border-bottom:1.5px dashed #D6D0E2;color:transparent;font-family:'Fraunces',serif;font-style:italic;font-weight:600;text-align:center}
+.dl .hl.shown .w,.dl .w.shown{color:var(--teal);border-bottom-color:transparent}
+.ask{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+@media (max-width:820px){.ask{grid-template-columns:1fr 1fr}}
+.ask .tq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:6px;min-height:120px;justify-content:center}
+.ask .tq .t{font-family:'Fraunces',serif;font-size:clamp(18px,2vw,24px)}
+.ask .tq .k{font-weight:700;color:var(--plum);font-size:14px}
+.ask .tq .a{color:transparent;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(13px,1.3vw,16px);border-top:1.5px dashed #D6D0E2;padding-top:6px}
+.ask .tq.shown .a{color:var(--teal);border-top-style:solid}
+.ri{cursor:pointer;transition:border-color .15s}.ri:hover{border-color:var(--plum2)}.akn{font-weight:500;opacity:.7;margin-left:4px}
+body.presenting .top,body.presenting .bot{display:none}
+body.presenting .stage{top:0;bottom:0}
+:fullscreen .top,:fullscreen .bot{display:none}
+:fullscreen .stage{top:0;bottom:0}
+.exit-presenting{display:none;position:fixed;top:10px;right:10px;z-index:50;border:0;border-radius:999px;width:34px;height:34px;background:rgba(0,0,0,.45);color:#fff;font-size:16px;line-height:1;cursor:pointer;align-items:center;justify-content:center}
+body.presenting .exit-presenting{display:flex}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="top">
+  <div class="left"><a class="exit-btn" href="material-de-aula.html">← Sair</a><span class="tag">A1 BEGINNERS · LESSON 24</span></div>
+  <div class="ctl">
+    <span class="cnt" id="cnt"></span>
+    <button id="noteBtn">📝 Teacher's Guide</button>
+    <button id="fsBtn">⛶ Fullscreen</button>
+  </div>
+</div>
+
+<button class="exit-presenting" id="exitPresentBtn" title="Sair da apresentação (Esc)">✕</button>
+<div class="stage" id="stage">
+
+<section class="slide">
+  <div class="wrap two cover">
+    <div>
+      <div class="eyebrow">Using</div>
+      <h1 class="title">Question <em>words</em></h1>
+      <p class="lead">Who, where, when, what, why e how para fazer perguntas.</p>
+      <div class="meta"><span>Question words</span><span>Create questions</span><span>Ask questions</span></div>
+    </div>
+    <div style="position:relative">
+      <div class="cover-num" style="position:absolute;top:-12%;left:0">24</div>
+      <svg class="ill" viewBox="0 0 420 330" aria-hidden="true" style="position:relative">
+        <circle cx="225" cy="170" r="125" fill="#F0EDF7"/>
+        <path d="M150 96h150a18 18 0 0 1 18 18v70a18 18 0 0 1-18 18h-80l-34 28v-28h-36a18 18 0 0 1-18-18v-70a18 18 0 0 1 18-18z" fill="#56468A"/>
+        <text x="226" y="178" text-anchor="middle" font-family="Fraunces, serif" font-size="82" fill="#FAF2E1">?</text>
+        <path d="M282 214h70a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12h-8v18l-20-18h-42a12 12 0 0 1-12-12v-34a12 12 0 0 1 12-12z" fill="#B9707A"/>
+        <g fill="#FAF2E1"><circle cx="300" cy="243" r="5"/><circle cx="317" cy="243" r="5"/><circle cx="334" cy="243" r="5"/></g>
+        <circle cx="104" cy="96" r="9" fill="#C99A3E"/><circle cx="110" cy="250" r="7" fill="#3C8580"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow"><b>01</b> Vocabulary</div>
+    <h2 class="title">Question <em>words</em></h2>
+    <div class="qw"><div class="fr"><div class="tx"><span class="en">Who</span><span class="pt">quem</span></div><button class="say " data-say="Who" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="fr"><div class="tx"><span class="en">Where</span><span class="pt">onde</span></div><button class="say " data-say="Where" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="fr"><div class="tx"><span class="en">When</span><span class="pt">quando</span></div><button class="say " data-say="When" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="fr"><div class="tx"><span class="en">What</span><span class="pt">o que / qual</span></div><button class="say " data-say="What" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="fr"><div class="tx"><span class="en">Why</span><span class="pt">por que</span></div><button class="say " data-say="Why" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="fr"><div class="tx"><span class="en">How</span><span class="pt">como</span></div><button class="say " data-say="How" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow"><b>02</b> Grammar</div>
+    <h2 class="title" style="font-size:clamp(26px,3vw,38px)">When do we <em>use them?</em></h2>
+    <div class="use"><div class="uc" style="--c:#56468A"><h4>Who</h4><p>Use "who" to identify a person or group of people.</p><div class="ex"><span>Who is your best friend?</span><button class="say " data-say="Who is your best friend?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="ex"><span>Who is inside the house?</span><button class="say " data-say="Who is inside the house?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div><div class="uc" style="--c:#B9707A"><h4>Where</h4><p>Use "where" for information about the location of something or someone.</p><div class="ex"><span>Where is the nearest park?</span><button class="say " data-say="Where is the nearest park?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="ex"><span>Where do you live?</span><button class="say " data-say="Where do you live?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div><div class="uc" style="--c:#3C8580"><h4>When</h4><p>Use "when" for information about the time or date of an event or action.</p><div class="ex"><span>When is your birthday?</span><button class="say " data-say="When is your birthday?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="ex"><span>When does the movie start?</span><button class="say " data-say="When does the movie start?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div><div class="uc" style="--c:#C99A3E"><h4>What</h4><p>Use "what" for information about a thing or an action.</p><div class="ex"><span>What is your favourite food?</span><button class="say " data-say="What is your favourite food?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="ex"><span>What are you doing?</span><button class="say " data-say="What are you doing?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div><div class="uc" style="--c:#7A6BAE"><h4>How</h4><p>Use "how" for information about the way or manner to do something.</p><div class="ex"><span>How do you cook pasta?</span><button class="say " data-say="How do you cook pasta?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="ex"><span>How did you solve the problem?</span><button class="say " data-say="How did you solve the problem?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div><div class="uc" style="--c:#8C5E86"><h4>Why</h4><p>Use "why" to ask for a reason or explanation.</p><div class="ex"><span>Why are you late?</span><button class="say " data-say="Why are you late?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="ex"><span>Why is the door open?</span><button class="say " data-say="Why is the door open?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow"><b>03</b> Grammar</div>
+    <h2 class="title" style="font-size:clamp(26px,3vw,38px)">Is / are <em>or do / does?</em></h2>
+    <div class="dd">
+      <div class="dcol" style="--c:#56468A">
+        <h4>is / are</h4><p class="sub">verb to be = <b>ser</b> ou <b>estar</b></p>
+        <div class="fm"><span>Question word</span><i>+</i><span class="k">is / are</span><i>+</i><span>&hellip;?</span></div>
+        <div class="dx"><div class="dxe"><span>Where <b>is</b> the park?</span><button class="say " data-say="Where is the park?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="dxp">Onde <u>está</u> o parque?</div></div><div class="dx"><div class="dxe"><span>What <b>is</b> your name?</span><button class="say " data-say="What is your name?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="dxp">Qual <u>é</u> o seu nome?</div></div><div class="dx"><div class="dxe"><span>Who <b>are</b> your best friends?</span><button class="say " data-say="Who are your best friends?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="dxp">Quem <u>são</u> seus melhores amigos?</div></div>
+      </div>
+      <div class="dcol" style="--c:#B9707A">
+        <h4>do / does</h4><p class="sub">todos os <b>outros verbos</b> (morar, comer, trabalhar&hellip;)</p>
+        <div class="fm"><span>Question word</span><i>+</i><span class="k">do / does</span><i>+</i><span>pessoa</span><i>+</i><span>verbo?</span></div>
+        <div class="dx"><div class="dxe"><span>Where <b>do</b> you live?</span><button class="say " data-say="Where do you live?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="dxp">Onde você <u>mora</u>?</div></div><div class="dx"><div class="dxe"><span>What <b>does</b> she eat for breakfast?</span><button class="say " data-say="What does she eat for breakfast?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="dxp">O que ela <u>come</u> no café da manhã?</div></div><div class="dx"><div class="dxe"><span>When <b>do</b> they work?</span><button class="say " data-say="When do they work?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="dxp">Quando eles <u>trabalham</u>?</div></div>
+      </div>
+    </div>
+    <div class="tipbar"><b>Dica:</b> pense na pergunta em português. Tem <b>é, são, está, estão</b>? &rarr; use <b>is / are</b>. Tem outro verbo? &rarr; use <b>do / does</b>.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="eyebrow"><b>04</b> Exercise</div>
+      <h2 class="title" style="font-size:clamp(24px,2.8vw,36px)">Fill in <em>the gaps</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Answer key</button>
+    </div>
+    <div class="mc"><div class="blank" data-ord="1"><div class="q"><b>1</b><span class="w">Where</span> do you like to go on vacation?</div><div class="op"><span>a. Who</span><span>b. Where</span></div></div><div class="blank" data-ord="2"><div class="q"><b>2</b><span class="w">What</span> is your favourite book?</div><div class="op"><span>a. Why</span><span>b. What</span></div></div><div class="blank" data-ord="3"><div class="q"><b>3</b><span class="w">Who</span> is your favourite actor?</div><div class="op"><span>a. What</span><span>b. Who</span></div></div><div class="blank" data-ord="4"><div class="q"><b>4</b><span class="w">What</span> is the capital of France?</div><div class="op"><span>a. Who</span><span>b. What</span></div></div><div class="blank" data-ord="5"><div class="q"><b>5</b><span class="w">When</span> is your wedding anniversary?</div><div class="op"><span>a. Why</span><span>b. When</span></div></div><div class="blank" data-ord="6"><div class="q"><b>6</b><span class="w">How</span> does this machine work?</div><div class="op"><span>a. How</span><span>b. What</span></div></div><div class="blank" data-ord="7"><div class="q"><b>7</b><span class="w">Why</span> is it important to recycle?</div><div class="op"><span>a. Why</span><span>b. How</span></div></div><div class="blank" data-ord="8"><div class="q"><b>8</b><span class="w">When</span> is your birthday?</div><div class="op"><span>a. Why</span><span>b. When</span></div></div><div class="blank" data-ord="9"><div class="q"><b>9</b><span class="w">When</span> does the bus arrive at the station?</div><div class="op"><span>a. When</span><span>b. What</span></div></div><div class="blank" data-ord="10"><div class="q"><b>10</b><span class="w">How</span> do you stay organised?</div><div class="op"><span>a. What</span><span>b. How</span></div></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="eyebrow"><b>05</b> Exercise</div>
+      <h2 class="title" style="font-size:clamp(24px,2.8vw,36px)">Create <em>questions</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Answer key</button>
+    </div>
+    <div class="cq"><div class="tq given"><b>1</b>The capital of France is Paris. <span class="a">What is the capital of France?</span></div><div class="tq" data-ord="2"><b>2</b>My favourite author is J.K. Rowling. <span class="a">Who is your favourite author?</span></div><div class="tq" data-ord="3"><b>3</b>In my free time, I like to read books. <span class="a">What do you like to do in your free time?</span></div><div class="tq" data-ord="4"><b>4</b>The nearest post office is located on Main Street. <span class="a">Where is the nearest post office?</span></div><div class="tq" data-ord="5"><b>5</b>My anniversary is on October 14th. <span class="a">When is your anniversary?</span></div><div class="tq" data-ord="6"><b>6</b>I love to travel because it allows me to explore new cultures. <span class="a">Why do you love to travel?</span></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="eyebrow"><b>06</b> Exercise</div>
+      <h2 class="title" style="font-size:clamp(24px,2.8vw,36px)">Create <em>questions</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Answer key</button>
+    </div>
+    <div class="cq"><div class="tq" data-ord="1"><b>7</b>The main ingredients in chocolate are cocoa and sugar. <span class="a">What are the main ingredients in chocolate?</span></div><div class="tq" data-ord="2"><b>8</b>Recycling is important for the environment because it helps reduce waste. <span class="a">Why is recycling important for the environment?</span></div><div class="tq" data-ord="3"><b>9</b>I go to work by bus. <span class="a">How do you go to work?</span></div><div class="tq" data-ord="4"><b>10</b>The school year starts in September. <span class="a">When does the school year start?</span></div><div class="tq" data-ord="5"><b>11</b>I live in Manchester, England. <span class="a">Where do you live?</span></div><div class="tq" data-ord="6"><b>12</b>The capital of Japan is Tokyo. <span class="a">What is the capital of Japan?</span></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="eyebrow"><b>07</b> Dialogue</div>
+      <h2 class="title" style="font-size:clamp(24px,2.8vw,34px)">Complete <em>the dialogue</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Answer key</button>
+    </div>
+    <div class="dl"><div class="ln" style="--c:#56468A"><span class="who">Nathan</span><span>Hey Hannah! <span class="w hl" data-ord="1">Where</span> are you going on vacation?</span></div><div class="ln" style="--c:#B9707A"><span class="who">Hannah</span><span>I’m going to Florida.</span></div><div class="ln" style="--c:#56468A"><span class="who">Nathan</span><span>That sounds great! <span class="w hl" data-ord="2">When</span> are you going?</span></div><div class="ln" style="--c:#B9707A"><span class="who">Hannah</span><span>I’m going on December 14th, so in two weeks.</span></div><div class="ln" style="--c:#56468A"><span class="who">Nathan</span><span><span class="w hl" data-ord="3">Why</span> did you decide to go to Florida?</span></div><div class="ln" style="--c:#B9707A"><span class="who">Hannah</span><span>I decided to go to Florida because it’s sunny and I love the beaches.</span></div><div class="ln" style="--c:#56468A"><span class="who">Nathan</span><span><span class="w hl" data-ord="4">Who</span> is going with you?</span></div><div class="ln" style="--c:#B9707A"><span class="who">Hannah</span><span>I’m going with my two friends and my brother.</span></div><div class="ln" style="--c:#56468A"><span class="who">Nathan</span><span>Great! <span class="w hl" data-ord="5">How</span> are you getting there?</span></div><div class="ln" style="--c:#B9707A"><span class="who">Hannah</span><span>We’re going to drive there. It’s a road trip!</span></div><div class="ln" style="--c:#56468A"><span class="who">Nathan</span><span>Sounds fun! Enjoy your holiday, Hannah!</span></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="eyebrow"><b>08</b> Speaking</div>
+      <h2 class="title" style="font-size:clamp(26px,3vw,40px)">Ask <em>questions</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Example</button>
+    </div>
+    <div class="ask"><div class="tq" data-ord="1"><span class="t">Sport</span><span class="k">&ldquo;What&rdquo;</span><span class="a">What is your favourite sport?</span></div><div class="tq" data-ord="2"><span class="t">Boss</span><span class="k">&ldquo;Who&rdquo;</span><span class="a">Who is your boss?</span></div><div class="tq" data-ord="3"><span class="t">Holiday destination</span><span class="k">&ldquo;Where&rdquo;</span><span class="a">Where is your favourite holiday destination?</span></div><div class="tq" data-ord="4"><span class="t">Birthday</span><span class="k">&ldquo;When&rdquo;</span><span class="a">When is your birthday?</span></div><div class="tq" data-ord="5"><span class="t">Relax</span><span class="k">&ldquo;How&rdquo;</span><span class="a">How do you relax?</span></div><div class="tq" data-ord="6"><span class="t">Pencil</span><span class="k">&ldquo;Where&rdquo;</span><span class="a">Where is my pencil?</span></div><div class="tq" data-ord="7"><span class="t">Weekend</span><span class="k">&ldquo;What&rdquo;</span><span class="a">What do you do on the weekend?</span></div><div class="tq" data-ord="8"><span class="t">Bake a cake</span><span class="k">&ldquo;How&rdquo;</span><span class="a">How do you bake a cake?</span></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow">Today you talked about</div>
+    <h2 class="title">Question <em>words</em></h2>
+    <div class="recap">
+      <div class="card"><svg class="i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17h.01"/></svg><b>Question words</b><span>who, where, when, what, why, how</span></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><b>Create questions</b><span>Where do you live?</span></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg><b>Ask questions</b><span>How do you relax?</span></div>
+    </div>
+    <div class="next-up"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Próxima aula: <b>Lesson 25 &middot; Output question words</b></div>
+  </div>
+</section>
+
+</div>
+
+<div class="bot">
+  <button class="nav" id="prev">◀ Back</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav" id="next">Next ▶</button>
+</div>
+
+<script src="assets/lesson-editor.js?v=6"></script>
+<script>
+window.__lessonInit=function(){
+var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
+var dots=document.getElementById('dots');
+slides.forEach(function(_,i){ var d=document.createElement('i');
+d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+
+function go(i){
+  if(i<0||i>=slides.length) return; cur=i;
+  slides.forEach(function(s,k){ s.classList.toggle('on',k===i); });
+  [].forEach.call(dots.children,function(d,k){
+d.classList.toggle('on',k===i); });
+  document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;
+  document.getElementById('prev').disabled=i===0;
+  document.getElementById('next').disabled=i===slides.length-1;
+  load(slides[i]); // carrega o iframe do jogo na primeira vez que o slide aparece
+  try{ location.hash='s'+(i+1); }catch(e){}
+}
+
+/* lazy load dos jogos + nomes dos times/alunos */
+function nameVal(id){ var el=document.getElementById(id); return el?(el.value||'').trim():''; }
+function jsSafe(t){ return JSON.stringify(t).slice(1,-1).replace(/</g,'\\u003c'); }
+function load(s){
+  var f=s.querySelector('iframe[data-srcdoc]'); if(!f||f.getAttribute('srcdoc')) return;
+  var h=f.getAttribute('data-srcdoc');
+  h=h.split('__TEAM_A__').join(jsSafe(nameVal('teamA')||'Team A'));
+  h=h.split('__TEAM_B__').join(jsSafe(nameVal('teamB')));
+  f.setAttribute('srcdoc',h);
+}
+
+/* 🔊 pronúncia */
+function pickBestVoice(sy){
+    var voices=(sy.getVoices&&sy.getVoices())||[];
+    var isEnUS=function(v){ return v.lang&&v.lang.toLowerCase().replace('_','-')==='en-us'; };
+    var isEn=function(v){ return v.lang&&v.lang.toLowerCase().indexOf('en')===0; };
+    var BAD=/^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jester|junior|kathy|organ|pipe organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)/i;
+    var good=voices.filter(function(v){ return isEnUS(v)&&!BAD.test(v.name); });
+    if(!good.length) good=voices.filter(function(v){ return isEn(v)&&!BAD.test(v.name); });
+    var PREF=['Google US English','Samantha','Ava','Allison','Microsoft Zira Desktop','Microsoft Zira','Microsoft Aria Online (Natural) - English (United States)','Microsoft Jenny Online (Natural) - English (United States)','Victoria','Susan'];
+    for(var i=0;i<PREF.length;i++){ for(var j=0;j<good.length;j++){ if(good[j].name===PREF[i]) return good[j]; } }
+    if(good.length) return good[0];
+    var anyEnUS=voices.filter(isEnUS); if(anyEnUS.length) return anyEnUS[0];
+    var anyEn=voices.filter(isEn); return anyEn[0]||voices[0]||null;
+}
+function speakEn(t,btn){
+    try{
+        var sy=window.speechSynthesis; if(!sy) return;
+        sy.cancel();
+        var u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=0.85;
+        var v=pickBestVoice(sy); if(v) u.voice=v;
+        if(btn){ btn.classList.add('playing'); u.onend=u.onerror=function(){ btn.classList.remove('playing'); }; }
+        sy.speak(u);
+    }catch(e){}
+}
+window.speakEn=speakEn;
+[].forEach.call(document.querySelectorAll('.say'),function(b){
+  b.addEventListener('click',function(){ speakEn(b.getAttribute('data-say'),b); }); });
+try{ if(window.speechSynthesis) speechSynthesis.getVoices(); }catch(e){}
+
+/* revelar respostas (answer key) e letras clicáveis */
+[].forEach.call(document.querySelectorAll('[data-ak]'),function(b){
+  var a=b.closest('.rv-area'); if(!a) return;
+  var ic=b.querySelector('svg'); ic=ic?ic.outerHTML+' ':'';
+  var its=[].slice.call(a.querySelectorAll('.fx,.person,.blank,.trow:not(.ex),.tc,.pic,.mq,.q2,.tq,.vqi,.hl'));
+  its.sort(function(x,y){ return (+x.getAttribute('data-ord')||0)-(+y.getAttribute('data-ord')||0); });
+  function n(){ return its.filter(function(x){ return x.classList.contains('shown'); }).length; }
+  function upd(){ var k=n(); b.innerHTML = k<its.length ? ic+'Próxima resposta <small class="akn">'+k+'/'+its.length+'</small>' : 'Esconder respostas'; }
+  its.forEach(function(it){ it.classList.add('ri'); it.addEventListener('click',function(e){ if(e.target.closest('.say')) return; it.classList.toggle('shown'); upd(); }); });
+  b.addEventListener('click',function(){ var nx=its.filter(function(x){ return !x.classList.contains('shown'); })[0];
+    if(nx){ nx.classList.add('shown'); try{ nx.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} } else its.forEach(function(x){ x.classList.remove('shown'); }); upd(); });
+  upd(); });
+[].forEach.call(document.querySelectorAll('.say-l'),function(b){
+  b.addEventListener('click',function(){ speakEn(b.getAttribute('data-say'),b); }); });
+
+
+/* fullscreen */
+document.getElementById('fsBtn').addEventListener('click',function(){
+  document.body.classList.toggle('presenting');
+});
+var exitPresentBtn=document.getElementById('exitPresentBtn');
+if(exitPresentBtn) exitPresentBtn.addEventListener('click',function(){ document.body.classList.remove('presenting'); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&document.body.classList.contains('presenting')) document.body.classList.remove('presenting'); });
+
+[].forEach.call(document.querySelectorAll('.go'),function(b){
+b.addEventListener('click',function(){ go(cur+1); }); });
+document.getElementById('prev').addEventListener('click',function(){ go(cur-1); });
+document.getElementById('next').addEventListener('click',function(){
+go(cur+1); });
+document.addEventListener('keydown',function(e){
+  if(/INPUT|TEXTAREA/.test((e.target.tagName||''))) return;
+  if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1);
+});
+var h=parseInt((location.hash||'').replace('#s',''),10);
+go(h>0&&h<=slides.length?h-1:0);
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
+
+var nw=null;
+var GUIDE="<h1>Teachers Guide · Lesson 24<\/h1>\n<p class=\"meta\">Adultos A1 · Beginners · 60 min · Question words<\/p>\n<div class=\"toc\"><a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#intro\">Introdução<\/a> · <a href=\"#be\">Is / are ou do / does<\/a> · <a href=\"#ex\">Exercícios<\/a> · <a href=\"#drills\">Drills<\/a><\/div>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2–3<\/td><td>O que são e como usar as question words<\/td><td>12 min<\/td><\/tr>\n<tr><td>4<\/td><td>Is / are ou do / does?<\/td><td>8 min<\/td><\/tr>\n<tr><td>5<\/td><td>Fill in the gaps<\/td><td>8 min<\/td><\/tr>\n<tr><td>6–7<\/td><td>Create questions<\/td><td>12 min<\/td><\/tr>\n<tr><td>8<\/td><td>Complete the dialogue<\/td><td>6 min<\/td><\/tr>\n<tr><td>9<\/td><td>Ask questions<\/td><td>7 min<\/td><\/tr>\n<tr><td>—<\/td><td><b>Drills<\/b> (perguntas)<\/td><td>10 min<\/td><\/tr>\n<tr><td>10<\/td><td>Recap<\/td><td>2 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"intro\">❓ Slides 2–3 · Question words<\/h2>\n<p>Iniciar aula explicando o que são as question words e qual o papel delas no inglês.<\/p>\n<p>Explicar o que são e como usar. Aplicar exercícios para fixação.<\/p>\n\n<h2 id=\"be\">⚖️ Slide 4 · Is / are ou do / does?<\/h2>\n<p>Antes dos exercícios, mostrar a diferença entre as duas estruturas de pergunta:<\/p>\n<ul class=\"small\">\n<li><b>is / are<\/b>: é o verb to be, que é sempre <b>ser<\/b> ou <b>estar<\/b>. Estrutura: question word + is/are + … (<i>Where is the park?<\/i>)<\/li>\n<li><b>do / does<\/b>: para todos os outros verbos. Estrutura: question word + do/does + pessoa + verbo (<i>Where do you live?<\/i>)<\/li>\n<\/ul>\n<div class=\"tip\">💡 Use o português como aliado: peça para o aluno pensar na pergunta em português. Se aparecer <b>é, são, está, estão<\/b> (“Onde <u>está<\/u> o parque?”), a pergunta usa <b>is / are<\/b>. Se aparecer outro verbo (“Onde você <u>mora<\/u>?”), usa <b>do / does<\/b>. Cada exemplo do slide tem a tradução com o verbo destacado.<\/div>\n\n<h2 id=\"ex\">📝 Slides 5–9 · Exercícios<\/h2>\n<ol class=\"small\">\n<li>fill in the gaps<\/li>\n<li>create questions<\/li>\n<li>complete the dialogue<\/li>\n<li>ask questions<\/li>\n<\/ol>\n<div class=\"tip\"><b>Answer key (fill in the gaps):<\/b> 1 Where · 2 What · 3 Who · 4 What · 5 When · 6 How · 7 Why · 8 When · 9 When · 10 How<br>\n<b>Create questions:<\/b> a resposta revelada é um modelo; aceite outras perguntas corretas. O item 1 já vem respondido, como no original. O item 9 foi trocado por “I go to work by bus.” → <i>How do you go to work?<\/i>, porque a estrutura original (how can…) ainda não foi vista.<br>\n<b>Complete the dialogue:<\/b> Where · When · Why · Who · How<br>\n<b>Ask questions:<\/b> o aluno cria a pergunta com a palavra indicada; o botão <b>Example<\/b> mostra um exemplo para cada cartão.<\/div>\n\n<h2 id=\"drills\">🔁 Drills<\/h2>\n<p>Após os exercícios, aplicar drills - caso a aula for em dupla ou turma, outro aluno precisa responder a pergunta.<\/p>\n<p><b>Drills:<\/b><\/p>\n<ol class=\"small\">\n<li>Qual seu filme favorito?<\/li>\n<li>Onde você trabalha?<\/li>\n<li>Quando você se exercita?<\/li>\n<li>Quem é seu ator(a) favorito?<\/li>\n<li>Como você passa o tempo o fds?<\/li>\n<li>Quais hobbies você tem?<\/li>\n<li>Qual seu lugar favorito para relaxar?<\/li>\n<li>Quando você cozinha?<\/li>\n<li>Por que você gosta\\não gosta de ler?<\/li>\n<li>Aonde você geralmente almoça?<\/li>\n<\/ol>";
+var GCSS='body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:18px 22px 60px;background:#fffdf5;color:#333;line-height:1.55;font-size:15px;max-width:820px}h1{font-size:21px;margin:0 0 6px}h2{scroll-margin-top:56px;font-size:18px;margin:28px 0 8px;padding:8px 12px;background:#FFD97D;border-radius:10px}.meta{color:#666}.toc{position:sticky;top:0;background:#fffdf5ee;padding:8px 0;border-bottom:1px solid #eee;font-size:13px}.toc a{color:#2a8fb8;text-decoration:none;font-weight:bold}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid #ddd;padding:6px 9px;text-align:left}th{background:#A8E6CF}.tip{background:#eef9ff;border-left:4px solid #5BC4E8;padding:8px 12px;border-radius:6px}code{background:#eee;padding:1px 5px;border-radius:4px}ol.small{font-size:13.5px}li{margin:4px 0}@media print{.toc{display:none}}';
+function guideDoc(){ return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Teachers Guide · Lesson 24</title><style>'+GCSS+'</style></head><body>'+GUIDE+'</body></html>'; }
+
+document.getElementById('noteBtn').addEventListener('click',function(){
+  if(nw&&!nw.closed){ window.focus(); return; }
+  var left=Math.max(0,(screen.availWidth||screen.width)-500), top=40;
+  try{ nw=window.open('','guiaProfessora','width=480,height=720,left='+left+',top='+top+',resizable=yes,scrollbars=yes'); }catch(e){ nw=null; }
+  if(!nw){ alert("Seu navegador bloqueou a nova aba do Teacher's Guide. Permita pop-ups para este site (icone de bloqueio na barra de endereco) e clique de novo."); return; }
+  try{ nw.document.write(guideDoc()); nw.document.close(); }catch(e){ try{nw.close();}catch(_){} nw=null; alert("Nao foi possivel abrir o Teacher's Guide. Tente novamente."); return; }
+  window.focus(); });
+</script>
+</body>
+</html>
