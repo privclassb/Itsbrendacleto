@@ -19,10 +19,7 @@ Para mudar uma aula, edite o JSON. Não é preciso mexer em `app.js`.
 
 ## Áudio
 
-Enquanto os MP3 do manifesto não existirem, o app usa a voz do navegador nos ritmos normal e devagar. Para usar os áudios finais:
-
-1. Coloque os arquivos em `audio/`, com os nomes do manifesto (ex.: `a0001_natural.mp3`).
-2. Troque `"audio_mode": "tts"` por `"audio_mode": "files"` em `content/meta.json`.
+Os 558 áudios do manifesto (`content/audio.json`) já estão em `audio/`, com voz fixa (Julia/Daniel como viajante, um atendente por cena com sotaques variados) em vez da voz do navegador. `"audio_mode": "files"` em `content/meta.json`. Se faltar algum arquivo, o app cai de volta para a voz do navegador automaticamente.
 
 ## Dados do aluno
 
@@ -41,7 +38,6 @@ O progresso, as revisões e o My Travel Card ficam só no aparelho (localStorage
 - Exercícios introdutórios: expandir (várias unidades têm 1 a 3 itens)
 - Revisar traduções, alternativas e naturalidade
 - Conferir o Beyond the Script do m02_l01, que gera "Sure. Sure, here is my return ticket."
-- Gerar e testar os áudios (vozes Julia e Daniel)
 - Funcionamento offline
 - Acessibilidade, testes em vários celulares, checkout e liberação de acesso
 - Miles (fase 2)
