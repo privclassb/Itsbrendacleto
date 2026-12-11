@@ -1,0 +1,139 @@
+{
+ "title": "Survival English Card",
+ "categories": [
+  {
+   "id": "ajuda",
+   "title": "Pedir ajuda",
+   "items": [
+    {
+     "text": "Excuse me.",
+     "audio": "a0525"
+    },
+    {
+     "text": "Can you help me, please?",
+     "audio": "a0526"
+    },
+    {
+     "text": "I need help.",
+     "audio": "a0527"
+    }
+   ]
+  },
+  {
+   "id": "compreensao",
+   "title": "Quando não entender",
+   "items": [
+    {
+     "text": "Sorry?",
+     "audio": "a0537"
+    },
+    {
+     "text": "I don’t understand.",
+     "audio": "a0538"
+    },
+    {
+     "text": "Sorry, I didn’t understand.",
+     "audio": "a0539"
+    },
+    {
+     "text": "Could you say that again, please?",
+     "audio": "a0540"
+    },
+    {
+     "text": "Could you speak more slowly, please?",
+     "audio": "a0541"
+    },
+    {
+     "text": "What does this mean?",
+     "audio": "a0542"
+    },
+    {
+     "text": "I don’t speak much English.",
+     "audio": "a0543"
+    },
+    {
+     "text": "I understand now.",
+     "audio": "a0544"
+    }
+   ]
+  },
+  {
+   "id": "apoio",
+   "title": "Apoio visual",
+   "items": [
+    {
+     "text": "Could you show me, please?",
+     "audio": "a0548"
+    },
+    {
+     "text": "Could you show me on the map?",
+     "audio": "a0037"
+    },
+    {
+     "text": "Could you write it down, please?",
+     "audio": "a0549"
+    },
+    {
+     "text": "Could you spell that, please?",
+     "audio": "a0550"
+    },
+    {
+     "text": "Can I show you something?",
+     "audio": "a0551"
+    }
+   ]
+  },
+  {
+   "id": "confirmacao",
+   "title": "Confirmar",
+   "items": [
+    {
+     "text": "Is this correct?",
+     "audio": "a0552"
+    },
+    {
+     "text": "Is that right?",
+     "audio": "a0553"
+    },
+    {
+     "text": "That’s right!",
+     "audio": "a0554"
+    },
+    {
+     "text": "No, I mean…",
+     "audio": "a0555"
+    }
+   ]
+  },
+  {
+   "id": "cortesia",
+   "title": "Cortesia",
+   "items": [
+    {
+     "text": "Please.",
+     "audio": "a0528"
+    },
+    {
+     "text": "Thank you.",
+     "audio": "a0024"
+    },
+    {
+     "text": "Thank you so much!",
+     "audio": "a0529"
+    },
+    {
+     "text": "Sorry.",
+     "audio": "a0530"
+    },
+    {
+     "text": "That’s OK.",
+     "audio": "a0531"
+    },
+    {
+     "text": "You’re welcome.",
+     "audio": "a0532"
+    }
+   ]
+  }
+ ]
+}
