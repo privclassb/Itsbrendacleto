@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review 2 · Review Time</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#F2A7C3;--mint:#A8E6CF;--lav:#C9A8E8;--yel:#FFD97D;--cor:#FFB3A7;--blue:#5BC4E8;--dark:#3A3A3A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:'Nunito Sans',sans-serif;color:var(--dark);background:#fff;overflow:hidden}
+body{background:linear-gradient(#ffffffe6,#ffffffe6),repeating-linear-gradient(0deg,#e8e8e8 0 1px,transparent 1px 36px),repeating-linear-gradient(90deg,#e8e8e8 0 1px,transparent 1px 36px)}
+.blob{position:fixed;border-radius:50%;opacity:.8;z-index:0;pointer-events:none}
+.b1{width:260px;height:260px;background:var(--pink);left:-90px;top:-90px}.b2{width:240px;height:240px;background:var(--mint);right:-80px;bottom:-80px}
+.top{position:fixed;top:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:20;background:#ffffffd9;backdrop-filter:blur(4px)}
+.tag{background:var(--pink);color:#fff;font-weight:900;font-size:12px;padding:6px 14px;border-radius:20px;font-family:Nunito}.left{display:flex;align-items:center;gap:8px;flex:none}.exit-btn{border:none;background:#fff;border-radius:12px;padding:7px 12px;font-weight:900;font-family:Nunito;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.1);font-size:13px;color:var(--dark);text-decoration:none;white-space:nowrap;flex:none}@media(max-width:600px){.exit-btn{padding:7px 8px;font-size:12px}}@media(max-width:340px){.exit-btn{padding:6px 6px;font-size:11px}}
+.ctl{display:flex;gap:8px;align-items:center}.ctl button{border:none;background:#fff;border-radius:12px;padding:7px 12px;font-weight:900;font-family:Nunito;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.1);font-size:14px}
+.ctl .cnt{font-weight:900;font-size:13px;color:#888;min-width:44px;text-align:center}
+.stage{position:fixed;top:46px;bottom:56px;left:0;right:0;z-index:5}
+.slide{position:absolute;inset:0;display:none;padding:18px 6vw;overflow:auto}
+.slide.on{display:block}
+.slide h2{font-family:'Arial Black','Nunito',sans-serif;font-weight:900;font-size:clamp(24px,4.2vw,40px);margin:8px 0 4px}
+.sub{font-size:clamp(14px,2vw,19px);margin:0 0 20px;color:#555}
+.cover{height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.cover .emo{font-size:clamp(30px,5vw,50px)}.cover .kick{color:var(--cor);font-weight:900;letter-spacing:2px;font-size:15px}
+.cover h1{font-family:'Arial Black','Nunito',sans-serif;font-size:clamp(40px,9vw,96px);line-height:1.02;margin:0;color:var(--blue)}
+.pill{align-self:flex-start;background:var(--pink);color:#fff;font-weight:900;padding:12px 24px;border-radius:30px;font-size:clamp(14px,2vw,18px)}
+.cards4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;max-width:1000px}
+.c{border-radius:22px;padding:22px 14px;text-align:center;display:flex;flex-direction:column;gap:8px;min-height:230px}.c .e{font-size:54px}.c b{font-family:Nunito;font-weight:900;font-size:20px}.c span{font-size:15px}
+.box{background:#fff;border-radius:22px;padding:24px;box-shadow:0 6px 18px rgba(0,0,0,.1);max-width:900px}
+.box.center{text-align:center}.big{font-size:clamp(50px,9vw,90px)}.lg{font-weight:900;font-size:clamp(18px,3vw,26px);font-family:Nunito}.lg2 p{font-weight:900;font-size:clamp(17px,2.8vw,26px);font-family:Nunito;margin:12px 0}
+.ideas{font-weight:800;font-size:clamp(15px,2.4vw,22px);line-height:1.9;text-align:center;margin-bottom:18px}
+.tn{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}.tn label{font-weight:900;font-family:Nunito;font-size:14px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:200px}
+.tn input{border:3px solid var(--blue);border-radius:14px;padding:12px;font-size:20px;font-weight:900;font-family:Nunito;text-align:center}
+.slide.game{padding:0;display:none;flex-direction:column}.slide.game.on{display:flex}
+.gh{padding:6px 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:#ffffffcc}.gh span{font-family:Nunito;font-weight:900;font-size:17px}.gh small{color:#777}
+.slide.game iframe{flex:1;border:0;width:100%;background:transparent}
+.bot{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;z-index:20;background:#ffffffd9}
+.nav{flex:none;border:none;background:var(--blue);color:#fff;border-radius:18px;padding:10px 26px;font-weight:900;font-family:Nunito;font-size:16px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.12)}.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:safe center;padding:4px 2px}.dots::-webkit-scrollbar{display:none}.dots i{flex:none;width:10px;height:10px;border-radius:50%;background:#ddd;cursor:pointer;display:block}.dots i.on{background:var(--pink);transform:scale(1.3)}
+.steps{display:flex;flex-direction:column;gap:12px;max-width:820px}
+.st{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 4px 12px rgba(0,0,0,.08);font-size:clamp(15px,2.3vw,22px);font-weight:700}
+.st .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-family:Nunito;font-weight:900;display:flex;align-items:center;justify-content:center}
+.st:nth-child(2) .n{background:var(--pink)}.st:nth-child(3) .n{background:var(--lav)}.st:nth-child(4) .n{background:var(--cor)}
+.go{margin-top:18px;border:none;background:var(--mint);color:var(--dark);border-radius:22px;padding:14px 30px;font-family:Nunito;font-weight:900;font-size:clamp(16px,2.4vw,22px);cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+
+.row{display:flex;gap:14px;flex-wrap:wrap;max-width:1100px}.row>.card{flex:1;min-width:150px;min-height:210px}
+.card{border-radius:22px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;position:relative}
+.card .lab{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#666;text-transform:uppercase;font-family:Nunito}
+.card .val{font-family:'Arial Black',Nunito;font-weight:900;font-size:clamp(17px,2.3vw,24px)}
+.card .e{font-size:clamp(34px,5vw,54px)}.card .sm{font-size:15px}
+.card.new{outline:4px solid var(--dark)}.card .newb{position:absolute;top:-13px;background:var(--dark);color:#fff;font-size:12px;font-weight:900;border-radius:12px;padding:3px 12px}
+.newtag{display:inline-block;background:var(--yel);font-weight:900;font-family:Nunito;padding:6px 18px;border-radius:20px;margin-bottom:4px}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1000px}
+.qa .card{padding:22px 16px;gap:10px;min-height:230px}
+.big2{font-family:'Arial Black',Nunito;font-weight:900;font-size:clamp(18px,2.8vw,28px);text-align:center;margin:14px 0}
+.big3{font-weight:800;font-style:italic;font-size:clamp(18px,2.8vw,28px);color:var(--blue);text-align:center;margin:8px 0}
+.linkcard{background:#fff;border-radius:24px;box-shadow:0 6px 18px rgba(0,0,0,.1);padding:26px;max-width:760px;text-align:center}
+.linkcard .e{font-size:clamp(56px,9vw,90px)}.linkcard p{font-weight:800;font-size:18px}
+a.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-family:Nunito;font-weight:900;font-size:clamp(16px,2.4vw,22px);padding:14px 32px;border-radius:30px;box-shadow:0 5px 0 rgba(0,0,0,.14)}
+.vid{width:100%;max-width:900px;aspect-ratio:16/9;border:0;border-radius:18px;background:#000}
+table.tb{border-collapse:separate;border-spacing:6px;max-width:900px;width:100%}.tb th{background:var(--blue);color:#fff;padding:10px;border-radius:12px;font-family:Nunito}.tb td{background:#fff;padding:10px;border-radius:12px;font-weight:700;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.07)}
+.tb td.ck{cursor:pointer;font-size:24px;user-select:none}.tb td.ed{min-width:90px}
+.gaps b{display:inline-block;min-width:80px;border-bottom:3px solid var(--blue);text-align:center;color:transparent}.gaps.show b{color:var(--blue)}.gaps .ans{display:block;min-height:1.4em;color:transparent;font-size:.9em}.gaps .rv{cursor:pointer;border-radius:12px;padding:2px 8px}.gaps .rv:hover{background:#f3fbff}.gaps .rv.shown b,.gaps .rv.shown .ans{color:var(--blue)}.ab{margin-left:10px;border:none;background:#FFD97D;border-radius:12px;padding:3px 10px;font-family:Nunito;font-weight:900;font-size:13px;cursor:pointer;vertical-align:middle;box-shadow:0 2px 0 #0002}.gaps .rv.hasab{cursor:default}.gaps .rv.hasab:hover{background:none}.tapnote{font-size:13px;color:#888;margin:0 0 6px;font-weight:700}.gaps.show .ans{color:var(--blue)}
+.mini{margin-top:12px;border:none;background:var(--yel);border-radius:16px;padding:8px 18px;font-family:Nunito;font-weight:900;cursor:pointer}
+#notes{position:fixed;right:12px;bottom:66px;width:min(360px,90vw);max-height:40vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.2);padding:14px 16px;z-index:30;display:none;font-size:14px;line-height:1.5}
+#notes.show{display:block}#notes b{font-family:Nunito}
+.spk{border:none;background:#ffffffcc;border-radius:50%;width:34px;height:34px;font-size:17px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.12);margin-top:4px}.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:1000px}.cmp .card{padding:20px 16px;min-height:170px}.cmp .val{font-size:clamp(18px,2.6vw,26px)}.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1000px}.vg>.card{min-height:150px}@media(max-width:600px){.vg{grid-template-columns:1fr 1fr}}.cmp .card{min-height:120px;padding:14px 12px}.vg>.card{min-height:0!important;padding:10px 10px;gap:3px}.vg .e{font-size:30px}.vg4{grid-template-columns:repeat(4,1fr)!important}.vg4>.card{padding:14px 10px!important;gap:5px!important}.vg4 .e{font-size:48px}.vg4 .val{font-size:clamp(17px,2.2vw,23px)}@media(max-width:600px){.vg4{grid-template-columns:1fr 1fr!important}}.vg .val{font-size:clamp(16px,2vw,21px)}.vg .sm{font-size:13px}.vg .spk{width:28px;height:28px;font-size:14px;margin-top:2px}.vg{gap:12px!important}.hl{background:var(--yel);border-radius:8px;padding:0 6px}
+@media(max-width:600px){.tag{display:none}.nav{padding:10px 16px;white-space:nowrap}.ctl button{white-space:nowrap}.bot{padding:0 6px;gap:4px}.dots{gap:4px}table.tb{border-spacing:3px}.tb th,.tb td{padding:6px 4px;font-size:13px}}
+</style></head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="top"><div class="left"><a class="exit-btn" href="material-de-aula.html">← Sair</a><span class="tag">⭐ KIDS EDITION · REVIEW 2</span></div><div class="ctl"><span class="cnt" id="cnt"></span><button id="noteBtn">📝 Teacher's Guide</button><button id="fsBtn">⛶ Fullscreen</button></div></div>
+<div class="stage" id="stage">
+<section class="slide "><div class="cover"><div class="emo"></div><div class="kick">REVIEW 2</div><h1>Review<br>Time!</h1><div class="pill">🎉🧠🏆 Games · talking · celebrating</div></div></section>
+<section class="slide "><h2>This is NOT a test! 😄</h2><p class="sub">Welcome back</p><div class="linkcard"><div class="e">🎉</div><div class="big2">Today is a fun day to remember everything we've learned!</div><p>We're going to play games, talk a lot, and see how much English we know about our days, our weeks and our things.</p><p>There's no grade — just games, talking, and celebrating how far you've come! 🌟</p></div></section>
+<section class="slide "><h2>🧠 Get ready: Memory Lane!</h2><p class="sub">How to play</p><div class="steps"><div class="st"><span class="n">1</span><div>A <b>card</b> shows a picture or a clue from our lessons.</div></div><div class="st"><span class="n">2</span><div>Say it <b>in English</b>!</div></div><div class="st"><span class="n">3</span><div>Tap the card to check the answer. ✅</div></div><div class="st"><span class="n">4</span><div>Tap <b>Next</b> for a new card.</div></div></div><button class="go" data-go="next">Ready? Let's play! ▶</button></section>
+<section class="slide game"><div class="gh"><span>🧠 Memory Lane</span><small>A quick game to review the words from our last lessons!</small></div><iframe title="Memory Lane" data-srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Memory Lane · Review Game&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&amp;family=Nunito+Sans:wght@600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+  :root{
+    --pink:#F2A7C3;
+    --mint:#A8E6CF;
+    --lavender:#C9A8E8;
+    --yellow:#FFD97D;
+    --coral:#FFB3A7;
+    --blue:#5BC4E8;
+    --dark:#3A3A3A;
+  }
+  *{ box-sizing:border-box; }
+  html,body{
+    margin:0; height:100%;
+    font-family:&#x27;Nunito Sans&#x27;, sans-serif;
+    background:
+      linear-gradient(#ffffffee,#ffffffee),
+      repeating-linear-gradient(0deg, #eee 0 1px, transparent 1px 36px),
+      repeating-linear-gradient(90deg, #eee 0 1px, transparent 1px 36px);
+    background-color:#fff;
+    color:var(--dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .wrap{
+    width:100%;
+    height:100%;
+    max-width:900px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+  }
+  .top-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    max-width:640px;
+    margin-bottom:10px;
+  }
+  .counter{ font-weight:800; font-size:clamp(13px,2vw,16px); color:#888; }
+  .category-tag{
+    font-family:&#x27;Nunito&#x27;, sans-serif;
+    font-weight:900;
+    font-size:clamp(13px,2.2vw,17px);
+    color:#fff;
+    background:var(--blue);
+    padding:6px 16px;
+    border-radius:20px;
+  }
+  .card{
+    width:100%;
+    max-width:640px;
+    aspect-ratio:16/9;
+    border-radius:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    cursor:pointer;
+    transition:transform .15s;
+    box-shadow:0 8px 0 rgba(0,0,0,.08);
+  }
+  .card:active{ transform:scale(.98); }
+  .clue{
+    font-size:clamp(60px,14vw,120px);
+    text-align:center;
+    padding:10px;
+    line-height:1.1;
+  }
+  .answer{
+    font-family:&#x27;Nunito&#x27;, sans-serif;
+    font-weight:900;
+    font-size:clamp(28px,7vw,56px);
+    color:var(--dark);
+    text-align:center;
+    padding:20px;
+    display:none;
+  }
+  .card.revealed .clue{ display:none; }
+  .card.revealed .answer{ display:block; }
+  .tap-hint{
+    margin-top:6px;
+    font-size:clamp(12px,2vw,14px);
+    color:#999;
+    font-weight:700;
+  }
+  .controls{
+    display:flex;
+    gap:14px;
+    margin-top:18px;
+  }
+  .btn{
+    border:none;
+    border-radius:16px;
+    padding:14px 26px;
+    font-family:&#x27;Nunito&#x27;, sans-serif;
+    font-weight:900;
+    font-size:clamp(14px,2.4vw,18px);
+    cursor:pointer;
+    color:#fff;
+    background:var(--blue);
+  }
+  .btn.secondary{
+    background:#eee;
+    color:var(--dark);
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;div class=&quot;top-row&quot;&gt;
+    &lt;div class=&quot;category-tag&quot; id=&quot;categoryTag&quot;&gt;CATEGORY&lt;/div&gt;
+    &lt;div class=&quot;counter&quot; id=&quot;counter&quot;&gt;1 / 28&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;card&quot; id=&quot;card&quot;&gt;
+    &lt;div class=&quot;clue&quot; id=&quot;clue&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;answer&quot; id=&quot;answer&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;tap-hint&quot;&gt;👆 Tap the card to reveal the answer&lt;/div&gt;
+
+  &lt;div class=&quot;controls&quot;&gt;
+    &lt;button class=&quot;btn secondary&quot; id=&quot;shuffleBtn&quot;&gt;🔀 Shuffle&lt;/button&gt;
+    &lt;button class=&quot;btn&quot; id=&quot;nextBtn&quot;&gt;Next ▶&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const CARD_COLORS = [&#x27;pink&#x27;,&#x27;mint&#x27;,&#x27;lavender&#x27;,&#x27;yellow&#x27;,&#x27;coral&#x27;,&#x27;blue&#x27;];
+
+const clues = [
+  { cat: &quot;Routine&quot;, emoji: &quot;⏰&quot;, answer: &quot;Wake up&quot; },
+  { cat: &quot;Routine&quot;, emoji: &quot;🪥&quot;, answer: &quot;Brush my teeth&quot; },
+  { cat: &quot;Routine&quot;, emoji: &quot;🚿&quot;, answer: &quot;Take a shower&quot; },
+  { cat: &quot;Routine&quot;, emoji: &quot;👕&quot;, answer: &quot;Get dressed&quot; },
+  { cat: &quot;Routine&quot;, emoji: &quot;🏫&quot;, answer: &quot;Go to school&quot; },
+  { cat: &quot;Routine&quot;, emoji: &quot;📚✏️&quot;, answer: &quot;Do homework&quot; },
+  { cat: &quot;Routine&quot;, emoji: &quot;🛁&quot;, answer: &quot;Take a bath&quot; },
+  { cat: &quot;Routine&quot;, emoji: &quot;🛌&quot;, answer: &quot;Go to bed&quot; },
+  { cat: &quot;Meals&quot;, emoji: &quot;🥞&quot;, answer: &quot;Have breakfast&quot; },
+  { cat: &quot;Meals&quot;, emoji: &quot;🥪&quot;, answer: &quot;Have lunch&quot; },
+  { cat: &quot;Meals&quot;, emoji: &quot;🍝&quot;, answer: &quot;Have dinner&quot; },
+  { cat: &quot;Days&quot;, emoji: &quot;Mon ➡️ ?&quot;, answer: &quot;Tuesday&quot; },
+  { cat: &quot;Days&quot;, emoji: &quot;Thu ➡️ ?&quot;, answer: &quot;Friday&quot; },
+  { cat: &quot;Days&quot;, emoji: &quot;Sat ➡️ ?&quot;, answer: &quot;Sunday&quot; },
+  { cat: &quot;Days&quot;, emoji: &quot;Wed ⬅️ ?&quot;, answer: &quot;Tuesday&quot; },
+  { cat: &quot;More routine&quot;, emoji: &quot;🛏️&quot;, answer: &quot;Make my bed&quot; },
+  { cat: &quot;More routine&quot;, emoji: &quot;🐕&quot;, answer: &quot;Walk the dog&quot; },
+  { cat: &quot;More routine&quot;, emoji: &quot;📺&quot;, answer: &quot;Watch TV&quot; },
+  { cat: &quot;More routine&quot;, emoji: &quot;📖&quot;, answer: &quot;Read a book&quot; },
+  { cat: &quot;More routine&quot;, emoji: &quot;🧹&quot;, answer: &quot;Clean my room&quot; },
+  { cat: &quot;More routine&quot;, emoji: &quot;🎧&quot;, answer: &quot;Listen to music&quot; },
+  { cat: &quot;How often&quot;, emoji: &quot;🟩🟩🟩🟩🟩🟩🟩&quot;, answer: &quot;Always (7 days)&quot; },
+  { cat: &quot;How often&quot;, emoji: &quot;🟩🟩🟩🟩🟩⬜⬜&quot;, answer: &quot;Usually (5–6 days)&quot; },
+  { cat: &quot;How often&quot;, emoji: &quot;🟩🟩🟩🟩⬜⬜⬜&quot;, answer: &quot;Often (3–4 days)&quot; },
+  { cat: &quot;How often&quot;, emoji: &quot;🟩🟩⬜⬜⬜⬜⬜&quot;, answer: &quot;Sometimes (2 days)&quot; },
+  { cat: &quot;How often&quot;, emoji: &quot;🟩⬜⬜⬜⬜⬜⬜&quot;, answer: &quot;Rarely (1 day)&quot; },
+  { cat: &quot;How often&quot;, emoji: &quot;⬜⬜⬜⬜⬜⬜⬜&quot;, answer: &quot;Never (0 days)&quot; },
+  { cat: &quot;Every week&quot;, emoji: &quot;📅 ×7&quot;, answer: &quot;Every day&quot; },
+  { cat: &quot;Every week&quot;, emoji: &quot;2 × 📅&quot;, answer: &quot;Twice a week&quot; },
+  { cat: &quot;Every week&quot;, emoji: &quot;3 × 📅&quot;, answer: &quot;Three times a week&quot; },
+  { cat: &quot;Every week&quot;, emoji: &quot;1 × 📅&quot;, answer: &quot;Once a week&quot; },
+  { cat: &quot;Every week&quot;, emoji: &quot;🏖️ Sat + Sun&quot;, answer: &quot;Every weekend&quot; },
+  { cat: &quot;Classes&quot;, emoji: &quot;🩰&quot;, answer: &quot;Ballet class&quot; },
+  { cat: &quot;Classes&quot;, emoji: &quot;🥊&quot;, answer: &quot;Muay Thai class&quot; },
+  { cat: &quot;Classes&quot;, emoji: &quot;🏊&quot;, answer: &quot;Swimming class&quot; },
+  { cat: &quot;Classes&quot;, emoji: &quot;🎨&quot;, answer: &quot;Art class&quot; },
+  { cat: &quot;Classes&quot;, emoji: &quot;🎹&quot;, answer: &quot;Piano lesson&quot; },
+  { cat: &quot;Classes&quot;, emoji: &quot;🥋&quot;, answer: &quot;Judo class&quot; },
+  { cat: &quot;Classes&quot;, emoji: &quot;🏀&quot;, answer: &quot;Basketball practice&quot; },
+  { cat: &quot;My things&quot;, emoji: &quot;🎒&quot;, answer: &quot;Backpack&quot; },
+  { cat: &quot;My things&quot;, emoji: &quot;📓&quot;, answer: &quot;Notebook&quot; },
+  { cat: &quot;My things&quot;, emoji: &quot;🖍️&quot;, answer: &quot;Colored pencils&quot; },
+  { cat: &quot;My things&quot;, emoji: &quot;📏&quot;, answer: &quot;Ruler&quot; },
+  { cat: &quot;My things&quot;, emoji: &quot;🎧📱&quot;, answer: &quot;Phone &amp; headphones&quot; },
+  { cat: &quot;My things&quot;, emoji: &quot;🍱&quot;, answer: &quot;Lunch box&quot; },
+  { cat: &quot;More things&quot;, emoji: &quot;🧤&quot;, answer: &quot;Gloves&quot; },
+  { cat: &quot;More things&quot;, emoji: &quot;🩱&quot;, answer: &quot;Swimsuit&quot; },
+  { cat: &quot;More things&quot;, emoji: &quot;👟&quot;, answer: &quot;Sneakers&quot; },
+  { cat: &quot;More things&quot;, emoji: &quot;☂️&quot;, answer: &quot;Umbrella&quot; },
+  { cat: &quot;More things&quot;, emoji: &quot;🧥&quot;, answer: &quot;Jacket&quot; },
+  { cat: &quot;More things&quot;, emoji: &quot;🪥🦷&quot;, answer: &quot;Toothbrush&quot; },
+  { cat: &quot;More things&quot;, emoji: &quot;✂️&quot;, answer: &quot;Scissors&quot; },
+  { cat: &quot;More things&quot;, emoji: &quot;🎼&quot;, answer: &quot;Sheet music&quot; }
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i&gt;0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+let order = shuffle(clues);
+let index = 0;
+
+const cardEl = document.getElementById(&#x27;card&#x27;);
+const clueEl = document.getElementById(&#x27;clue&#x27;);
+const answerEl = document.getElementById(&#x27;answer&#x27;);
+const categoryTag = document.getElementById(&#x27;categoryTag&#x27;);
+const counter = document.getElementById(&#x27;counter&#x27;);
+
+function render(){
+  const item = order[index];
+  cardEl.classList.remove(&#x27;revealed&#x27;);
+  cardEl.style.background = `var(--${CARD_COLORS[index % CARD_COLORS.length]})`;
+  clueEl.textContent = item.emoji;
+  clueEl.style.fontSize = item.emoji.length&gt;6 ? &#x27;clamp(30px,7vw,60px)&#x27; : &#x27;&#x27;;
+  answerEl.textContent = item.answer;
+  categoryTag.textContent = item.cat.toUpperCase();
+  counter.textContent = `${index+1} / ${order.length}`;
+}
+
+cardEl.addEventListener(&#x27;click&#x27;, ()=&gt;{
+  cardEl.classList.toggle(&#x27;revealed&#x27;);
+});
+
+document.getElementById(&#x27;nextBtn&#x27;).addEventListener(&#x27;click&#x27;, ()=&gt;{
+  index = (index + 1) % order.length;
+  if(index === 0) order = shuffle(clues);
+  render();
+});
+
+document.getElementById(&#x27;shuffleBtn&#x27;).addEventListener(&#x27;click&#x27;, ()=&gt;{
+  order = shuffle(clues);
+  index = 0;
+  render();
+});
+
+render();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section class="slide "><h2>🌍 Get ready: Around the World Quiz Show!</h2><p class="sub">How to play</p><div class="steps"><div class="st"><span class="n">1</span><div>Pick a <b>category</b> and a number of points: 10, 20 or 30.</div></div><div class="st"><span class="n">2</span><div>Read the question and <b>answer in English</b>.</div></div><div class="st"><span class="n">3</span><div>The teacher shows the answer. ✅</div></div><div class="st"><span class="n">4</span><div>Right answer = points for your team! 🏆</div></div></div><button class="go" data-go="next">Ready? Let's play! ▶</button></section>
+<section class="slide game"><div class="gh"><span>🌍 Around the World Quiz Show</span><small>A quiz to review everything from our last lessons!</small></div><iframe title="Around the World Quiz Show" data-srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Around the World Quiz Show&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&amp;family=Nunito+Sans:wght@600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+  :root{
+    --pink:#F2A7C3;
+    --mint:#A8E6CF;
+    --lavender:#C9A8E8;
+    --yellow:#FFD97D;
+    --coral:#FFB3A7;
+    --blue:#5BC4E8;
+    --dark:#3A3A3A;
+    --brown1:#7A4A2B;
+    --brown2:#5A331B;
+  }
+  *{ box-sizing:border-box; }
+  html,body{
+    margin:0; min-height:100%;
+    font-family:&#x27;Nunito Sans&#x27;, sans-serif;
+    background:
+      linear-gradient(#ffffffee,#ffffffee),
+      repeating-linear-gradient(0deg, #eee 0 1px, transparent 1px 36px),
+      repeating-linear-gradient(90deg, #eee 0 1px, transparent 1px 36px);
+    background-color:#fff;
+    color:var(--dark);
+  }
+  .wrap{ max-width:1000px; margin:0 auto; padding:16px 16px 40px; }
+
+  header{
+    background:linear-gradient(135deg, var(--brown1), var(--brown2));
+    color:#fff; text-align:center; padding:18px 16px; border-radius:20px; margin-bottom:16px;
+  }
+  header h1{ font-family:&#x27;Nunito&#x27;,sans-serif; font-size:clamp(18px,3vw,28px); font-weight:900; margin:0; }
+  header .sub{ font-size:clamp(12px,1.6vw,15px); opacity:.9; margin-top:4px; }
+
+  .scoreboard{
+    display:flex; gap:12px; margin-bottom:16px;
+  }
+  .team{
+    flex:1; border-radius:16px; padding:12px 16px; color:#fff; text-align:center;
+  }
+  .team.a{ background:var(--blue); }
+  .team.b{ background:var(--coral); }
+  .team-name{ font-family:&#x27;Nunito&#x27;,sans-serif; font-weight:900; font-size:clamp(14px,2.2vw,18px); }
+  .team-score{ font-family:&#x27;Nunito&#x27;,sans-serif; font-weight:900; font-size:clamp(28px,5vw,40px); margin:4px 0; }
+  .team-buttons{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; }
+  .team-buttons button{
+    border:none; border-radius:10px; padding:6px 10px; font-weight:800; font-size:13px;
+    cursor:pointer; background:rgba(255,255,255,.9); color:var(--dark);
+  }
+
+  .board{
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    gap:6px;
+  }
+  .cat-header{
+    background:var(--dark); color:#fff; border-radius:8px;
+    padding:8px 4px; text-align:center; font-family:&#x27;Nunito&#x27;,sans-serif;
+    font-weight:800; font-size:clamp(10px,1.6vw,14px); display:flex; align-items:center; justify-content:center;
+    min-height:52px;
+  }
+  .cell{
+    border:none; border-radius:8px; padding:16px 4px; cursor:pointer;
+    font-family:&#x27;Nunito&#x27;,sans-serif; font-weight:900; font-size:clamp(16px,3vw,26px);
+    color:#fff; min-height:64px;
+  }
+  .cell.used{ background:#e0e0e0 !important; color:#bbb; cursor:default; }
+  .colors0{ background:var(--pink); }
+  .colors1{ background:var(--mint); }
+  .colors2{ background:var(--lavender); }
+  .colors3{ background:var(--yellow); color:var(--dark); }
+  .colors4{ background:var(--blue); }
+
+  .overlay{
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,.6);
+    align-items:center; justify-content:center; z-index:50; padding:20px;
+  }
+  .overlay.show{ display:flex; }
+  .modal{
+    background:#fff; border-radius:24px; padding:30px 26px; max-width:560px; width:100%; text-align:center;
+  }
+  .modal .cat-tag{
+    display:inline-block; background:var(--dark); color:#fff; font-weight:800; font-size:13px;
+    padding:4px 14px; border-radius:20px; margin-bottom:14px;
+  }
+  .modal .points{ font-weight:900; font-family:&#x27;Nunito&#x27;,sans-serif; color:var(--blue); font-size:20px; margin-bottom:10px; }
+  .modal .question{ font-size:clamp(18px,3vw,24px); font-weight:800; margin-bottom:20px; line-height:1.4; }
+  .modal .answer{
+    display:none; background:var(--mint); border-radius:14px; padding:16px; font-weight:800; font-size:18px; margin-bottom:20px;
+  }
+  .modal .answer.show{ display:block; }
+  .modal-buttons{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .modal-buttons button{
+    border:none; border-radius:14px; padding:12px 20px; font-weight:900; font-size:15px; cursor:pointer;
+  }
+  .btn-reveal{ background:var(--yellow); }
+  .btn-close{ background:#eee; color:var(--dark); }
+
+  .reset-row{ text-align:center; margin-top:16px; }
+  .reset-row button{
+    border:none; border-radius:14px; padding:10px 20px; font-weight:800; font-size:14px; cursor:pointer;
+    background:#eee; color:var(--dark);
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;header&gt;
+    &lt;h1&gt;🌍🏆 Around the World Quiz Show&lt;/h1&gt;
+    &lt;div class=&quot;sub&quot;&gt;Review 2 · Pick a category and a point value!&lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;div class=&quot;scoreboard&quot;&gt;
+    &lt;div class=&quot;team a&quot;&gt;
+      &lt;div class=&quot;team-name&quot;&gt;🔵 Team A&lt;/div&gt;
+      &lt;div class=&quot;team-score&quot; id=&quot;scoreA&quot;&gt;0&lt;/div&gt;
+      &lt;div class=&quot;team-buttons&quot;&gt;
+        &lt;button onclick=&quot;addScore(&#x27;A&#x27;,10)&quot;&gt;+10&lt;/button&gt;
+        &lt;button onclick=&quot;addScore(&#x27;A&#x27;,20)&quot;&gt;+20&lt;/button&gt;
+        &lt;button onclick=&quot;addScore(&#x27;A&#x27;,30)&quot;&gt;+30&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;team b&quot;&gt;
+      &lt;div class=&quot;team-name&quot;&gt;🔴 Team B&lt;/div&gt;
+      &lt;div class=&quot;team-score&quot; id=&quot;scoreB&quot;&gt;0&lt;/div&gt;
+      &lt;div class=&quot;team-buttons&quot;&gt;
+        &lt;button onclick=&quot;addScore(&#x27;B&#x27;,10)&quot;&gt;+10&lt;/button&gt;
+        &lt;button onclick=&quot;addScore(&#x27;B&#x27;,20)&quot;&gt;+20&lt;/button&gt;
+        &lt;button onclick=&quot;addScore(&#x27;B&#x27;,30)&quot;&gt;+30&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;board&quot; id=&quot;board&quot;&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;reset-row&quot;&gt;
+    &lt;button id=&quot;resetBtn&quot;&gt;🔄 Reset Game&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;overlay&quot; id=&quot;overlay&quot;&gt;
+  &lt;div class=&quot;modal&quot;&gt;
+    &lt;div class=&quot;cat-tag&quot; id=&quot;modalCat&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;points&quot; id=&quot;modalPoints&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;question&quot; id=&quot;modalQuestion&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;answer&quot; id=&quot;modalAnswer&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;modal-buttons&quot;&gt;
+      &lt;button class=&quot;btn-reveal&quot; id=&quot;revealBtn&quot;&gt;💡 Show Answer&lt;/button&gt;
+      &lt;button class=&quot;btn-close&quot; id=&quot;closeBtn&quot;&gt;Close ✓&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const categories = [
+  {
+    name: &quot;Routine &amp; Time&quot;,
+    questions: [
+      { points: 10, q: &quot;What is this? 🛁&quot;, a: &quot;Take a bath&quot; },
+      { points: 20, q: &quot;Complete: I have breakfast ___ 7:30. (at / on / in)&quot;, a: &quot;at&quot; },
+      { points: 30, q: &quot;Say 3 things you do in the morning. Start with “I…”&quot;, a: &quot;(Open — e.g. I wake up at 7. I brush my teeth. I have breakfast.)&quot; }
+    ]
+  },
+  {
+    name: &quot;Days &amp; ON&quot;,
+    questions: [
+      { points: 10, q: &quot;Say the 7 days of the week in order, from Monday to Sunday.&quot;, a: &quot;Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday&quot; },
+      { points: 20, q: &quot;Complete: I have soccer practice ___ Fridays. (at / on / in)&quot;, a: &quot;on&quot; },
+      { points: 30, q: &quot;What do you do on Saturdays? Answer with a full sentence.&quot;, a: &quot;(Open — e.g. I watch TV on Saturdays. / I play with my friends on Saturdays.)&quot; }
+    ]
+  },
+  {
+    name: &quot;How Often?&quot;,
+    questions: [
+      { points: 10, q: &quot;Which word is for 7 days a week: always, never or sometimes?&quot;, a: &quot;Always&quot; },
+      { points: 20, q: &quot;Fix it: “I watch always TV.”&quot;, a: &quot;I always watch TV.&quot; },
+      { points: 30, q: &quot;Ask a classmate how often he/she walks the dog. Then answer: twice a week.&quot;, a: &quot;How often do you walk the dog? / I walk the dog twice a week.&quot; }
+    ]
+  },
+  {
+    name: &quot;Classes &amp; Things&quot;,
+    questions: [
+      { points: 10, q: &quot;Name 2 things you take to swimming class.&quot;, a: &quot;Any 2: swimsuit, towel, water bottle, swim cap, goggles…&quot; },
+      { points: 20, q: &quot;Complete: She ___ ballet class twice a week. (have)&quot;, a: &quot;has&quot; },
+      { points: 30, q: &quot;Say a sentence with TAKE and MY: what do you take to school?&quot;, a: &quot;(Open — e.g. I take my backpack to school. / I take my lunch box.)&quot; }
+    ]
+  },
+  {
+    name: &quot;Want &amp; Need&quot;,
+    questions: [
+      { points: 10, q: &quot;Complete: I ___ my jacket today. It’s cold! (want / need)&quot;, a: &quot;need&quot; },
+      { points: 20, q: &quot;Make it negative: “She needs an umbrella.”&quot;, a: &quot;She doesn’t need an umbrella.&quot; },
+      { points: 30, q: &quot;Say 2 sentences: one with WANT and one with NEED + to + verb.&quot;, a: &quot;(Open — e.g. I want to play basketball. I need to clean my room.)&quot; }
+    ]
+  }
+];
+
+let scores = { A: 0, B: 0 };
+let usedCells = new Set();
+
+function addScore(team, amount){
+  scores[team] += amount;
+  document.getElementById(&#x27;score&#x27; + team).textContent = scores[team];
+}
+
+function renderBoard(){
+  const board = document.getElementById(&#x27;board&#x27;);
+  board.innerHTML = &#x27;&#x27;;
+  categories.forEach(cat=&gt;{
+    const header = document.createElement(&#x27;div&#x27;);
+    header.className = &#x27;cat-header&#x27;;
+    header.textContent = cat.name;
+    board.appendChild(header);
+  });
+  for(let row=0; row&lt;3; row++){
+    categories.forEach((cat, catIndex)=&gt;{
+      const q = cat.questions[row];
+      const cellId = catIndex + &#x27;-&#x27; + row;
+      const btn = document.createElement(&#x27;button&#x27;);
+      btn.className = &#x27;cell colors&#x27; + catIndex + (usedCells.has(cellId) ? &#x27; used&#x27; : &#x27;&#x27;);
+      btn.textContent = usedCells.has(cellId) ? &#x27;✓&#x27; : q.points;
+      btn.addEventListener(&#x27;click&#x27;, ()=&gt;{
+        if(usedCells.has(cellId)) return;
+        openModal(cat.name, q, cellId);
+      });
+      board.appendChild(btn);
+    });
+  }
+}
+
+function openModal(catName, q, cellId){
+  document.getElementById(&#x27;modalCat&#x27;).textContent = catName.toUpperCase();
+  document.getElementById(&#x27;modalPoints&#x27;).textContent = q.points + &#x27; points&#x27;;
+  document.getElementById(&#x27;modalQuestion&#x27;).textContent = q.q;
+  const answerEl = document.getElementById(&#x27;modalAnswer&#x27;);
+  answerEl.textContent = q.a;
+  answerEl.classList.remove(&#x27;show&#x27;);
+  document.getElementById(&#x27;overlay&#x27;).classList.add(&#x27;show&#x27;);
+  document.getElementById(&#x27;overlay&#x27;).dataset.cellId = cellId;
+}
+
+document.getElementById(&#x27;revealBtn&#x27;).addEventListener(&#x27;click&#x27;, ()=&gt;{
+  document.getElementById(&#x27;modalAnswer&#x27;).classList.add(&#x27;show&#x27;);
+});
+document.getElementById(&#x27;closeBtn&#x27;).addEventListener(&#x27;click&#x27;, ()=&gt;{
+  const cellId = document.getElementById(&#x27;overlay&#x27;).dataset.cellId;
+  usedCells.add(cellId);
+  document.getElementById(&#x27;overlay&#x27;).classList.remove(&#x27;show&#x27;);
+  renderBoard();
+});
+document.getElementById(&#x27;resetBtn&#x27;).addEventListener(&#x27;click&#x27;, ()=&gt;{
+  usedCells = new Set();
+  scores = { A: 0, B: 0 };
+  document.getElementById(&#x27;scoreA&#x27;).textContent = 0;
+  document.getElementById(&#x27;scoreB&#x27;).textContent = 0;
+  renderBoard();
+});
+
+renderBoard();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section class="slide "><h2>Sentence Relay 🔁</h2><p class="sub">Teacher points to a card — say the sentence right away!</p><div class="row"><div class="card" style="background:#A8E6CF;min-width:200px;flex:1 1 200px;min-height:150px"><div class="e">⏰</div><div class="val" style="font-size:clamp(16px,2vw,22px)">wake up</div><div class="sm">at 7</div><div class="lab">Affirmative</div></div><div class="card" style="background:#FFB3A7;min-width:200px;flex:1 1 200px;min-height:150px"><div class="e">📺</div><div class="val" style="font-size:clamp(16px,2vw,22px)">watch TV</div><div class="sm">on Mondays</div><div class="lab">Negative</div></div><div class="card" style="background:#C9A8E8;min-width:200px;flex:1 1 200px;min-height:150px"><div class="e">🧹</div><div class="val" style="font-size:clamp(16px,2vw,22px)">clean my room</div><div class="sm">every weekend</div><div class="lab">Question</div></div><div class="card" style="background:#A8E6CF;min-width:200px;flex:1 1 200px;min-height:150px"><div class="e">🐕</div><div class="val" style="font-size:clamp(16px,2vw,22px)">walk the dog</div><div class="sm">always</div><div class="lab">Affirmative</div></div><div class="card" style="background:#FFB3A7;min-width:200px;flex:1 1 200px;min-height:150px"><div class="e">🎧</div><div class="val" style="font-size:clamp(16px,2vw,22px)">listen to music</div><div class="sm">usually</div><div class="lab">Negative</div></div><div class="card" style="background:#C9A8E8;min-width:200px;flex:1 1 200px;min-height:150px"><div class="e">🥋</div><div class="val" style="font-size:clamp(16px,2vw,22px)">judo class</div><div class="sm">twice a week</div><div class="lab">Question</div></div><div class="card" style="background:#A8E6CF;min-width:200px;flex:1 1 200px;min-height:150px"><div class="e">🎁</div><div class="val" style="font-size:clamp(16px,2vw,22px)">want</div><div class="sm">a new tablet</div><div class="lab">Affirmative</div></div><div class="card" style="background:#FFB3A7;min-width:200px;flex:1 1 200px;min-height:150px"><div class="e">🧥</div><div class="val" style="font-size:clamp(16px,2vw,22px)">need</div><div class="sm">a jacket</div><div class="lab">Negative</div></div></div></section>
+<section class="slide "><h2>Change into Negatives 🔄</h2><p class="sub">Say each sentence in the negative!</p><div class="linkcard" style="max-width:900px;text-align:left"><div class="gaps"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:4px 28px"><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">1 – I wake up at 7. <button class="ab">👁 Answer</button><br><span class="ans">I don't wake up at 7.</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">2 – She brushes her teeth at 8. <button class="ab">👁 Answer</button><br><span class="ans">She doesn't brush her teeth at 8.</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">3 – He watches TV on Sundays. <button class="ab">👁 Answer</button><br><span class="ans">He doesn't watch TV on Sundays.</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">4 – They always walk the dog. <button class="ab">👁 Answer</button><br><span class="ans">They don't always walk the dog.</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">5 – She has ballet class twice a week. <button class="ab">👁 Answer</button><br><span class="ans">She doesn't have ballet class twice a week.</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">6 – He takes his gloves to Muay Thai class. <button class="ab">👁 Answer</button><br><span class="ans">He doesn't take his gloves to Muay Thai class.</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">7 – We want a new tablet. <button class="ab">👁 Answer</button><br><span class="ans">We don't want a new tablet.</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">8 – She needs an umbrella. <button class="ab">👁 Answer</button><br><span class="ans">She doesn't need an umbrella.</span></p></div></div></div></section>
+<section class="slide "><h2>Change into Interrogatives ❓</h2><p class="sub">Say each sentence as a question!</p><div class="linkcard" style="max-width:900px;text-align:left"><div class="gaps"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:4px 28px"><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">1 – She wakes up at 7. <button class="ab">👁 Answer</button><br><span class="ans">Does she wake up at 7?</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">2 – They have lunch at 12. <button class="ab">👁 Answer</button><br><span class="ans">Do they have lunch at 12?</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">3 – He sometimes reads a book. <small>(How often…?)</small> <button class="ab">👁 Answer</button><br><span class="ans">How often does he read a book?</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">4 – You have judo class once a week. <button class="ab">👁 Answer</button><br><span class="ans">Do you have judo class once a week?</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">5 – He takes his phone to school. <button class="ab">👁 Answer</button><br><span class="ans">Does he take his phone to school?</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">6 – They walk the dog three times a week. <small>(How often…?)</small> <button class="ab">👁 Answer</button><br><span class="ans">How often do they walk the dog?</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">7 – She needs her towel. <button class="ab">👁 Answer</button><br><span class="ans">Does she need her towel?</span></p><p class="rv hasab" style="margin:6px 0;font-weight:800;font-size:clamp(16px,2.2vw,22px)">8 – You want to play basketball. <button class="ab">👁 Answer</button><br><span class="ans">Do you want to play basketball?</span></p></div></div></div></section>
+<section class="slide "><h2>🎤 Get ready: Interview Marathon!</h2><p class="sub">How to play</p><div class="steps"><div class="st"><span class="n">1</span><div>Interview a classmate <b>all by yourself</b>!</div></div><div class="st"><span class="n">2</span><div>Ask about as many <b>topics</b> as you can: Time · Routine · Days · How often · Classes · My things · Want / Need.</div></div><div class="st"><span class="n">3</span><div>Tap a topic when you ask about it. ✅</div></div><div class="st"><span class="n">4</span><div>Go as long as you can without stopping! ⏱️</div></div></div><button class="go" data-go="next">Ready? Let's play! ▶</button></section>
+<section class="slide game"><div class="gh"><span>🎤 Interview Marathon</span><small>Cover AS MANY topics as you can!</small></div><iframe title="Interview Marathon" data-srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&amp;family=Nunito+Sans:wght@600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{--blue:#5BC4E8;--dark:#3A3A3A}*{box-sizing:border-box}
+html,body{margin:0;font-family:&#x27;Nunito Sans&#x27;,sans-serif;color:var(--dark);background:transparent}
+.wrap{padding:8px 14px 20px;max-width:900px;margin:0 auto;text-align:center}
+.names{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}.names input{width:100px;border:2px solid #C9A8E8;border-radius:10px;padding:6px;font-weight:800;text-align:center;font-family:Nunito}
+.turn{font-family:Nunito;font-weight:900;color:#e0719c;font-size:20px;min-height:28px}
+.time{font-family:Nunito;font-weight:900;font-size:clamp(52px,10vw,92px);color:var(--blue);line-height:1.1}
+.run{display:flex;gap:10px;justify-content:center;margin:6px 0 14px}
+.btn{border:none;border-radius:20px;padding:12px 24px;font-family:Nunito;font-weight:900;font-size:18px;cursor:pointer;color:#fff;box-shadow:0 4px 0 #0002}
+.go{background:#5cc99b}.stop{background:#F2A7C3}.rs{background:#bbb}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.t{border:none;border-radius:20px;padding:14px 8px;cursor:pointer;font-family:Nunito;font-weight:900;font-size:clamp(15px,2.2vw,20px);color:var(--dark);box-shadow:0 5px 0 #0002;transition:.2s}
+.t .e{display:block;font-size:34px}
+.t.on{background:#fff!important;outline:4px solid #FFD97D}.t.on:after{content:&quot; ✅&quot;}
+.hint{font-weight:800;color:#666;margin:4px 0 12px}.win{display:none;font-family:Nunito;font-weight:900;font-size:clamp(22px,4vw,32px);margin-top:12px;color:#e0719c}
+
+header{display:none} html,body{min-height:0!important}
+.wrap{padding:6px 12px 24px}
+.teams{margin:4px 0;gap:10px} .team-card{padding:6px 14px;min-width:120px} .team-card .score{font-size:22px}
+.turn-banner{margin-bottom:2px;font-size:14px} .round-badge{margin-bottom:6px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;div class=&quot;names&quot; id=&quot;names&quot;&gt;&lt;input placeholder=&quot;Pair 1&quot;&gt;&lt;input placeholder=&quot;Pair 2&quot;&gt;&lt;input placeholder=&quot;Pair 3&quot;&gt;&lt;input placeholder=&quot;Pair 4&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;turn&quot; id=&quot;turn&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time&quot; id=&quot;time&quot;&gt;0:00&lt;/div&gt;&lt;div class=&quot;run&quot;&gt;&lt;button class=&quot;btn go&quot; id=&quot;go&quot;&gt;▶ Start&lt;/button&gt;&lt;button class=&quot;btn stop&quot; id=&quot;stop&quot;&gt;⏸ Pause&lt;/button&gt;&lt;button class=&quot;btn rs&quot; id=&quot;rs&quot;&gt;↺ Reset&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;hint&quot;&gt;Interview a classmate! Tap a topic when you ask about it. How many can you cover without stopping? ⏱️&lt;/div&gt;
+&lt;div class=&quot;topics&quot; id=&quot;topics&quot;&gt;&lt;/div&gt;&lt;div class=&quot;win&quot; id=&quot;win&quot;&gt;🏆 All topics covered! You are interview stars!&lt;/div&gt;
+&lt;/div&gt;&lt;script&gt;
+var TP=[[&quot;⏰&quot;, &quot;Time&quot;, &quot;#F2A7C3&quot;], [&quot;🪥&quot;, &quot;Routine&quot;, &quot;#A8E6CF&quot;], [&quot;📅&quot;, &quot;Days&quot;, &quot;#C9A8E8&quot;], [&quot;🔁&quot;, &quot;How often&quot;, &quot;#FFD97D&quot;], [&quot;🩰&quot;, &quot;Classes&quot;, &quot;#FFB3A7&quot;], [&quot;🎒&quot;, &quot;My things&quot;, &quot;#9fdcf2&quot;], [&quot;🎁&quot;, &quot;Want / Need&quot;, &quot;#F2A7C3&quot;]];
+var sec=0,iv=null,done=0;
+function fmt(){return Math.floor(sec/60)+&#x27;:&#x27;+(sec%60&lt;10?&#x27;0&#x27;:&#x27;&#x27;)+sec%60;}
+function tick(){sec++;document.getElementById(&#x27;time&#x27;).textContent=fmt();}
+document.getElementById(&#x27;go&#x27;).addEventListener(&#x27;click&#x27;,function(){if(!iv)iv=setInterval(tick,1000);});
+document.getElementById(&#x27;stop&#x27;).addEventListener(&#x27;click&#x27;,function(){clearInterval(iv);iv=null;});
+document.getElementById(&#x27;rs&#x27;).addEventListener(&#x27;click&#x27;,function(){clearInterval(iv);iv=null;sec=0;document.getElementById(&#x27;time&#x27;).textContent=&#x27;0:00&#x27;;build();});
+function nm(){return [].map.call(document.querySelectorAll(&#x27;#names input&#x27;),function(i){return i.value.trim();}).filter(Boolean);}
+function build(){var b=document.getElementById(&#x27;topics&#x27;);b.innerHTML=&#x27;&#x27;;done=0;document.getElementById(&#x27;win&#x27;).style.display=&#x27;none&#x27;;
+ TP.forEach(function(t){var x=document.createElement(&#x27;button&#x27;);x.className=&#x27;t&#x27;;x.style.background=t[2];x.innerHTML=&#x27;&lt;span class=&quot;e&quot;&gt;&#x27;+t[0]+&#x27;&lt;/span&gt;&#x27;+t[1];
+  x.addEventListener(&#x27;click&#x27;,function(){if(x.classList.contains(&#x27;on&#x27;)){x.classList.remove(&#x27;on&#x27;);done--;}else{x.classList.add(&#x27;on&#x27;);done++;}
+   if(done===TP.length){document.getElementById(&#x27;win&#x27;).style.display=&#x27;block&#x27;;clearInterval(iv);iv=null;}else document.getElementById(&#x27;win&#x27;).style.display=&#x27;none&#x27;;});b.appendChild(x);});}
+document.getElementById(&#x27;names&#x27;).addEventListener(&#x27;input&#x27;,function(){var N=nm();document.getElementById(&#x27;turn&#x27;).textContent=N.length?&#x27;🎤 &#x27;+N.join(&#x27; · &#x27;):&#x27;&#x27;;});
+build();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+"></iframe></section>
+<section class="slide "><h2>🌟 Get ready: How do you feel?!</h2><p class="sub">How to play</p><div class="steps"><div class="st"><span class="n">1</span><div>Tell your teacher how you feel about each <b>topic</b>.</div></div><div class="st"><span class="n">2</span><div>😄 = I'm confident</div></div><div class="st"><span class="n">3</span><div>😐 = So-so</div></div><div class="st"><span class="n">4</span><div>😟 = I need help</div></div></div><button class="go" data-go="next">Ready? Let's play! ▶</button></section>
+<section class="slide game"><div class="gh"><span>🌟 Self-Assessment: How do you feel?</span><small>A fun way to see how confident you feel in every topic!</small></div><iframe title="Self-Assessment: How do you feel?" data-srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Self-Assessment Tracker&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito+Sans:wght@600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+  :root{
+    --pink:#F2A7C3;
+    --mint:#A8E6CF;
+    --lavender:#C9A8E8;
+    --yellow:#FFD97D;
+    --coral:#FFB3A7;
+    --blue:#5BC4E8;
+    --dark:#3A3A3A;
+  }
+  *{ box-sizing:border-box; }
+  html,body{
+    margin:0; min-height:100%;
+    font-family:&#x27;Nunito Sans&#x27;, sans-serif;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(242,167,195,.25) 0, transparent 40%),
+      radial-gradient(circle at 90% 15%, rgba(169,230,207,.3) 0, transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(201,168,232,.25) 0, transparent 40%),
+      #fffdf8;
+    color:var(--dark);
+  }
+  h1,h2,h3{ font-family:&#x27;Baloo 2&#x27;, sans-serif; margin:0; }
+  .wrap{ max-width:1100px; margin:0 auto; padding:18px 16px 50px; }
+
+  header{
+    background:linear-gradient(135deg, var(--pink), var(--lavender));
+    color:#fff; text-align:center; padding:22px 16px; border-radius:28px; margin-bottom:18px;
+    box-shadow:0 6px 0 rgba(0,0,0,.08);
+    position:relative; overflow:hidden;
+  }
+  header h1{ font-size:clamp(22px,4vw,32px); font-weight:800; text-shadow:0 2px 0 rgba(0,0,0,.1); }
+  header .sub{ font-size:clamp(13px,1.8vw,16px); font-weight:700; opacity:.95; margin-top:6px; }
+  header .decor{ position:absolute; font-size:32px; opacity:.5; }
+  header .decor.d1{ top:6px; left:16px; }
+  header .decor.d2{ bottom:6px; right:20px; }
+
+  .how-box{
+    background:#fff; border:3px dashed var(--blue); border-radius:20px;
+    padding:16px 18px; font-size:15px; line-height:1.7; margin-bottom:18px; color:var(--dark);
+    font-weight:700;
+  }
+  .how-box b{ color:#2c8bb0; }
+
+  .palette{
+    display:flex; gap:14px; justify-content:center; margin-bottom:20px; flex-wrap:wrap;
+  }
+  .palette-item{
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    background:#fff; border-radius:20px; padding:12px 20px; box-shadow:0 4px 0 rgba(0,0,0,.08);
+    cursor:grab; user-select:none; touch-action:none; transition:transform .1s;
+  }
+  .palette-item:active{ cursor:grabbing; transform:scale(.95); }
+  .palette-item.selected{ outline:4px solid var(--blue); }
+  .palette-item .emoji{ font-size:44px; }
+  .palette-item .label{ font-weight:800; font-size:12px; color:#666; }
+
+  .table-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:18px; border-radius:20px; }
+  table{ border-collapse:separate; border-spacing:6px; width:100%; min-width:560px; }
+  th{
+    font-family:&#x27;Baloo 2&#x27;,sans-serif; font-weight:700; font-size:14px; color:#fff;
+    background:var(--blue); border-radius:14px; padding:10px 8px;
+  }
+  th.topic-header{ background:transparent; }
+  .student-header{ display:flex; align-items:center; justify-content:center; gap:6px; }
+  .remove-student{
+    background:rgba(255,255,255,.3); border:none; color:#fff; cursor:pointer; font-size:13px;
+    border-radius:50%; width:18px; height:18px; line-height:1;
+  }
+
+  .topic-cell{
+    text-align:left; font-weight:800; font-size:14px; color:var(--dark); white-space:nowrap;
+    background:#fff; border-radius:14px; padding:10px 14px;
+  }
+  .topic-emoji{ margin-right:6px; }
+
+  .drop-cell{
+    width:78px; height:64px; text-align:center; vertical-align:middle;
+    border-radius:16px; font-size:30px; cursor:pointer;
+    background:#f4f4f4; border:3px solid transparent; transition:all .15s;
+  }
+  .drop-cell.dragover{ border-color:var(--blue); background:#eaf7fc; transform:scale(1.05); }
+  .drop-cell.happy{ background:#e3f7ec; }
+  .drop-cell.neutral{ background:#fff3d6; }
+  .drop-cell.sad{ background:#fde3e0; }
+  .drop-cell.pop{ animation:pop .25s ease; }
+  @keyframes pop{ 0%{transform:scale(0.6);} 60%{transform:scale(1.15);} 100%{transform:scale(1);} }
+
+  .add-row{ display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+  .add-row input{
+    flex:1; min-width:160px; border:3px solid var(--lavender); border-radius:16px; padding:12px 16px; font-size:15px;
+    font-family:&#x27;Nunito Sans&#x27;,sans-serif; font-weight:700;
+  }
+  .add-row button{
+    border:none; border-radius:16px; padding:12px 22px; font-weight:800; font-size:14px; cursor:pointer;
+    background:var(--mint); color:var(--dark); box-shadow:0 4px 0 rgba(0,0,0,.08);
+  }
+
+  .screenshot-banner{
+    background:var(--yellow); border-radius:20px; padding:18px 20px; text-align:center;
+    font-weight:800; font-size:16px; margin-top:10px; box-shadow:0 4px 0 rgba(0,0,0,.08);
+  }
+
+  .reset-row{ text-align:center; margin-top:18px; }
+  .reset-row button{
+    border:none; border-radius:16px; padding:10px 22px; font-weight:800; font-size:14px; cursor:pointer;
+    background:#eee; color:var(--dark);
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;header&gt;
+    &lt;span class=&quot;decor d1&quot;&gt;🎈&lt;/span&gt;
+    &lt;span class=&quot;decor d2&quot;&gt;🎉&lt;/span&gt;
+    &lt;h1&gt;🌟 How Do You Feel? 🌟&lt;/h1&gt;
+    &lt;div class=&quot;sub&quot;&gt;Self-Assessment Tracker · Review 2&lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;div class=&quot;how-box&quot;&gt;
+    &lt;b&gt;How to use:&lt;/b&gt; add each student’s name, then drag an emoji from the bar to the right topic (or tap the emoji, then tap the cell). 📸 At the end, take a screenshot to save the class progress!
+  &lt;/div&gt;
+
+  &lt;div class=&quot;palette&quot;&gt;
+    &lt;div class=&quot;palette-item&quot; draggable=&quot;true&quot; data-state=&quot;happy&quot;&gt;
+      &lt;span class=&quot;emoji&quot;&gt;😄&lt;/span&gt;
+      &lt;span class=&quot;label&quot;&gt;I’m confident&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;palette-item&quot; draggable=&quot;true&quot; data-state=&quot;neutral&quot;&gt;
+      &lt;span class=&quot;emoji&quot;&gt;😐&lt;/span&gt;
+      &lt;span class=&quot;label&quot;&gt;so-so&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;palette-item&quot; draggable=&quot;true&quot; data-state=&quot;sad&quot;&gt;
+      &lt;span class=&quot;emoji&quot;&gt;😟&lt;/span&gt;
+      &lt;span class=&quot;label&quot;&gt;I need help&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;add-row&quot;&gt;
+    &lt;input type=&quot;text&quot; id=&quot;studentInput&quot; placeholder=&quot;Student name...&quot;&gt;
+    &lt;button id=&quot;addStudentBtn&quot;&gt;➕ Add Student&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;table-wrap&quot;&gt;
+    &lt;table id=&quot;assessTable&quot;&gt;
+      &lt;thead&gt;
+        &lt;tr id=&quot;headerRow&quot;&gt;
+          &lt;th class=&quot;topic-header&quot;&gt;&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody id=&quot;tableBody&quot;&gt;&lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;screenshot-banner&quot;&gt;
+    📸 Take a screenshot of this screen at the end of the class to save the progress!
+  &lt;/div&gt;
+
+  &lt;div class=&quot;reset-row&quot;&gt;
+    &lt;button id=&quot;resetBtn&quot;&gt;🔄 Reset (nova turma)&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const topics = [
+  { name: &quot;Daily Routine &amp; Meals&quot;, emoji: &quot;🪥&quot; },
+  { name: &quot;Time: at…&quot;, emoji: &quot;⏰&quot; },
+  { name: &quot;Days of the Week: on…&quot;, emoji: &quot;📅&quot; },
+  { name: &quot;Always, usually, never…&quot;, emoji: &quot;🔁&quot; },
+  { name: &quot;How often…?&quot;, emoji: &quot;❓&quot; },
+  { name: &quot;Twice a week, every day…&quot;, emoji: &quot;🗓️&quot; },
+  { name: &quot;Classes &amp; My Things&quot;, emoji: &quot;🎒&quot; },
+  { name: &quot;Want &amp; Need&quot;, emoji: &quot;🎁&quot; }
+];
+
+const stateEmoji = { happy: &#x27;😄&#x27;, neutral: &#x27;😐&#x27;, sad: &#x27;😟&#x27; };
+
+let students = [];
+let cellState = {};
+let selectedState = null;
+
+function renderTable(){
+  const headerRow = document.getElementById(&#x27;headerRow&#x27;);
+  headerRow.innerHTML = &#x27;&lt;th class=&quot;topic-header&quot;&gt;&lt;/th&gt;&#x27;;
+  students.forEach((name, i)=&gt;{
+    const th = document.createElement(&#x27;th&#x27;);
+    const wrap = document.createElement(&#x27;div&#x27;);
+    wrap.className = &#x27;student-header&#x27;;
+    const span = document.createElement(&#x27;span&#x27;);
+    span.textContent = name;
+    const removeBtn = document.createElement(&#x27;button&#x27;);
+    removeBtn.className = &#x27;remove-student&#x27;;
+    removeBtn.textContent = &#x27;✕&#x27;;
+    removeBtn.addEventListener(&#x27;click&#x27;, ()=&gt;{
+      students.splice(i, 1);
+      renderTable();
+    });
+    wrap.appendChild(span);
+    wrap.appendChild(removeBtn);
+    th.appendChild(wrap);
+    headerRow.appendChild(th);
+  });
+
+  const body = document.getElementById(&#x27;tableBody&#x27;);
+  body.innerHTML = &#x27;&#x27;;
+  topics.forEach((topic, topicIndex)=&gt;{
+    const tr = document.createElement(&#x27;tr&#x27;);
+    const topicTd = document.createElement(&#x27;td&#x27;);
+    topicTd.className = &#x27;topic-cell&#x27;;
+    topicTd.innerHTML = `&lt;span class=&quot;topic-emoji&quot;&gt;${topic.emoji}&lt;/span&gt;${topic.name}`;
+    tr.appendChild(topicTd);
+
+    students.forEach((name, studentIndex)=&gt;{
+      const key = topicIndex + &#x27;-&#x27; + studentIndex;
+      const td = document.createElement(&#x27;td&#x27;);
+      td.className = &#x27;drop-cell&#x27;;
+      applyCellVisual(td, key);
+
+      td.addEventListener(&#x27;dragover&#x27;, (e)=&gt;{
+        e.preventDefault();
+        td.classList.add(&#x27;dragover&#x27;);
+      });
+      td.addEventListener(&#x27;dragleave&#x27;, ()=&gt;{
+        td.classList.remove(&#x27;dragover&#x27;);
+      });
+      td.addEventListener(&#x27;drop&#x27;, (e)=&gt;{
+        e.preventDefault();
+        td.classList.remove(&#x27;dragover&#x27;);
+        const state = e.dataTransfer.getData(&#x27;text/state&#x27;);
+        if(state){
+          cellState[key] = state;
+          applyCellVisual(td, key);
+          pop(td);
+        }
+      });
+      td.addEventListener(&#x27;click&#x27;, ()=&gt;{
+        if(selectedState){
+          cellState[key] = selectedState;
+          applyCellVisual(td, key);
+          pop(td);
+        }
+      });
+
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+}
+
+function applyCellVisual(td, key){
+  const state = cellState[key];
+  td.textContent = state ? stateEmoji[state] : &#x27;&#x27;;
+  td.className = &#x27;drop-cell&#x27; + (state ? &#x27; &#x27; + state : &#x27;&#x27;);
+}
+
+function pop(td){
+  td.classList.remove(&#x27;pop&#x27;);
+  void td.offsetWidth;
+  td.classList.add(&#x27;pop&#x27;);
+}
+
+document.querySelectorAll(&#x27;.palette-item&#x27;).forEach(item=&gt;{
+  item.addEventListener(&#x27;dragstart&#x27;, (e)=&gt;{
+    e.dataTransfer.setData(&#x27;text/state&#x27;, item.dataset.state);
+  });
+  item.addEventListener(&#x27;click&#x27;, ()=&gt;{
+    const alreadySelected = item.classList.contains(&#x27;selected&#x27;);
+    document.querySelectorAll(&#x27;.palette-item&#x27;).forEach(i=&gt;i.classList.remove(&#x27;selected&#x27;));
+    if(alreadySelected){
+      selectedState = null;
+    } else {
+      item.classList.add(&#x27;selected&#x27;);
+      selectedState = item.dataset.state;
+    }
+  });
+});
+
+document.getElementById(&#x27;addStudentBtn&#x27;).addEventListener(&#x27;click&#x27;, ()=&gt;{
+  const input = document.getElementById(&#x27;studentInput&#x27;);
+  const name = input.value.trim();
+  if(name){
+    students.push(name);
+    input.value = &#x27;&#x27;;
+    renderTable();
+  }
+  input.focus();
+});
+document.getElementById(&#x27;studentInput&#x27;).addEventListener(&#x27;keydown&#x27;, (e)=&gt;{
+  if(e.key === &#x27;Enter&#x27;) document.getElementById(&#x27;addStudentBtn&#x27;).click();
+});
+document.getElementById(&#x27;resetBtn&#x27;).addEventListener(&#x27;click&#x27;, ()=&gt;{
+  students = [];
+  cellState = {};
+  selectedState = null;
+  document.querySelectorAll(&#x27;.palette-item&#x27;).forEach(i=&gt;i.classList.remove(&#x27;selected&#x27;));
+  renderTable();
+});
+
+renderTable();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+
+</div>
+
+<div class="bot"><button class="nav" id="prev">◀ Back</button><div class="dots" id="dots"></div><button class="nav" id="next">Next ▶</button></div>
+<script src="assets/lesson-editor.js?v=6"></script>
+<script>
+window.__lessonInit=function(){
+
+var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
+var dots=document.getElementById('dots'); slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+function names(){ var a=document.getElementById('tnA'), b=document.getElementById('tnB'); return [(a&&a.value.trim())||'Team A',(b&&b.value.trim())||'Team B']; }
+function applyNames(fr){ try{ var w=fr.contentWindow, d=fr.contentDocument, n=names(); d.getElementById('teamNameA').value=n[0]; d.getElementById('teamNameB').value=n[1]; if(w.updateTurnBanner) w.updateTurnBanner(); }catch(e){} }
+function load(s){ var fr=s.querySelector('iframe'); if(!fr) return; if(!fr.getAttribute('data-ok')){ fr.setAttribute('data-ok','1'); fr.addEventListener('load',function(){ applyNames(fr); }); var n=names(), sd=fr.getAttribute('data-srcdoc'); sd=sd.replace('id="teamNameA" value="Team A"','id="teamNameA" value="'+n[0].replace(/"/g,'&quot;').replace(/</g,'&lt;')+'"').replace('id="teamNameB" value="Team B"','id="teamNameB" value="'+n[1].replace(/"/g,'&quot;').replace(/</g,'&lt;')+'"'); fr.srcdoc=sd; } else applyNames(fr); }
+function go(i){ if(i<0||i>=slides.length) return; cur=i; slides.forEach(function(s,k){ s.classList.toggle('on',k===i); }); [].forEach.call(dots.children,function(d,k){ d.classList.toggle('on',k===i); }); var ad=dots.children[i]; if(ad&&ad.scrollIntoView) ad.scrollIntoView({inline:'center',block:'nearest'});
+  document.getElementById('cnt').textContent=(i+1)+' / '+slides.length; document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===slides.length-1;
+  load(slides[i]); try{ location.hash='s'+(i+1); }catch(e){} }
+[].forEach.call(document.querySelectorAll('.go'),function(b){ b.addEventListener('click',function(){ go(cur+1); }); });
+document.getElementById('prev').addEventListener('click',function(){ go(cur-1); });
+document.getElementById('next').addEventListener('click',function(){ go(cur+1); });
+[].forEach.call(document.querySelectorAll('td.ck'),function(c){c.addEventListener('click',function(){c.textContent=c.textContent==='✅'?'❌':(c.textContent==='❌'?'':'✅');});});
+[].forEach.call(document.querySelectorAll('.showans'),function(b){b.addEventListener('click',function(){var g=b.parentNode.querySelector('.gaps');g.classList.toggle('show');});});
+[].forEach.call(document.querySelectorAll('.gaps .rv'),function(p){var ab=p.querySelector('.ab');(ab||p).addEventListener('click',function(){p.classList.toggle('shown'); if(ab) ab.textContent=p.classList.contains('shown')?'🙈 Hide':'👁 Answer';});});
+
+var __v=null,__t=null;
+function pickVoice(){ if(!window.speechSynthesis) return null; var vs=speechSynthesis.getVoices()||[]; var us=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().replace('_','-')==='en-us';}); if(us.length) return us[0]; var en=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('en')===0;}); return en[0]||null; }
+if(window.speechSynthesis){ __v=pickVoice(); speechSynthesis.onvoiceschanged=function(){ __v=pickVoice(); }; }
+function speakEn(text){ if(!window.speechSynthesis) return; speechSynthesis.cancel(); clearTimeout(__t); __t=setTimeout(function(){ var u=new SpeechSynthesisUtterance(text); u.lang='en-US'; var v=__v||pickVoice(); if(v) u.voice=v; u.rate=.8; u.pitch=1; u.volume=1; speechSynthesis.speak(u); },60); }
+[].forEach.call(document.querySelectorAll('.spk'),function(b){ b.addEventListener('click',function(){ speakEn(b.getAttribute('data-say')); }); });
+var nw=null; var GUIDE="<h1>Teachers Guide · Review 2 · Review Time!<\/h1>\n<p class=\"meta\">Kids A1 · 60 min · 4 alunos<\/p>\n<div class=\"toc\"><a href=\"#a\">Visão geral<\/a> · <a href=\"#s1\">Abertura<\/a> · <a href=\"#s2\">Memory Lane<\/a> · <a href=\"#s3\">Quiz Show<\/a> · <a href=\"#s4\">Sentence Relay<\/a> · <a href=\"#s5\">Negatives<\/a> · <a href=\"#s6\">Interrogatives<\/a> · <a href=\"#s7\">Interview Marathon<\/a> · <a href=\"#s8\">Self-Assessment<\/a><\/div>\n<h2 id=\"a\">Visão geral da aula<\/h2>\n<ul><li>Segunda review dos kids. Revisa todo o <b>segundo bloco<\/b> (Lessons 10 a 16). <b>Não tem peso de prova<\/b>: é uma aula leve, cheia de jogo e conversa, para a professora ver como a turma está.<\/li><li><b>Sem conteúdo novo.<\/b><\/li><\/ul>\n<p><b>O que a review cobre:<\/b><\/p>\n<ul>\n<li><b>Rotina e refeições:<\/b> wake up, brush my teeth, take a shower, get dressed, go to school, do homework, take a bath, go to bed, have breakfast/lunch/dinner (Lesson 10).<\/li>\n<li><b>Horas e AT:<\/b> I wake up <i>at<\/i> 7 (Lesson 10).<\/li>\n<li><b>Dias da semana e ON:<\/b> <i>on<\/i> Mondays (Lesson 11).<\/li>\n<li><b>Mais rotina + advérbios de frequência:<\/b> make my bed, walk the dog, watch TV, read a book, clean my room, listen to music; always, usually, often, sometimes, rarely, never (Lessons 12 e 13).<\/li>\n<li><b>How often do/does…?<\/b> (Lesson 13).<\/li>\n<li><b>Frequência semanal:<\/b> every day, every other day, three times a week, twice a week, once a week, every weekend (Lesson 14).<\/li>\n<li><b>Aulas e objetos:<\/b> have/has + aula (ballet class, judo class…), take my/his/her + objeto (Lessons 15 e 16).<\/li>\n<li><b>Want e need:<\/b> I want a new tablet · I need my jacket · I want to play basketball (Lesson 16).<\/li>\n<\/ul>\n<table><tr><th>Min<\/th><th>Slides<\/th><th>Atividade<\/th><\/tr>\n<tr><td>0-5<\/td><td>1-2<\/td><td>This is NOT a test!<\/td><\/tr>\n<tr><td>5-13<\/td><td>3-4<\/td><td>Memory Lane<\/td><\/tr>\n<tr><td>13-23<\/td><td>5-6<\/td><td>Around the World Quiz Show<\/td><\/tr>\n<tr><td>23-31<\/td><td>7<\/td><td>Sentence Relay<\/td><\/tr>\n<tr><td>31-37<\/td><td>8<\/td><td>Change into Negatives<\/td><\/tr>\n<tr><td>37-43<\/td><td>9<\/td><td>Change into Interrogatives<\/td><\/tr>\n<tr><td>43-51<\/td><td>10-11<\/td><td>Interview Marathon<\/td><\/tr>\n<tr><td>51-60<\/td><td>12-13<\/td><td>Self-Assessment Tracker (último slide)<\/td><\/tr><\/table>\n<p>Antes de cada jogo há um slide \"Get ready\" para as crianças entenderem as regras. Leia com elas e depois clique em \"Ready? Let's play!\". Nos jogos com times, digite os nomes antes de começar.<\/p>\n\n<h2 id=\"s1\">⏱️ 0-5 min | This is NOT a test! (slides 1-2)<\/h2>\n<p>Cumprimente a turma em inglês e pergunte \"How are you today?\" para cada aluno. Deixe bem claro, em inglês simples e com um sorriso, que hoje é dia de brincar relembrando tudo: <b>sem nota, sem prova<\/b>. Isso tira a pressão e deixa as crianças mais soltas para falar.<\/p>\n<p>Para aquecer sem entregar o conteúdo dos jogos, pergunte rápido a 2 ou 3 alunos: <i>\"What time do you wake up?\" · \"What do you do on Saturdays?\"<\/i> Não corrija demais aqui.<\/p>\n\n<h2 id=\"s2\">⏱️ 5-13 min | Memory Lane (slides 3-4)<\/h2>\n<p>Jogo de recall rápido com cartas que misturam <b>todo o vocabulário do bloco<\/b>: rotina, refeições, dias da semana, advérbios de frequência, frequência semanal, aulas e objetos. Depois do \"Get ready\", toque na carta para revelar a resposta e use <b>Next<\/b> para avançar (ou <b>Shuffle<\/b> para embaralhar de novo).<\/p>\n<p><b>Como cada tipo de carta funciona:<\/b><\/p>\n<ul>\n<li><b>Emoji ou figura:<\/b> o aluno diz a palavra ou expressão em inglês (🪥 → <i>Brush my teeth<\/i>).<\/li>\n<li><b>Dias:<\/b> <i>Mon ➡️ ?<\/i> → Tuesday.<\/li>\n<li><b>Quadradinhos verdes (🟩):<\/b> cada quadrado verde é um dia da semana em que a pessoa faz a atividade. 7 verdes = <i>always<\/i>; 5 ou 6 = <i>usually<\/i>; 3 ou 4 = <i>often<\/i>; 2 = <i>sometimes<\/i>; 1 = <i>rarely<\/i>; nenhum = <i>never<\/i>. Se quiser, conte os quadrados em voz alta com a turma.<\/li>\n<li><b>Frequência semanal:<\/b> <i>2 × 📅<\/i> → twice a week · <i>3 × 📅<\/i> → three times a week · <i>1 × 📅<\/i> → once a week · <i>📅 ×7<\/i> → every day · <i>🏖️ Sat + Sun<\/i> → every weekend.<\/li>\n<\/ul>\n<div class=\"tip\"><b>Como conduzir:<\/b> um aluno por carta, em rodízio. Peça que ele diga a palavra <b>antes<\/b> de você revelar. Para cada carta, puxe uma frase curta e pessoal (<i>\"Do you have judo class?\" · \"Do you take a bath at night?\"<\/i>): é assim que o vocabulário vira comunicação.<\/div>\n\n<h2 id=\"s3\">⏱️ 13-23 min | Around the World Quiz Show (slides 5-6)<\/h2>\n<p>Tabuleiro estilo game show com 5 categorias e 3 níveis (10, 20 e 30 pontos). Divida a turma em 2 times, escolha um time por pergunta (alternando), leia a pergunta, deixe o time responder e <b>você<\/b> revela a resposta no botão do jogo e pontua.<\/p>\n<table><tr><th>Categoria<\/th><th>10 pts<\/th><th>20 pts<\/th><th>30 pts<\/th><\/tr>\n<tr><td>Routine &amp; Time<\/td><td>🛁 → Take a bath<\/td><td>I have breakfast <b>at<\/b> 7:30<\/td><td>Dizer 3 coisas da manhã (resposta livre)<\/td><\/tr>\n<tr><td>Days &amp; ON<\/td><td>Os 7 dias em ordem<\/td><td>I have soccer practice <b>on<\/b> Fridays<\/td><td>What do you do on Saturdays? (livre)<\/td><\/tr>\n<tr><td>How Often?<\/td><td>7 dias = <b>always<\/b><\/td><td>\"I watch always TV\" → <b>I always watch TV<\/b><\/td><td>How often do you walk the dog? / I walk the dog twice a week<\/td><\/tr>\n<tr><td>Classes &amp; Things<\/td><td>2 coisas para a natação (swimsuit, towel…)<\/td><td>She <b>has<\/b> ballet class twice a week<\/td><td>Frase com take + my (livre)<\/td><\/tr>\n<tr><td>Want &amp; Need<\/td><td>I <b>need<\/b> my jacket (está frio!)<\/td><td>She <b>doesn't<\/b> need an umbrella<\/td><td>1 frase com want e 1 com need + to + verbo (livre)<\/td><\/tr><\/table>\n<div class=\"tip\"><b>Dica:<\/b> nas perguntas de 30 pontos, aceite qualquer frase correta e completa. Se o aluno responder só com a palavra, peça a frase inteira (\"Can you say the whole sentence?\") antes de dar os pontos.<\/div>\n\n<h2 id=\"s4\">⏱️ 23-31 min | Guided Practice: Sentence Relay (slide 7)<\/h2>\n<p>Tabela pronta na tela com 8 cards (2 por aluno), com emoji, o verbo/expressão, um detalhe de tempo ou frequência e o tipo de frase. Você só aponta para o card e o aluno já sabe o que produzir: zero espaço para travar.<\/p>\n<ul>\n<li>⏰ wake up · at 7 · Affirmative → <i>I wake up at 7.<\/i><\/li>\n<li>📺 watch TV · on Mondays · Negative → <i>I don't watch TV on Mondays.<\/i><\/li>\n<li>🧹 clean my room · every weekend · Question → <i>Do you clean your room every weekend?<\/i> (o colega responde)<\/li>\n<li>🐕 walk the dog · always · Affirmative → <i>I always walk the dog.<\/i><\/li>\n<li>🎧 listen to music · usually · Negative → <i>I don't usually listen to music.<\/i><\/li>\n<li>🥋 judo class · twice a week · Question → <i>Do you have judo class twice a week?<\/i> (o colega responde)<\/li>\n<li>🎁 want · a new tablet · Affirmative → <i>I want a new tablet.<\/i><\/li>\n<li>🧥 need · a jacket · Negative → <i>I don't need a jacket.<\/i><\/li>\n<\/ul>\n<p><b>Para dar mais prática, sem nenhuma frase nova na tela:<\/b> depois da primeira volta, repita os cards trocando o sujeito (<i>she / he / they<\/i>) para treinar o -s e o does/doesn't. Nos cards de pergunta, o aluno pergunta e <b>um colega responde<\/b> de verdade (<i>Yes, I do. / No, I don't.<\/i>).<\/p>\n\n<h2 id=\"s5\">⏱️ 31-37 min | Change into Negatives (slide 8)<\/h2>\n<p>8 frases afirmativas na tela, 2 por aluno. Cada aluno transforma em negativa em voz alta. Cada frase tem um botão <b>👁 Answer<\/b>: clique nele para revelar só a resposta daquela frase (e em 🙈 Hide para esconder), conferindo uma por uma.<\/p>\n<ol class=\"small\"><li>I wake up at 7. → <i>I don't wake up at 7.<\/i><\/li><li>She brushes her teeth at 8. → <i>She doesn't brush her teeth at 8.<\/i><\/li><li>He watches TV on Sundays. → <i>He doesn't watch TV on Sundays.<\/i><\/li><li>They always walk the dog. → <i>They don't always walk the dog.<\/i><\/li><li>She has ballet class twice a week. → <i>She doesn't have ballet class twice a week.<\/i><\/li><li>He takes his gloves to Muay Thai class. → <i>He doesn't take his gloves to Muay Thai class.<\/i><\/li><li>We want a new tablet. → <i>We don't want a new tablet.<\/i><\/li><li>She needs an umbrella. → <i>She doesn't need an umbrella.<\/i><\/li><\/ol>\n<div class=\"tip\"><b>Atenção aos erros mais comuns:<\/b> \"She doesn't brushes\" e \"He doesn't watches\" (o -s some depois do doesn't); \"She doesn't has\". Mostre com a frase na tela: o <b>-s<\/b> fica no doesn't, não no verbo. Peça ao aluno que repita a frase corrigida.<\/div>\n\n<h2 id=\"s6\">⏱️ 37-43 min | Change into Interrogatives (slide 9)<\/h2>\n<p>Mais 8 frases, agora para transformar em pergunta (2 por aluno), com o mesmo botão <b>👁 Answer<\/b> em cada uma. Duas delas pedem <b>How often…?<\/b> (estão marcadas na tela).<\/p>\n<ol class=\"small\"><li>She wakes up at 7. → <i>Does she wake up at 7?<\/i><\/li><li>They have lunch at 12. → <i>Do they have lunch at 12?<\/i><\/li><li>He sometimes reads a book. (How often…?) → <i>How often does he read a book?<\/i><\/li><li>You have judo class once a week. → <i>Do you have judo class once a week?<\/i><\/li><li>He takes his phone to school. → <i>Does he take his phone to school?<\/i><\/li><li>They walk the dog three times a week. (How often…?) → <i>How often do they walk the dog?<\/i><\/li><li>She needs her towel. → <i>Does she need her towel?<\/i><\/li><li>You want to play basketball. → <i>Do you want to play basketball?<\/i><\/li><\/ol>\n<div class=\"tip\"><b>Atenção:<\/b> nas perguntas com How often, a palavra de frequência some (<i>sometimes<\/i> e <i>three times a week<\/i> não aparecem na pergunta). Nas outras, o verbo volta para a forma base: <i>Does she wake up<\/i>, não \"Does she wakes up\".<\/div>\n<p><b>Comunicativo:<\/b> depois de cada pergunta certa, peça que a faça de verdade a um colega, falando de si (<i>Do you have judo class once a week?<\/i>).<\/p>\n\n<h2 id=\"s7\">⏱️ 43-51 min | Interview Marathon (slides 10-11)<\/h2>\n<p>Produção livre e independente: os alunos se entrevistam, em duplas, cobrindo o máximo de tópicos possível, <b>sem pergunta pronta na tela<\/b>. Os 7 tópicos do jogo: <b>Time · Routine · Days · How often · Classes · My things · Want / Need<\/b>.<\/p>\n<p>Depois do \"Get ready\", digite os nomes das duplas, abra o cronômetro e deixe a dupla tocar em cada tópico quando perguntar sobre ele. Se completar os 7 tópicos, o jogo comemora.<\/p>\n<p><b>Perguntas que a turma pode usar (para você ajudar se travarem, não leia antes):<\/b><\/p>\n<ul><li><b>Time:<\/b> What time do you wake up? / What time do you go to bed?<\/li><li><b>Routine:<\/b> What do you do in the morning? / Do you brush your teeth at night?<\/li><li><b>Days:<\/b> What do you do on Saturdays?<\/li><li><b>How often:<\/b> How often do you watch TV? / How often do you read a book?<\/li><li><b>Classes:<\/b> Do you have swimming class? How often do you have it?<\/li><li><b>My things:<\/b> What do you take to school?<\/li><li><b>Want / Need:<\/b> What do you want for your birthday? / What do you need for soccer practice?<\/li><\/ul>\n<div class=\"tip\"><b>Dica:<\/b> as outras duplas ouvem e podem ajudar com o <i>Speaking help<\/i>: \"I wake up at…\", \"I always… / I never…\", \"I have … twice a week\", \"I take my … to …\", \"I want … / I need …\".<\/div>\n\n<h2 id=\"s8\">⏱️ 51-60 min | Self-Assessment Tracker (slides 12-13)<\/h2>\n<p>Esta é a <b>última atividade<\/b> da aula. Cada aluno diz como se sente em cada um dos 8 tópicos do bloco: Daily Routine &amp; Meals · Time: at… · Days of the Week: on… · Always, usually, never… · How often…? · Twice a week, every day… · Classes &amp; My Things · Want &amp; Need.<\/p>\n<p>Adicione o nome de cada aluno e, conforme eles falarem, arraste (ou toque) o emoji certo (😄 confiante · 😐 mais ou menos · 😟 preciso de ajuda) até a célula do tópico. No final, tire um <b>print da tela<\/b> para guardar a evolução da turma.<\/p>\n<div class=\"tip\"><b>Dica pedagógica:<\/b> a review é sobre confiança e comunicação, não avaliação formal. Pergunte \"Why?\" para os 😟 e peça um exemplo para os 😄 (\"Can you say a sentence with it?\"). O print mostra exatamente em quais tópicos cada aluno precisa de mais apoio e ajuda a planejar o próximo bloco.<\/div>\n<p>Como não há slide de encerramento, finalize em voz alta: parabenize a turma pelo progresso desde a Lesson 10 e despeça-se em inglês (\"Great job, everybody! See you next class!\").<\/p>\n";
+var GCSS='body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:18px 22px 60px;background:#fffdf5;color:#333;line-height:1.55;font-size:15px;max-width:820px}h1{font-size:21px;margin:0 0 6px}h2{scroll-margin-top:56px;font-size:18px;margin:28px 0 8px;padding:8px 12px;background:#FFD97D;border-radius:10px}.meta{color:#666}.toc{position:sticky;top:0;background:#fffdf5ee;padding:8px 0;border-bottom:1px solid #eee;font-size:13px}.toc a{color:#2a8fb8;text-decoration:none;font-weight:bold}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid #ddd;padding:6px 9px;text-align:left}th{background:#A8E6CF}.tip{background:#eef9ff;border-left:4px solid #5BC4E8;padding:8px 12px;border-radius:6px}code{background:#eee;padding:1px 5px;border-radius:4px}ol.small{font-size:13.5px}li{margin:4px 0}@media print{.toc{display:none}}';
+function guideDoc(){ return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Teachers Guide · Review 2</title><style>'+GCSS+'</style></head><body>'+GUIDE+'</body></html>'; }
+document.getElementById('noteBtn').addEventListener('click',function(){
+  if(nw&&!nw.closed){ window.focus(); return; }
+  var left=Math.max(0,(screen.availWidth||screen.width)-500);
+  try{ nw=window.open('','guiaProfessora','width=480,height=720,left='+left+',top=40,resizable=yes,scrollbars=yes'); }catch(e){ nw=null; }
+  if(!nw){ alert('Permita pop-ups neste site para abrir o Teachers Guide em outra janela.'); return; }
+  try{ nw.document.write(guideDoc()); nw.document.close(); }catch(e){}
+  window.focus(); });
+document.getElementById('fsBtn').addEventListener('click',function(){ var e=document.documentElement; if(document.fullscreenElement){ document.exitFullscreen(); } else if(e.requestFullscreen){ e.requestFullscreen(); } });
+document.addEventListener('keydown',function(e){ if(/INPUT|TEXTAREA/.test((e.target.tagName||''))) return; if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1); if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1); });
+var h=parseInt((location.hash||'').replace('#s',''),10); go(h>0&&h<=slides.length?h-1:0);
+
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
+</script>
+</body></html>
