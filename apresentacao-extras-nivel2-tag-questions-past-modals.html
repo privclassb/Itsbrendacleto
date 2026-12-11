@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag questions & past modals · Level 2 · Inglês para a Vida Real</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#3C8580;
+  --ink:#24213A; --ink2:#6A6680; --line:#E9E5EF;
+  --plum:#56468A; --plum2:#7A6BAE; --plum-s:#F0EDF7;
+  --rose:#B9707A; --rose-s:#F7ECEC;
+  --teal:#3C8580; --teal-s:#E7F1EF;
+  --gold:#C99A3E; --gold-s:#FAF2E1;
+  --bg:#FAF8F5; --card:#FFFFFF;
+  --shadow:0 1px 2px rgba(36,33,58,.04),0 8px 24px rgba(36,33,58,.06);
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;font-size:clamp(15px,1.4vw,19px);line-height:1.5}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;margin:0;line-height:1.1;letter-spacing:-.015em}
+.i{display:block;flex:none}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.35;z-index:0;pointer-events:none}
+.b1{width:44vw;height:44vw;background:#E4DEF2;top:-18vw;right:-14vw}
+.b2{width:36vw;height:36vw;background:#F2E1E1;bottom:-18vw;left:-14vw}
+
+.top{position:fixed;top:0;left:0;right:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:5;background:rgba(250,248,245,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tag{font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--plum);white-space:nowrap}
+.tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rose);margin-right:10px;vertical-align:1px}
+.ctl{display:flex;align-items:center;gap:8px}
+.cnt{font-weight:600;color:var(--ink2);font-size:13px;min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+.ctl button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;background:#fff;color:var(--ink)}
+@media (max-width:640px){.bot .dots{gap:4px;flex-wrap:nowrap;overflow:hidden;padding:0 6px}.bot .dots i{flex:none;width:5px;height:5px}.bot .dots i.on{width:14px}.bot .nav{padding:8px 12px;white-space:nowrap}}
+@media (max-width:640px){.top{padding:0 12px}.tag{font-size:10px;letter-spacing:.12em;overflow:hidden;text-overflow:ellipsis;min-width:0}.tag::before{display:none}.ctl{gap:6px}.ctl button{font-size:12px;padding:6px 8px;white-space:nowrap}.cnt{min-width:auto}#fsBtn{display:none}.bot{padding:0 12px}}
+.ctl button:hover{border-color:var(--plum2);color:var(--plum)}
+.bot{position:fixed;bottom:0;left:0;right:0;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:5;background:rgba(250,248,245,.86);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.nav{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--plum);border-radius:10px;padding:9px 18px;cursor:pointer;background:var(--plum);color:#fff}
+#prev{background:#fff;color:var(--plum)}
+.nav:disabled{opacity:.3;cursor:default}
+.dots{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;padding:0 10px}
+.dots i{width:7px;height:7px;border-radius:7px;background:#D8D3E3;cursor:pointer;transition:.25s}
+.dots i.on{width:22px;background:var(--plum)}
+
+.stage{position:fixed;top:58px;bottom:62px;left:0;right:0;z-index:1}
+.slide{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:clamp(16px,2.8vw,40px) clamp(20px,5.5vw,84px);overflow:auto}
+.slide.on{display:flex;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wrap{width:100%;max-width:1160px;margin:auto}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4.5vw,64px);align-items:center}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:14px}
+.eyebrow b{font-family:'Fraunces',serif;font-size:15px;letter-spacing:0;color:var(--plum);font-weight:600}
+.eyebrow::after{content:"";flex:0 0 48px;height:1px;background:currentColor;opacity:.5}
+.title{font-size:clamp(32px,4.6vw,58px)}
+.title em{font-style:italic;color:var(--plum)}
+.lead{font-size:clamp(16px,1.7vw,21px);color:var(--ink2);margin:14px 0 0;max-width:620px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(14px,2vw,24px);box-shadow:var(--shadow)}
+
+.say{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);cursor:pointer;background:#fff;color:var(--plum);display:inline-flex;align-items:center;justify-content:center;padding:0;transition:.15s}
+.say:hover{background:var(--plum);border-color:var(--plum);color:#fff}
+.say.playing{background:var(--plum);border-color:var(--plum);color:#fff;animation:pulse .9s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(86,70,138,.15)}}
+.say.lt{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
+.btn{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--plum);border-radius:10px;padding:9px 16px;cursor:pointer;background:#fff;color:var(--plum);display:inline-flex;align-items:center;gap:8px}
+.btn:hover,.btn.playing{background:var(--plum);color:#fff}
+.btn.solid{background:var(--plum);color:#fff}
+
+/* capa */
+.cover-num{font-family:'Fraunces',serif;font-size:clamp(90px,14vw,190px);line-height:.8;color:var(--plum-s);font-weight:600;-webkit-text-stroke:1.5px var(--plum2);color:transparent}
+.cover .title{font-size:clamp(44px,6.6vw,86px)}
+.cover .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--ink2);font-size:.9em}
+.cover .meta span{display:flex;align-items:center;gap:8px}
+.cover .meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
+svg.ill{width:100%;height:auto;max-height:60vh;display:block}
+
+/* greetings do dia */
+.day{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.5vw,18px);margin-top:26px}
+@media (max-width:820px){.day{grid-template-columns:repeat(2,1fr)}}
+.tod{border-radius:var(--r);padding:20px 18px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;min-height:200px}
+.tod .i{color:var(--c)}
+.tod .when{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-top:auto;padding-top:14px}
+.tod .en{font-family:'Fraunces',serif;font-size:clamp(20px,2.1vw,27px);display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.tod .pt{color:var(--ink2);font-size:.92em}
+.tod.dark{background:var(--ink);color:#fff;border-color:var(--ink)} .tod.dark .pt{color:#BDB8D0}
+.tod.dark .say{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+.note{margin-top:18px;display:flex;align-items:flex-start;gap:12px;color:var(--ink2);background:var(--gold-s);border-radius:12px;padding:12px 16px;max-width:760px}
+.note .i{color:var(--gold);margin-top:2px}
+.note b{color:var(--ink)}
+
+/* listas de vocabulário */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin-top:26px}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+.colh{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.14em;font-size:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.colh .i{color:var(--rose)}
+.vlist{display:grid;gap:10px}
+.vrow{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 18px}
+.vrow .tx{flex:1}
+.vrow .en{font-weight:600;font-size:clamp(16px,1.7vw,20px)}
+.vrow .pt{color:var(--ink2);font-size:.88em}
+.badge{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--rose-s);color:var(--rose);vertical-align:2px}
+
+/* diálogo */
+.dialog{margin-top:16px;display:grid;gap:10px}
+.bub{max-width:80%;padding:12px 16px;border-radius:16px;font-family:'Fraunces',serif;font-size:clamp(17px,1.8vw,22px)}
+.bub small{display:block;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+.bub.a{background:var(--plum);color:#fff;border-bottom-left-radius:4px}
+.bub.b{background:#fff;border:1px solid var(--line);justify-self:end;border-bottom-right-radius:4px}
+
+/* name */
+.qline{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.qbig{font-family:'Fraunces',serif;font-size:clamp(30px,4.2vw,54px);font-weight:500}
+.qbig em{color:var(--plum)}
+.qpt{color:var(--ink2);font-size:.95em;margin-top:6px}
+.contr{display:grid;gap:12px;margin-top:28px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px 16px;align-items:center}
+@media (max-width:820px){.pair{grid-template-columns:1fr;gap:6px}.pair .eq{font-size:20px;line-height:1}.contr{gap:20px}}
+.sent{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-family:'Fraunces',serif;font-size:clamp(20px,2.2vw,28px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sent .lbl{display:block;font-family:'DM Sans',sans-serif;margin-bottom:2px}
+.sent .k{color:var(--plum);font-style:italic} .sent .k2{color:var(--rose);font-style:italic}
+.eq{font-family:'Fraunces',serif;font-size:26px;color:var(--ink2);text-align:center}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+
+/* exercício 1.5 */
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.audio-tag{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.steps3{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:var(--ink2);font-size:.88em}
+.steps3 span b{font-family:'Fraunces',serif;color:var(--plum);margin-right:4px}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,16px);margin-top:22px}
+@media (max-width:820px){.people{grid-template-columns:repeat(2,1fr)}}
+.person{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;align-items:center;gap:14px;position:relative}
+.person > svg{width:clamp(56px,6vw,76px);height:auto;flex:none}
+.person .lt{font-family:'Fraunces',serif;font-weight:600;color:var(--ink2);font-size:14px;position:absolute;top:10px;left:14px}
+.person .nm{flex:1;font-family:'Fraunces',serif;font-size:clamp(19px,2vw,25px);display:flex;align-items:center;gap:10px}
+.person .box{width:38px;height:38px;border-radius:10px;border:1.5px dashed #CFC8DD;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#fff;flex:none}
+.person .box b{display:none}
+:is(.shown .person,.person.shown) .box{border:0;background:var(--teal)} :is(.shown .person,.person.shown) .box b{display:inline}
+
+/* alfabeto */
+.abc{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(6px,.9vw,10px);margin-top:24px}
+@media (max-width:820px){.abc{grid-template-columns:repeat(6,1fr)}}
+.ltb{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3vw,40px);border:1px solid var(--line);border-radius:12px;padding:14px 0;cursor:pointer;color:var(--ink);background:#fff;transition:.15s}
+.ltb:hover,.ltb.playing{background:var(--plum);border-color:var(--plum);color:#fff}
+.ltb.v{color:var(--rose)} .ltb.v:hover,.ltb.v.playing{color:#fff}
+.legend{display:flex;gap:18px;margin-top:14px;color:var(--ink2);font-size:.85em}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* grupos de som */
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,16px);margin-top:24px}
+@media (max-width:820px){.groups{grid-template-columns:repeat(2,1fr)}}
+.grp{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden}
+.grp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.grp .snd{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:baseline;justify-content:space-between}
+.grp .snd b{font-family:'Fraunces',serif;font-size:22px;letter-spacing:0;text-transform:none;color:var(--c);font-weight:600}
+.grp .ls{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.grp .ls button{font-family:'Fraunces',serif;font-size:clamp(18px,1.9vw,24px);width:clamp(38px,3.4vw,46px);height:clamp(38px,3.4vw,46px);border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;color:var(--ink)}
+.grp .ls button:hover,.grp .ls button.playing{background:var(--c);border-color:var(--c);color:#fff}
+.grp.tip{background:var(--gold-s);border-color:transparent}
+.grp.tip p{margin:8px 0 0;font-size:.9em;color:var(--ink)}
+
+/* nome completo */
+.namecard{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-top:24px}
+.namecard .hd{background:var(--plum);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.namecard .hd small{font-size:11px;font-weight:700;letter-spacing:.2em;opacity:.8}
+.namecard .hd b{font-family:'Fraunces',serif;font-weight:500;font-size:24px;font-style:italic}
+.parts{display:grid;grid-template-columns:repeat(3,1fr)}
+.part{padding:16px 14px;border-right:1px solid var(--line)}
+.part:last-child{border-right:0}
+.part .w{font-family:'Fraunces',serif;font-size:clamp(22px,2.5vw,32px)}
+.part .lb{font-weight:600;display:flex;align-items:center;gap:8px;margin-top:8px}
+.part .lp{color:var(--ink2);font-size:.82em}
+.part .lb .say{width:28px;height:28px}
+.full{border-top:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;background:var(--bg)}
+.full span small{font-weight:400;color:var(--ink2)}
+.spell{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.spell button{font-family:'Fraunces',serif;font-size:22px;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--plum);cursor:pointer}
+.spell button.playing,.spell button:hover{background:var(--plum);color:#fff;border-color:var(--plum)}
+.spell .gap{width:14px}
+.mini{font-family:'Fraunces',serif;font-size:clamp(18px,1.9vw,23px)}
+.mini.q{color:var(--ink2);font-style:italic}
+
+/* 1.9 */
+.example{display:inline-flex;align-items:center;gap:12px;margin-top:10px;color:var(--ink2)}
+.example b{font-family:'Fraunces',serif;color:var(--ink);letter-spacing:.06em;font-weight:500;font-size:1.1em}
+.blanks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;margin-top:24px}
+@media (max-width:820px){.blanks{grid-template-columns:repeat(2,1fr)}}
+.blank{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;min-height:60px}
+.blank .num{flex:none;font-family:'Fraunces',serif;color:var(--rose);font-weight:600;width:22px}
+.blank .line{flex:1;border-bottom:1.5px dashed #D6D0E2;height:22px}
+.blank .an{display:none;flex:1;font-family:'Fraunces',serif;font-size:clamp(18px,2vw,23px)}
+.blank .say{display:none}
+:is(.shown .blank,.blank.shown) .line{display:none}:is(.shown .blank,.blank.shown) .an{display:block}:is(.shown .blank,.blank.shown) .say{display:inline-flex}
+
+@media (max-width:600px){.people{grid-template-columns:1fr}.cover-num{display:none}.namecard .hd{flex-direction:column;align-items:flex-start;gap:2px}.part{padding:12px 10px}.blanks{grid-template-columns:1fr 1fr}}
+/* resumo */
+.recap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+@media (max-width:820px){.recap{grid-template-columns:1fr}}
+.recap .card{display:flex;flex-direction:column;gap:10px}
+.recap .card .i{color:var(--plum)}
+.recap .card b{font-family:'Fraunces',serif;font-weight:500;font-size:22px}
+.recap .card span{color:var(--ink2);font-size:.9em}
+.next-up{margin-top:26px;display:inline-flex;gap:10px;align-items:center;color:var(--ink2);font-size:.95em}
+.next-up b{color:var(--ink)}
+.next-up .i{color:var(--rose)}
+
+/* ===== Level 2 · Tag questions & past modals ===== */
+.wq{display:grid;gap:12px;margin-top:22px;max-width:860px}
+.wq div{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;font-family:'Fraunces',serif;font-size:clamp(18px,2.1vw,26px);box-shadow:var(--shadow)}
+.wq div>.i{color:var(--plum)} .wq div span{flex:1}
+.part{font:700 12px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:6px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+@media (max-width:820px){.two2{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.box h4{margin:0;font-family:'Fraunces',serif;font-weight:500;font-size:clamp(20px,2.3vw,28px);color:var(--c)}
+.box .sub{margin:0;color:var(--ink2);font-size:14px}
+.exr{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:7px}
+.exr>div{flex:1}
+.exr .en{display:block;font-family:'Fraunces',serif;font-size:clamp(16px,1.75vw,21px)}
+.exr .pt{display:block;font-size:13.5px;color:var(--ink2)}
+.exr b{color:var(--rose)}
+.fm{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fm span{font-size:13px;font-weight:600;padding:5px 11px;border-radius:10px;background:#F6F3FA}
+.fm span.k{background:var(--c);color:#fff}
+.fm i{font-style:normal;color:var(--ink2)}
+.into{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.into span{font-size:14px;padding:7px 14px;border-radius:12px;background:#F0EDF7}
+.into b{color:var(--plum)}
+.tbl{display:grid;grid-template-columns:150px 1fr 1fr;gap:6px;margin-top:12px}
+@media (max-width:820px){.tbl{grid-template-columns:1fr}}
+.tbl .h{font:700 12px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding:2px 6px}
+.tbl .k{display:flex;align-items:center;font-weight:700;color:var(--plum);background:#F0EDF7;border-radius:12px;padding:6px 12px;font-size:14px}
+.tbl .c{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-family:'Fraunces',serif;font-size:clamp(15px,1.6vw,19px)}
+.tbl .c span{flex:1} .tbl .c b{color:var(--rose)}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:14px}
+@media (max-width:820px){.sp{grid-template-columns:1fr}}
+.sp .c{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.sp .c .l{flex:none;width:118px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.sp .c span.s{flex:1;font-family:'Fraunces',serif;font-size:clamp(16px,1.7vw,21px)}
+.sp .c b{color:var(--rose)}
+.gaps{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:10px}
+@media (max-width:820px){.gaps{grid-template-columns:1fr}}
+.gaps .blank{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-family:'Fraunces',serif;font-size:clamp(15px,1.55vw,19px)}
+.slide .gaps .blank{min-height:0!important}
+.gaps .blank b{color:var(--rose);width:22px}
+.w{display:inline-block;min-width:96px;border-bottom:1.5px dashed #D6D0E2;color:transparent;font-style:italic;font-weight:600;text-align:center}
+.blank.shown .w,.tq.shown .w{color:var(--teal);border-bottom-color:transparent}
+.op{font-family:'DM Sans',sans-serif;font-size:12.5px;color:var(--ink2);background:#F6F3FA;border-radius:999px;padding:1px 10px}
+.fix{display:grid;gap:7px;margin-top:10px;max-width:900px}
+.fix .blank{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-family:'Fraunces',serif;font-size:clamp(16px,1.75vw,21px)}
+.slide .fix .blank{min-height:0!important}
+.fix .blank b{color:var(--rose);width:22px}
+.fix s{color:var(--rose);text-decoration-thickness:1.5px}
+.fix .w{min-width:150px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media (max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+.cards .tq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:112px;text-align:center}
+.cards .tq .t{font-family:'Fraunces',serif;font-size:clamp(16px,1.75vw,21px)}
+.cards .tq .a{color:transparent;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(13px,1.3vw,16px);border-top:1.5px dashed #D6D0E2;padding-top:6px}
+.cards .tq.shown .a{color:var(--teal);border-top-style:solid}
+.md{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+@media (max-width:900px){.md{grid-template-columns:1fr 1fr}}
+.md .box{padding:10px 14px;gap:4px}
+.md .box h4{font-size:clamp(18px,2vw,24px)}
+.md .box .sub{font-size:13px}
+.md .exr .en{font-size:clamp(14.5px,1.5vw,18px)}
+.scale{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media (max-width:820px){.scale{grid-template-columns:1fr}}
+.sc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 16px;border-left:6px solid var(--c)}
+.sc .pc{font-family:'Fraunces',serif;font-size:clamp(28px,3.4vw,42px);color:var(--c)}
+.sc .m{font-weight:700;font-size:15px;margin:2px 0 4px}
+.sc .d{font-size:13.5px;color:var(--ink2)}
+.situ{margin-top:14px;background:#F0EDF7;border-radius:16px;padding:12px 16px;font-family:'Fraunces',serif;font-size:clamp(17px,1.9vw,23px)}
+.situ b{color:var(--plum)}
+.vg2{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:12px;max-width:760px;grid-auto-flow:column;grid-template-rows:repeat(5,auto)}
+.pp{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px 8px 5px 14px}
+.pp span{flex:1;font-family:'Fraunces',serif;font-size:clamp(16px,1.7vw,20px)}
+.pp i{font-style:normal;color:var(--ink2);margin:0 6px}
+.pp b{color:var(--teal)}
+.sit{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media (max-width:900px){.sit{grid-template-columns:1fr 1fr}}
+.sit .tq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.sit .tq .t{font-family:'Fraunces',serif;font-size:clamp(15.5px,1.65vw,20px)}
+.sit .tq .t b{color:var(--rose);margin-right:4px}
+.sit .tq .a{color:transparent;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(13px,1.3vw,16px);border-top:1.5px dashed #D6D0E2;padding-top:6px;margin-top:auto}
+.sit .tq.shown .a{color:var(--teal);border-top-style:solid}
+.hint{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.hint span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--plum)}
+.tk{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:16px}
+@media (max-width:820px){.tk{grid-template-columns:1fr}}
+.tk div{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-family:'Fraunces',serif;font-size:clamp(15.5px,1.65vw,20px)}
+.tk b{color:var(--rose)} .tk span{flex:1}
+.gaps.m3 .blank{font-size:clamp(14px,1.4vw,17.5px);padding:5px 10px;gap:4px 8px}
+.gaps.m3 .blank>span:nth-child(2){flex:1 1 70%}
+@media (max-height:800px){.gaps,.fix{gap:5px 14px;margin-top:6px}.gaps .blank,.fix .blank{padding:4px 10px}.fix .blank{font-size:clamp(15px,1.55vw,19px)}.slide .hrow .title{margin-bottom:0}}
+.ri{cursor:pointer;transition:border-color .15s}.ri:hover{border-color:var(--plum2)}.akn{font-weight:500;opacity:.7;margin-left:4px}
+body.presenting .top,body.presenting .bot{display:none}
+body.presenting .stage{top:0;bottom:0}
+:fullscreen .top,:fullscreen .bot{display:none}
+:fullscreen .stage{top:0;bottom:0}
+.exit-presenting{display:none;position:fixed;top:10px;right:10px;z-index:50;border:0;border-radius:999px;width:34px;height:34px;background:rgba(0,0,0,.45);color:#fff;font-size:16px;line-height:1;cursor:pointer;align-items:center;justify-content:center}
+body.presenting .exit-presenting{display:flex}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="top">
+  <span class="tag">LEVEL 2 · EXTRA PRACTICE</span>
+  <div class="ctl">
+    <span class="cnt" id="cnt"></span>
+    <button id="noteBtn">📝 Teacher's Guide</button>
+    <button id="fsBtn">⛶ Fullscreen</button>
+  </div>
+</div>
+
+<button class="exit-presenting" id="exitPresentBtn" title="Sair da apresentação (Esc)">✕</button>
+<div class="stage" id="stage">
+
+<section class="slide">
+  <div class="wrap two cover">
+    <div>
+      <div class="eyebrow">Level 2 &middot; Extra practice</div>
+      <h1 class="title">Tag questions <em>&amp; past modals</em></h1>
+      <p class="lead">Confirmar informações, fazer deduções e falar de arrependimentos.</p>
+      <div class="meta"><span>Tag questions</span><span>Should have</span><span>Must have</span><span>Might have</span></div>
+    </div>
+    <div style="position:relative">
+      <svg class="ill" viewBox="0 0 420 330" aria-hidden="true" style="position:relative">
+        <circle cx="225" cy="170" r="125" fill="#F0EDF7"/>
+        <path d="M120 100h150a16 16 0 0 1 16 16v56a16 16 0 0 1-16 16h-96l-30 24v-24h-24a16 16 0 0 1-16-16v-56a16 16 0 0 1 16-16z" fill="#56468A"/>
+        <text x="195" y="158" text-anchor="middle" font-family="Fraunces, serif" font-size="30" fill="#FAF2E1">..., right?</text>
+        <circle cx="300" cy="230" r="48" fill="#fff" stroke="#B9707A" stroke-width="6"/>
+        <path d="M300 230v-26M300 230l-18 12" stroke="#B9707A" stroke-width="6" stroke-linecap="round"/>
+        <path d="M244 230a56 56 0 0 1 16-40" stroke="#3C8580" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M252 186l8 4-2 9" stroke="#3C8580" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="104" cy="96" r="9" fill="#C99A3E"/><circle cx="110" cy="250" r="7" fill="#7A6BAE"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow">Warm-up</div>
+    <h2 class="title">Let&#x27;s <em>talk</em></h2>
+    <div class="wq"><div><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg><span>You had a good week, didn’t you? Tell me about it.</span><button class="say " data-say="You had a good week, didn’t you? Tell me about it." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg><span>Is there anything you should have done this week but didn’t?</span><button class="say " data-say="Is there anything you should have done this week but didn’t?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg><span>What do you think happened to the last thing you lost?</span><button class="say " data-say="What do you think happened to the last thing you lost?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="part">Part 1 &middot; Tag questions</div>
+    <h2 class="title" style="font-size:clamp(26px,3vw,40px)">What is a <em>tag question?</em></h2>
+    <div class="two2">
+      <div class="box" style="--c:#56468A"><h4>affirmative &rarr; negative tag</h4>
+        <div class="fm"><span>She is tired</span><i>,</i><span class="k">isn&#x27;t she?</span></div>
+        <div class="exr"><div><span class="en">It’s a beautiful day, <b>isn’t it?</b></span><span class="pt">Está um dia lindo, né?</span></div><button class="say " data-say="It’s a beautiful day, isn’t it?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="exr"><div><span class="en">You speak Spanish, <b>don’t you?</b></span><span class="pt">Você fala espanhol, não fala?</span></div><button class="say " data-say="You speak Spanish, don’t you?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div>
+      </div>
+      <div class="box" style="--c:#B9707A"><h4>negative &rarr; affirmative tag</h4>
+        <div class="fm"><span>She isn&#x27;t tired</span><i>,</i><span class="k">is she?</span></div>
+        <div class="exr"><div><span class="en">You don’t eat meat, <b>do you?</b></span><span class="pt">Você não come carne, come?</span></div><button class="say " data-say="You don’t eat meat, do you?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="exr"><div><span class="en">They weren’t at home, <b>were they?</b></span><span class="pt">Eles não estavam em casa, estavam?</span></div><button class="say " data-say="They weren’t at home, were they?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div>
+      </div>
+    </div>
+    <div class="into"><span><b>&searr; falling</b> &nbsp;I&#x27;m sure, I just want you to confirm.</span><span><b>&nearr; rising</b> &nbsp;I&#x27;m not sure, it&#x27;s a real question.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="part">Part 1 &middot; Tag questions</div>
+    <h2 class="title" style="font-size:clamp(26px,3vw,38px)">Use the <em>same auxiliary</em></h2>
+    <div class="tbl"><div class="h"></div><div class="h">affirmative</div><div class="h">negative</div><div class="k">Verb to be</div><div class="c"><span>She <b>is</b> tired, <b>isn’t she?</b></span><button class="say " data-say="She is tired, isn’t she?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="c"><span>They <b>weren’t</b> home, <b>were they?</b></span><button class="say " data-say="They weren’t home, were they?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="k">Present simple</div><div class="c"><span>You <b>work</b> from home, <b>don’t you?</b></span><button class="say " data-say="You work from home, don’t you?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="c"><span>He <b>doesn’t</b> drink, <b>does he?</b></span><button class="say " data-say="He doesn’t drink, does he?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="k">Past simple</div><div class="c"><span>You <b>saw</b> the movie, <b>didn’t you?</b></span><button class="say " data-say="You saw the movie, didn’t you?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="c"><span>She <b>didn’t</b> call, <b>did she?</b></span><button class="say " data-say="She didn’t call, did she?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="k">Present perfect</div><div class="c"><span>You<b>’ve</b> been to London, <b>haven’t you?</b></span><button class="say " data-say="You’ve been to London, haven’t you?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="c"><span>They <b>haven’t</b> finished, <b>have they?</b></span><button class="say " data-say="They haven’t finished, have they?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="k">Modals</div><div class="c"><span>We <b>can</b> park here, <b>can’t we?</b></span><button class="say " data-say="We can park here, can’t we?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="c"><span>You <b>won’t</b> tell anyone, <b>will you?</b></span><button class="say " data-say="You won’t tell anyone, will you?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="part">Part 1 &middot; Tag questions</div>
+    <h2 class="title" style="font-size:clamp(26px,3vw,38px)">Special <em>cases</em></h2>
+    <div class="sp"><div class="c"><span class="l">I am</span><span class="s">I’m late, <b>aren’t I?</b></span><button class="say " data-say="I’m late, aren’t I?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="c"><span class="l">Let’s…</span><span class="s">Let’s order a pizza, <b>shall we?</b></span><button class="say " data-say="Let’s order a pizza, shall we?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="c"><span class="l">Imperative</span><span class="s">Close the door, <b>will you?</b></span><button class="say " data-say="Close the door, will you?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="c"><span class="l">Nobody / never</span><span class="s">Nobody called, <b>did they?</b></span><button class="say " data-say="Nobody called, did they?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="c"><span class="l">There is / are</span><span class="s">There’s a pharmacy near here, <b>isn’t there?</b></span><button class="say " data-say="There’s a pharmacy near here, isn’t there?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="c"><span class="l">Everybody</span><span class="s">Everybody loved the show, <b>didn’t they?</b></span><button class="say " data-say="Everybody loved the show, didn’t they?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="part">Exercise 1</div>
+      <h2 class="title" style="font-size:clamp(24px,2.8vw,36px)">Complete <em>the tag</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Answer key</button>
+    </div>
+    <div class="gaps" style="grid-auto-flow:column;grid-template-rows:repeat(6,auto)"><div class="blank" data-ord="1"><b>1</b><span>You’re from São Paulo,</span><span class="w">aren’t you?</span></div><div class="blank" data-ord="2"><b>2</b><span>She speaks French,</span><span class="w">doesn’t she?</span></div><div class="blank" data-ord="3"><b>3</b><span>They didn’t come to the party,</span><span class="w">did they?</span></div><div class="blank" data-ord="4"><b>4</b><span>He can swim,</span><span class="w">can’t he?</span></div><div class="blank" data-ord="5"><b>5</b><span>We’ve met before,</span><span class="w">haven’t we?</span></div><div class="blank" data-ord="6"><b>6</b><span>It wasn’t expensive,</span><span class="w">was it?</span></div><div class="blank" data-ord="7"><b>7</b><span>You’ll help me,</span><span class="w">won’t you?</span></div><div class="blank" data-ord="8"><b>8</b><span>Your parents live in Rio,</span><span class="w">don’t they?</span></div><div class="blank" data-ord="9"><b>9</b><span>I’m right,</span><span class="w">aren’t I?</span></div><div class="blank" data-ord="10"><b>10</b><span>Let’s go to the beach,</span><span class="w">shall we?</span></div><div class="blank" data-ord="11"><b>11</b><span>Nobody saw the accident,</span><span class="w">did they?</span></div><div class="blank" data-ord="12"><b>12</b><span>There isn’t any milk,</span><span class="w">is there?</span></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="part">Exercise 2</div>
+      <h2 class="title" style="font-size:clamp(24px,2.8vw,36px)">Fix <em>the mistake</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Answer key</button>
+    </div>
+    <div class="fix"><div class="blank" data-ord="1"><b>1</b><span>She works here, <s>isn’t she?</s></span><span class="w">She works here, doesn’t she?</span></div><div class="blank" data-ord="2"><b>2</b><span>You went to the gym yesterday, <s>don’t you?</s></span><span class="w">You went to the gym yesterday, didn’t you?</span></div><div class="blank" data-ord="3"><b>3</b><span>They have finished, <s>didn’t they?</s></span><span class="w">They have finished, haven’t they?</span></div><div class="blank" data-ord="4"><b>4</b><span>I am late, <s>am not I?</s></span><span class="w">I am late, aren’t I?</span></div><div class="blank" data-ord="5"><b>5</b><span>He never calls you, <s>doesn’t he?</s></span><span class="w">He never calls you, does he?</span></div><div class="blank" data-ord="6"><b>6</b><span>You can’t drive, <s>can’t you?</s></span><span class="w">You can’t drive, can you?</span></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="part">Speaking</div>
+      <h2 class="title" style="font-size:clamp(24px,2.8vw,36px)">I think I know <em>you&hellip;</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Example</button>
+    </div>
+    <div class="cards"><div class="tq" data-ord="1"><span class="t">live / near here</span><span class="a">You live near here, don’t you?</span></div><div class="tq" data-ord="2"><span class="t">not / like / horror movies</span><span class="a">You don’t like horror movies, do you?</span></div><div class="tq" data-ord="3"><span class="t">be / a morning person</span><span class="a">You’re a morning person, aren’t you?</span></div><div class="tq" data-ord="4"><span class="t">travel / last year</span><span class="a">You traveled last year, didn’t you?</span></div><div class="tq" data-ord="5"><span class="t">can / cook well</span><span class="a">You can cook well, can’t you?</span></div><div class="tq" data-ord="6"><span class="t">never / be / to Argentina</span><span class="a">You’ve never been to Argentina, have you?</span></div><div class="tq" data-ord="7"><span class="t">have / brothers or sisters</span><span class="a">You have brothers or sisters, don’t you?</span></div><div class="tq" data-ord="8"><span class="t">not / watch / TV last night</span><span class="a">You didn’t watch TV last night, did you?</span></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="part">Part 2 &middot; Past modals</div>
+    <h2 class="title" style="font-size:clamp(24px,2.8vw,34px)">Modal + have + <em>past participle</em></h2>
+    <div class="md"><div class="box" style="--c:#56468A"><h4>should have</h4><p class="sub">deveria ter · conselho / arrependimento</p><div class="exr"><div><span class="en">I <b>should have studied</b> more.</span><span class="pt">Eu deveria ter estudado mais.</span></div><button class="say " data-say="I should have studied more." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div><div class="box" style="--c:#8C5E86"><h4>shouldn’t have</h4><p class="sub">não deveria ter</p><div class="exr"><div><span class="en">You <b>shouldn’t have eaten</b> so much.</span><span class="pt">Você não deveria ter comido tanto.</span></div><button class="say " data-say="You shouldn’t have eaten so much." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div><div class="box" style="--c:#3C8580"><h4>could have</h4><p class="sub">poderia ter · algo possível que não aconteceu</p><div class="exr"><div><span class="en">We <b>could have taken</b> a taxi.</span><span class="pt">Nós poderíamos ter pegado um táxi.</span></div><button class="say " data-say="We could have taken a taxi." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div><div class="box" style="--c:#B9707A"><h4>must have</h4><p class="sub">deve ter · dedução, quase certeza</p><div class="exr"><div><span class="en">She <b>must have forgotten</b> the meeting.</span><span class="pt">Ela deve ter esquecido a reunião.</span></div><button class="say " data-say="She must have forgotten the meeting." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div><div class="box" style="--c:#C99A3E"><h4>might / may have</h4><p class="sub">pode ser que tenha · possibilidade</p><div class="exr"><div><span class="en">He <b>might have missed</b> the bus.</span><span class="pt">Pode ser que ele tenha perdido o ônibus.</span></div><button class="say " data-say="He might have missed the bus." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div><div class="box" style="--c:#7A6BAE"><h4>can’t / couldn’t have</h4><p class="sub">não pode ter · impossível</p><div class="exr"><div><span class="en">They <b>can’t have arrived</b> already.</span><span class="pt">Eles não podem ter chegado já.</span></div><button class="say " data-say="They can’t have arrived already." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="part">Part 2 &middot; Past modals</div>
+    <h2 class="title" style="font-size:clamp(26px,3vw,38px)">Past <em>participles</em></h2>
+    <div class="vg2"><div class="pp"><span>go<i>&rarr;</i><b>gone</b></span><button class="say " data-say="go, gone" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="pp"><span>eat<i>&rarr;</i><b>eaten</b></span><button class="say " data-say="eat, eaten" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="pp"><span>see<i>&rarr;</i><b>seen</b></span><button class="say " data-say="see, seen" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="pp"><span>forget<i>&rarr;</i><b>forgotten</b></span><button class="say " data-say="forget, forgotten" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="pp"><span>take<i>&rarr;</i><b>taken</b></span><button class="say " data-say="take, taken" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="pp"><span>leave<i>&rarr;</i><b>left</b></span><button class="say " data-say="leave, left" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="pp"><span>buy<i>&rarr;</i><b>bought</b></span><button class="say " data-say="buy, bought" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="pp"><span>tell<i>&rarr;</i><b>told</b></span><button class="say " data-say="tell, told" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="pp"><span>lose<i>&rarr;</i><b>lost</b></span><button class="say " data-say="lose, lost" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="pp"><span>be<i>&rarr;</i><b>been</b></span><button class="say " data-say="be, been" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="part">Part 2 &middot; Past modals</div>
+    <h2 class="title" style="font-size:clamp(26px,3vw,38px)">How sure <em>are you?</em></h2>
+    <div class="situ">The lights are off at Ana&#x27;s house. Her car is in the garage.</div>
+    <div class="scale">
+      <div class="sc" style="--c:#B9707A"><div class="pc">90%</div><div class="m">must have</div><div class="d"><div class="exr"><div><span class="en">She <b>must have gone</b> to bed early.</span></div><button class="say " data-say="She must have gone to bed early." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div></div>
+      <div class="sc" style="--c:#C99A3E"><div class="pc">50%</div><div class="m">might / may / could have</div><div class="d"><div class="exr"><div><span class="en">She <b>might have gone</b> for a walk.</span></div><button class="say " data-say="She might have gone for a walk." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div></div>
+      <div class="sc" style="--c:#7A6BAE"><div class="pc">0%</div><div class="m">can&#x27;t / couldn&#x27;t have</div><div class="d"><div class="exr"><div><span class="en">She <b>can’t have traveled</b> by car.</span></div><button class="say " data-say="She can’t have traveled by car." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="part">Exercise 3</div>
+      <h2 class="title" style="font-size:clamp(24px,2.8vw,36px)">Choose <em>the right modal</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Answer key</button>
+    </div>
+    <div class="gaps m3" style="grid-auto-flow:column;grid-template-rows:repeat(5,auto)"><div class="blank" data-ord="1"><b>1</b><span>I failed the test. I <span class="w">should have</span> studied more.</span><span class="op">should have / must have</span></div><div class="blank" data-ord="2"><b>2</b><span>Lucas isn’t answering. He <span class="w">might have</span> left his phone at home.</span><span class="op">might have / should have</span></div><div class="blank" data-ord="3"><b>3</b><span>You <span class="w">should have</span> told me! I would have helped you.</span><span class="op">should have / can’t have</span></div><div class="blank" data-ord="4"><b>4</b><span>She <span class="w">can’t have</span> seen me — I wasn’t there!</span><span class="op">must have / can’t have</span></div><div class="blank" data-ord="5"><b>5</b><span>The streets are wet. It <span class="w">must have</span> rained last night.</span><span class="op">must have / shouldn’t have</span></div><div class="blank" data-ord="6"><b>6</b><span>We <span class="w">could have</span> taken the train, but we decided to drive.</span><span class="op">could have / must have</span></div><div class="blank" data-ord="7"><b>7</b><span>I’m so tired. I <span class="w">shouldn’t have</span> gone to bed so late.</span><span class="op">shouldn’t have / might have</span></div><div class="blank" data-ord="8"><b>8</b><span>Paula got the job! She <span class="w">must have</span> done a great interview.</span><span class="op">must have / can’t have</span></div><div class="blank" data-ord="9"><b>9</b><span>I don’t know where my keys are. I <span class="w">may have</span> left them at work.</span><span class="op">may have / should have</span></div><div class="blank" data-ord="10"><b>10</b><span>He <span class="w">couldn’t have</span> stolen the money — he was with me all day.</span><span class="op">couldn’t have / must have</span></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="part">Exercise 4</div>
+      <h2 class="title" style="font-size:clamp(24px,2.8vw,36px)">Complete <em>the sentences</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Answer key</button>
+    </div>
+    <div class="fix"><div class="blank" data-ord="1"><b>1</b><span>You look happy. You <span class="w">must have gotten</span> good news.</span><span class="op">must / get</span></div><div class="blank" data-ord="2"><b>2</b><span>I <span class="w">should have bought</span> the tickets earlier. Now they’re sold out.</span><span class="op">should / buy</span></div><div class="blank" data-ord="3"><b>3</b><span>She <span class="w">might have forgotten</span> about our meeting.</span><span class="op">might / forget</span></div><div class="blank" data-ord="4"><b>4</b><span>They <span class="w">can’t have seen</span> the movie — it isn’t out yet.</span><span class="op">can’t / see</span></div><div class="blank" data-ord="5"><b>5</b><span>You <span class="w">shouldn’t have said</span> that to your boss.</span><span class="op">shouldn’t / say</span></div><div class="blank" data-ord="6"><b>6</b><span>We <span class="w">could have won</span> the game! We were so close.</span><span class="op">could / win</span></div><div class="blank" data-ord="7"><b>7</b><span>He <span class="w">must have left</span> early. His car isn’t here.</span><span class="op">must / leave</span></div><div class="blank" data-ord="8"><b>8</b><span>I <span class="w">should have called</span> my mom yesterday. It was her birthday!</span><span class="op">should / call</span></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="part">Speaking</div>
+      <h2 class="title" style="font-size:clamp(24px,2.8vw,36px)">What <em>happened?</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Example</button>
+    </div>
+    <div class="hint"><span>must have</span><span>might / may have</span><span>could have</span><span>can&#x27;t have</span></div>
+    <div class="sit"><div class="tq" data-ord="1"><span class="t"><b>1</b>Your neighbor’s car has a big scratch on the door.</span><span class="a">He must have hit something. / Someone might have hit it.</span></div><div class="tq" data-ord="2"><span class="t"><b>2</b>Your friend didn’t come to your party and didn’t send a message.</span><span class="a">She must have forgotten. / She might have been sick.</span></div><div class="tq" data-ord="3"><span class="t"><b>3</b>Your colleague arrives at work with a big suitcase.</span><span class="a">He must have come from the airport. / He might have traveled.</span></div><div class="tq" data-ord="4"><span class="t"><b>4</b>The kitchen is full of smoke.</span><span class="a">Someone must have burned the food.</span></div><div class="tq" data-ord="5"><span class="t"><b>5</b>Your teacher is smiling a lot today.</span><span class="a">She must have received good news.</span></div><div class="tq" data-ord="6"><span class="t"><b>6</b>Your sister has dark circles under her eyes.</span><span class="a">She can’t have slept well. / She must have studied all night.</span></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="part">Speaking</div>
+      <h2 class="title" style="font-size:clamp(24px,2.8vw,36px)">Regrets <em>&amp; advice</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Example</button>
+    </div>
+    <div class="hint"><span>should have</span><span>shouldn&#x27;t have</span><span>could have</span></div>
+    <div class="sit"><div class="tq" data-ord="1"><span class="t"><b>1</b>Marcos went to a job interview in shorts and flip-flops.</span><span class="a">He should have worn formal clothes. / He shouldn’t have worn flip-flops.</span></div><div class="tq" data-ord="2"><span class="t"><b>2</b>Julia spent all her salary on the first day of the month.</span><span class="a">She shouldn’t have spent everything. / She should have saved some money.</span></div><div class="tq" data-ord="3"><span class="t"><b>3</b>Pedro didn’t study and failed his driving test.</span><span class="a">He should have studied. / He could have taken more classes.</span></div><div class="tq" data-ord="4"><span class="t"><b>4</b>Ana told her friend’s secret to everyone.</span><span class="a">She shouldn’t have told anyone.</span></div><div class="tq" data-ord="5"><span class="t"><b>5</b>Rafa arrived at the airport ten minutes before his flight.</span><span class="a">He should have left home earlier. / He could have missed the flight.</span></div><div class="tq" data-ord="6"><span class="t"><b>6</b>Bia went to the beach without sunscreen.</span><span class="a">She should have used sunscreen.</span></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="part">Speaking</div>
+    <h2 class="title" style="font-size:clamp(26px,3vw,38px)">Let&#x27;s <em>talk about you</em></h2>
+    <div class="tk"><div><b>1</b><span>Tell me about a decision you made that you shouldn’t have made.</span><button class="say " data-say="Tell me about a decision you made that you shouldn’t have made." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>2</b><span>What could you have done differently last year?</span><button class="say " data-say="What could you have done differently last year?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>3</b><span>You’ve studied English for a while, haven’t you? Why did you start?</span><button class="say " data-say="You’ve studied English for a while, haven’t you? Why did you start?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>4</b><span>Think of the last time you lost something. Where might you have left it?</span><button class="say " data-say="Think of the last time you lost something. Where might you have left it?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>5</b><span>You didn’t have a boring weekend, did you? Tell me about it.</span><button class="say " data-say="You didn’t have a boring weekend, did you? Tell me about it." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>6</b><span>What should you have done yesterday but didn’t?</span><button class="say " data-say="What should you have done yesterday but didn’t?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow">Today you practiced</div>
+    <h2 class="title">Tag questions <em>&amp; past modals</em></h2>
+    <div class="recap">
+      <div class="card"><svg class="i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17h.01"/></svg><b>Tag questions</b><span>You live near here, don&#x27;t you?</span></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l-3 2"/></svg><b>Regrets</b><span>I should have called her.</span></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg><b>Deductions</b><span>He must have forgotten.</span></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="bot">
+  <button class="nav" id="prev">◀ Back</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav" id="next">Next ▶</button>
+</div>
+
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
+var dots=document.getElementById('dots');
+slides.forEach(function(_,i){ var d=document.createElement('i');
+d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+
+function go(i){
+  if(i<0||i>=slides.length) return; cur=i;
+  slides.forEach(function(s,k){ s.classList.toggle('on',k===i); });
+  [].forEach.call(dots.children,function(d,k){
+d.classList.toggle('on',k===i); });
+  document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;
+  document.getElementById('prev').disabled=i===0;
+  document.getElementById('next').disabled=i===slides.length-1;
+  load(slides[i]); // carrega o iframe do jogo na primeira vez que o slide aparece
+  try{ location.hash='s'+(i+1); }catch(e){}
+}
+
+/* lazy load dos jogos + nomes dos times/alunos */
+function nameVal(id){ var el=document.getElementById(id); return el?(el.value||'').trim():''; }
+function jsSafe(t){ return JSON.stringify(t).slice(1,-1).replace(/</g,'\\u003c'); }
+function load(s){
+  var f=s.querySelector('iframe[data-srcdoc]'); if(!f||f.getAttribute('srcdoc')) return;
+  var h=f.getAttribute('data-srcdoc');
+  h=h.split('__TEAM_A__').join(jsSafe(nameVal('teamA')||'Team A'));
+  h=h.split('__TEAM_B__').join(jsSafe(nameVal('teamB')));
+  f.setAttribute('srcdoc',h);
+}
+
+/* 🔊 pronúncia */
+function pickBestVoice(sy){
+    var voices=(sy.getVoices&&sy.getVoices())||[];
+    var isEnUS=function(v){ return v.lang&&v.lang.toLowerCase().replace('_','-')==='en-us'; };
+    var isEn=function(v){ return v.lang&&v.lang.toLowerCase().indexOf('en')===0; };
+    var BAD=/^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jester|junior|kathy|organ|pipe organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox|microsoft anna|microsoft david|microsoft james|microsoft mark|microsoft mike|microsoft paul|microsoft richard|microsoft sam)/i;
+    var good=voices.filter(function(v){ return isEnUS(v)&&!BAD.test(v.name); });
+    if(!good.length) good=voices.filter(function(v){ return isEn(v)&&!BAD.test(v.name); });
+    var PREF=['Google US English','Samantha','Ava','Allison','Microsoft Zira Desktop','Microsoft Zira','Microsoft Aria Online (Natural) - English (United States)','Microsoft Jenny Online (Natural) - English (United States)','Victoria','Susan'];
+    for(var i=0;i<PREF.length;i++){ for(var j=0;j<good.length;j++){ if(good[j].name===PREF[i]) return good[j]; } }
+    var NICE=/\((enhanced|premium|natural)\)/i;var nice=good.filter(function(v){ return NICE.test(v.name); });if(nice.length) return nice[0];
+    if(good.length) return good[0];
+    var anyEnUS=voices.filter(isEnUS); if(anyEnUS.length) return anyEnUS[0];
+    var anyEn=voices.filter(isEn); return anyEn[0]||voices[0]||null;
+}
+var __enVoice=null;
+function __refreshEnVoice(){ try{ __enVoice=pickBestVoice(window.speechSynthesis)||__enVoice; }catch(e){} }
+if(window.speechSynthesis){ __refreshEnVoice(); speechSynthesis.onvoiceschanged=__refreshEnVoice; }
+function speakEn(t,btn){
+    try{
+        var sy=window.speechSynthesis; if(!sy) return;
+        sy.cancel();
+        setTimeout(function(){
+            var u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=0.85;
+            if(__enVoice) u.voice=__enVoice;
+            if(btn){ btn.classList.add('playing'); u.onend=u.onerror=function(){ btn.classList.remove('playing'); }; }
+            sy.speak(u);
+        },60);
+    }catch(e){}
+}
+window.speakEn=speakEn;
+[].forEach.call(document.querySelectorAll('.say'),function(b){
+  b.addEventListener('click',function(){ speakEn(b.getAttribute('data-say'),b); }); });
+try{ if(window.speechSynthesis) speechSynthesis.getVoices(); }catch(e){}
+
+/* revelar respostas (answer key) e letras clicáveis */
+[].forEach.call(document.querySelectorAll('[data-ak]'),function(b){
+  var a=b.closest('.rv-area'); if(!a) return;
+  var ic=b.querySelector('svg'); ic=ic?ic.outerHTML+' ':'';
+  var its=[].slice.call(a.querySelectorAll('.fx,.person,.blank,.trow:not(.ex),.tc,.pic,.mq,.q2,.tq,.vqi,.hl'));
+  its.sort(function(x,y){ return (+x.getAttribute('data-ord')||0)-(+y.getAttribute('data-ord')||0); });
+  function n(){ return its.filter(function(x){ return x.classList.contains('shown'); }).length; }
+  function upd(){ var k=n(); b.innerHTML = k<its.length ? ic+'Próxima resposta <small class="akn">'+k+'/'+its.length+'</small>' : 'Esconder respostas'; }
+  its.forEach(function(it){ it.classList.add('ri'); it.addEventListener('click',function(e){ if(e.target.closest('.say')) return; it.classList.toggle('shown'); upd(); }); });
+  b.addEventListener('click',function(){ var nx=its.filter(function(x){ return !x.classList.contains('shown'); })[0];
+    if(nx){ nx.classList.add('shown'); try{ nx.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} } else its.forEach(function(x){ x.classList.remove('shown'); }); upd(); });
+  upd(); });
+[].forEach.call(document.querySelectorAll('.say-l'),function(b){
+  b.addEventListener('click',function(){ speakEn(b.getAttribute('data-say'),b); }); });
+
+
+/* fullscreen */
+document.getElementById('fsBtn').addEventListener('click',function(){
+  document.body.classList.toggle('presenting');
+});
+var exitPresentBtn=document.getElementById('exitPresentBtn');
+if(exitPresentBtn) exitPresentBtn.addEventListener('click',function(){ document.body.classList.remove('presenting'); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&document.body.classList.contains('presenting')) document.body.classList.remove('presenting'); });
+
+[].forEach.call(document.querySelectorAll('.go'),function(b){
+b.addEventListener('click',function(){ go(cur+1); }); });
+document.getElementById('prev').addEventListener('click',function(){ go(cur-1); });
+document.getElementById('next').addEventListener('click',function(){
+go(cur+1); });
+document.addEventListener('keydown',function(e){
+  if(/INPUT|TEXTAREA/.test((e.target.tagName||''))) return;
+  if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1);
+});
+var h=parseInt((location.hash||'').replace('#s',''),10);
+go(h>0&&h<=slides.length?h-1:0);
+})();
+
+var nw=null;
+var GUIDE="<h1>Teachers Guide · Tag questions &amp; past modals<\/h1>\n<p class=\"meta\">Nível 2 · aula extra de reforço · 60 min · aluno com dificuldade em tag questions e past modals<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#warm\">Warm-up<\/a> · <a href=\"#tags\">Parte 1 · Tag questions<\/a> · <a href=\"#modals\">Parte 2 · Past modals<\/a> · <a href=\"#final\">Fechamento<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>Revisar e fixar dois pontos que costumam travar o aluno do nível 2: as <b>tag questions<\/b> (“né?” no fim da frase) e os <b>past modals<\/b> (should have, could have, must have, might have, can’t have). A aula alterna teoria curta, exercício escrito e prática oral, para o aluno entender a regra, testar e depois usar falando dele mesmo.<\/p>\n<div class=\"tip\">💡 Se o aluno travar muito numa parte, vale dividir a aula em dois encontros: Parte 1 (tag questions) num dia e Parte 2 (past modals) no outro.<\/div>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2<\/td><td>Warm-up<\/td><td>4 min<\/td><\/tr>\n<tr><td>3–5<\/td><td>Tag questions: regra, auxiliares e casos especiais<\/td><td>10 min<\/td><\/tr>\n<tr><td>—<\/td><td><b>Drills<\/b> de tag questions<\/td><td>5 min<\/td><\/tr>\n<tr><td>6–8<\/td><td>Exercícios 1 e 2 + speaking<\/td><td>10 min<\/td><\/tr>\n<tr><td>9–11<\/td><td>Past modals: estrutura, participles e escala de certeza<\/td><td>10 min<\/td><\/tr>\n<tr><td>—<\/td><td><b>Drills<\/b> de past modals<\/td><td>5 min<\/td><\/tr>\n<tr><td>12–13<\/td><td>Exercícios 3 e 4<\/td><td>8 min<\/td><\/tr>\n<tr><td>14–16<\/td><td>Speaking: deduções, conselhos e perguntas pessoais<\/td><td>8 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"warm\">💬 Slide 2 · Warm-up (4 min)<\/h2>\n<p>Comece direto na conversa, sem explicar nada ainda. As três perguntas já usam os dois assuntos da aula (“didn’t you?”, “should have done”, “what happened…”), então observe se o aluno entende e como ele responde. Isso mostra onde ele está mais inseguro antes da teoria.<\/p>\n\n<h2 id=\"tags\">🔁 Parte 1 · Tag questions<\/h2>\n<h3>Slide 3 · O que é uma tag question<\/h3>\n<p>Explique que a tag é o nosso “né?” / “não é?”: serve para confirmar algo que a gente acha que é verdade ou para puxar conversa. A regra de ouro: <b>frase afirmativa → tag negativa<\/b> e <b>frase negativa → tag afirmativa<\/b>. Mostre a entonação: descendo (↘) quando temos certeza e só queremos confirmação; subindo (↗) quando é uma pergunta de verdade. Use o 🔊 para o aluno ouvir os exemplos.<\/p>\n\n<h3>Slide 4 · Use o mesmo auxiliar<\/h3>\n<p>Este é o ponto que mais gera erro. A tag repete o auxiliar da frase: to be → is/are/was/were; present simple → do/does; past simple → did; present perfect → have/has; modais → can/will/should. Peça para o aluno identificar em cada exemplo qual é o auxiliar antes de olhar a tag. Dica: se a frase não tem auxiliar aparente (“You work…”, “You saw…”), o auxiliar “escondido” é do/does/did.<\/p>\n\n<h3>Slide 5 · Casos especiais<\/h3>\n<p>Passe rápido pelos seis casos: I am → aren’t I?; Let’s → shall we?; imperativo → will you?; nobody/never já são negativos, então a tag é afirmativa; there is → isn’t there?; everybody/nobody usam “they” na tag.<\/p>\n\n<p><b>Drills (tag questions):<\/b><\/p>\n<ol class=\"small\">\n<li>Você mora perto daqui, não mora? \\ trabalha \\ estuda<\/li>\n<li>Ela não gosta de café, gosta? \\ chá \\ cerveja<\/li>\n<li>Eles foram à festa, não foram? \\ ao show \\ à reunião<\/li>\n<li>Você pode me ajudar, não pode? \\ ele \\ elas<\/li>\n<li>Você já esteve em Londres, não esteve? \\ Paris \\ Nova York<\/li>\n<li>Ele não estava em casa, estava? \\ no trabalho \\ na escola<\/li>\n<li>Vamos pedir uma pizza, vamos? \\ um hambúrguer \\ comida japonesa<\/li>\n<li>Ninguém ligou, ligou? \\ veio \\ respondeu<\/li>\n<\/ol>\n\n<h3>Slides 6–7 · Exercícios 1 e 2<\/h3>\n<p>No exercício 1 o aluno completa a tag; no exercício 2 ele encontra e corrige o erro. Revele uma resposta por vez e, quando ele errar, volte ao slide 4 para ele identificar o auxiliar.<\/p>\n<div class=\"tip\"><b>Answer key (ex. 1):<\/b> 1 aren’t you · 2 doesn’t she · 3 did they · 4 can’t he · 5 haven’t we · 6 was it · 7 won’t you · 8 don’t they · 9 aren’t I · 10 shall we · 11 did they · 12 is there<br>\n<b>Answer key (ex. 2):<\/b> 1 doesn’t she · 2 didn’t you · 3 haven’t they · 4 aren’t I · 5 does he · 6 can you<\/div>\n\n<h3>Slide 8 · Speaking: “I think I know you…”<\/h3>\n<p>O aluno monta uma tag question sobre você a partir de cada cartão (“You live near here, don’t you?”) e você responde de verdade (“Yes, I do / No, I don’t, actually…”). Depois invertam: você faz as perguntas sobre ele. O botão <b>Example<\/b> mostra a frase-modelo de cada cartão, um por vez.<\/p>\n\n<h2 id=\"modals\">⏳ Parte 2 · Past modals<\/h2>\n<h3>Slide 9 · Modal + have + past participle<\/h3>\n<p>Mostre que todos os past modals têm a mesma estrutura: <b>modal + have + particípio<\/b> (nunca “had”, nunca o verbo no passado simples). Passe pelos seis cartões ligando cada um ao português: should have = deveria ter (conselho/arrependimento); shouldn’t have = não deveria ter; could have = poderia ter (algo possível que não aconteceu); must have = deve ter (dedução, quase certeza); might/may have = pode ser que tenha; can’t/couldn’t have = não pode ter (impossível).<\/p>\n\n<h3>Slide 10 · Past participles<\/h3>\n<p>Revisão rápida dos particípios mais usados nos exercícios. Peça para o aluno falar o particípio antes de você mostrar/ouvir.<\/p>\n\n<h3>Slide 11 · How sure are you?<\/h3>\n<p>Use a situação da Ana para mostrar a escala de certeza: must have (quase certeza) → might/may/could have (talvez) → can’t have (impossível). Peça para o aluno criar mais uma frase para cada nível sobre a mesma situação.<\/p>\n\n<p><b>Drills (past modals):<\/b><\/p>\n<ol class=\"small\">\n<li>Eu deveria ter estudado mais \\ dormido \\ economizado<\/li>\n<li>Você não deveria ter comido tanto \\ bebido \\ gastado<\/li>\n<li>Ela deve ter esquecido a reunião \\ perdido o ônibus \\ saído cedo<\/li>\n<li>Pode ser que eles tenham se perdido \\ chegado tarde \\ ido embora<\/li>\n<li>Nós poderíamos ter pegado um táxi \\ o metrô \\ um Uber<\/li>\n<li>Ele não pode ter visto o filme \\ lido o livro \\ terminado o projeto<\/li>\n<li>Eu não deveria ter dito aquilo \\ feito \\ comprado<\/li>\n<li>Você deve ter ficado muito feliz \\ cansado \\ nervoso<\/li>\n<\/ol>\n\n<h3>Slides 12–13 · Exercícios 3 e 4<\/h3>\n<p>No exercício 3 o aluno escolhe entre duas opções; no 4 ele monta o past modal com o verbo indicado (atenção ao particípio). Peça sempre para ele dizer <i>por que<\/i> escolheu aquele modal (conselho, dedução, possibilidade ou impossibilidade).<\/p>\n<div class=\"tip\"><b>Answer key (ex. 3):<\/b> 1 should have · 2 might have · 3 should have · 4 can’t have · 5 must have · 6 could have · 7 shouldn’t have · 8 must have · 9 may have · 10 couldn’t have<br>\n<b>Answer key (ex. 4):<\/b> 1 must have gotten · 2 should have bought · 3 might have forgotten · 4 can’t have seen · 5 shouldn’t have said · 6 could have won · 7 must have left · 8 should have called<\/div>\n\n<h3>Slide 14 · Speaking: What happened?<\/h3>\n<p>Para cada situação, o aluno faz pelo menos duas deduções com níveis diferentes de certeza (must have / might have / can’t have). Incentive respostas criativas. O botão <b>Example<\/b> mostra possibilidades, uma por vez.<\/p>\n\n<h3>Slide 15 · Speaking: Regrets &amp; advice<\/h3>\n<p>O aluno comenta o que cada pessoa deveria ou não deveria ter feito (should/shouldn’t have) e o que poderia ter feito diferente (could have). Depois peça um exemplo da vida dele para pelo menos uma das situações.<\/p>\n\n<h2 id=\"final\">🗣️ Slide 16 · Let’s talk about you<\/h2>\n<p>Fechamento comunicativo misturando os dois assuntos. Deixe o aluno falar livremente e anote os erros de estrutura para corrigir no final (sem interromper a fala). Termine com um feedback curto sobre o que melhorou e o que ainda vale praticar.<\/p>";
+var GCSS='body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:18px 22px 60px;background:#fffdf5;color:#333;line-height:1.55;font-size:15px;max-width:820px}h1{font-size:21px;margin:0 0 6px}h2{scroll-margin-top:56px;font-size:18px;margin:28px 0 8px;padding:8px 12px;background:#FFD97D;border-radius:10px}.meta{color:#666}.toc{position:sticky;top:0;background:#fffdf5ee;padding:8px 0;border-bottom:1px solid #eee;font-size:13px}.toc a{color:#2a8fb8;text-decoration:none;font-weight:bold}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid #ddd;padding:6px 9px;text-align:left}th{background:#A8E6CF}.tip{background:#eef9ff;border-left:4px solid #5BC4E8;padding:8px 12px;border-radius:6px}code{background:#eee;padding:1px 5px;border-radius:4px}ol.small{font-size:13.5px}li{margin:4px 0}@media print{.toc{display:none}}';
+function guideDoc(){ return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Teachers Guide · Tag questions & past modals</title><style>'+GCSS+'</style></head><body>'+GUIDE+'</body></html>'; }
+
+document.getElementById('noteBtn').addEventListener('click',function(){
+  if(nw&&!nw.closed){ window.focus(); return; }
+  var left=Math.max(0,(screen.availWidth||screen.width)-500), top=40;
+  try{ nw=window.open('','guiaProfessora','width=480,height=720,left='+left+',top='+top+',resizable=yes,scrollbars=yes'); }catch(e){ nw=null; }
+  if(!nw){ alert("Seu navegador bloqueou a nova aba do Teacher's Guide. Permita pop-ups para este site (icone de bloqueio na barra de endereco) e clique de novo."); return; }
+  try{ nw.document.write(guideDoc()); nw.document.close(); }catch(e){ try{nw.close();}catch(_){} nw=null; alert("Nao foi possivel abrir o Teacher's Guide. Tente novamente."); return; }
+  window.focus(); });
+</script>
+</body>
+</html>
