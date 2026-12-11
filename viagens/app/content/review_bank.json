@@ -1,0 +1,2277 @@
+[
+  {
+    "unit": "m01_l01",
+    "prompt": "May I see your passport?",
+    "answer": "Sure, here you go.",
+    "audio": "a0001",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m01_l01",
+    "prompt": "Where are you flying to?",
+    "answer": "I'm flying to New York.",
+    "audio": "a0004",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m01_l01",
+    "prompt": "How many bags are you checking?",
+    "answer": "I'd like to check one bag.",
+    "audio": "a0007",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m01_l01",
+    "prompt": "Would you prefer a window or aisle seat?",
+    "answer": "I'd prefer a window seat, please.",
+    "audio": "a0010",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m01_l02",
+    "prompt": "Please put your bag in the tray.",
+    "answer": "Should I put it here?",
+    "audio": "a0014",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m01_l02",
+    "prompt": "Take out your laptop, please.",
+    "answer": "Do I need to take out my laptop?",
+    "audio": "a0017",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m01_l02",
+    "prompt": "Please wait here.",
+    "answer": "Sure, I'll wait here.",
+    "audio": "a0020",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m01_l02",
+    "prompt": "You can go through now.",
+    "answer": "Thank you very much.",
+    "audio": "a0023",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m01_l03",
+    "prompt": "Your flight is delayed.",
+    "answer": "How long is the delay?",
+    "audio": "a0026",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m01_l03",
+    "prompt": "Your new gate is D36.",
+    "answer": "So, it's gate D36, right?",
+    "audio": "a0029",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m01_l03",
+    "prompt": "Boarding starts at eight forty-five.",
+    "answer": "Is that eight forty-five PM?",
+    "audio": "a0032",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m01_l03",
+    "prompt": "Follow the signs to Terminal 2.",
+    "answer": "Could you show me on the map?",
+    "audio": "a0035",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m02_l01",
+    "prompt": "What's the purpose of your visit?",
+    "answer": "I'm here on vacation.",
+    "audio": "a0038",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m02_l01",
+    "prompt": "How long are you staying?",
+    "answer": "I'm staying for ten days.",
+    "audio": "a0041",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m02_l01",
+    "prompt": "Where are you staying?",
+    "answer": "I'm staying at the Maple Garden Hotel.",
+    "audio": "a0044",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m02_l01",
+    "prompt": "May I see your return ticket?",
+    "answer": "Sure, here is my return ticket.",
+    "audio": "a0047",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m02_l02",
+    "prompt": "Which cities are you visiting?",
+    "answer": "I'm visiting New York and Boston.",
+    "audio": "a0049",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m02_l02",
+    "prompt": "Are you traveling alone?",
+    "answer": "I'm traveling with my family.",
+    "audio": "a0052",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m02_l02",
+    "prompt": "When are you leaving?",
+    "answer": "I'm leaving on June twenty-sixth.",
+    "audio": "a0055",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m02_l02",
+    "prompt": "Do you have a hotel reservation?",
+    "answer": "Yes, here's my reservation.",
+    "audio": "a0058",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m02_l03",
+    "prompt": "Do you have anything to declare?",
+    "answer": "Yes, I have something to declare.",
+    "audio": "a0061",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m02_l03",
+    "prompt": "What are you carrying?",
+    "answer": "I'm carrying some food.",
+    "audio": "a0064",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m02_l03",
+    "prompt": "Can I see the items?",
+    "answer": "Sure, here they are.",
+    "audio": "a0067",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m02_l03",
+    "prompt": "Please fill out this form.",
+    "answer": "Could you help me fill out this form?",
+    "audio": "a0070",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m03_l01",
+    "prompt": "Do you have a reservation?",
+    "answer": "Yes, I have a reservation under Julia Silva.",
+    "audio": "a0073",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m03_l01",
+    "prompt": "What's your booking reference?",
+    "answer": "My booking reference is GJ482.",
+    "audio": "a0076",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m03_l01",
+    "prompt": "May I see your ID?",
+    "answer": "Sure, here you go.",
+    "audio": "a0079",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m03_l01",
+    "prompt": "Your room is on the fifth floor.",
+    "answer": "So, it's on the fifth floor, right?",
+    "audio": "a0080",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m03_l02",
+    "prompt": "How can I help you?",
+    "answer": "Could I have the Wi-Fi password, please?",
+    "audio": "a0083",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m03_l02",
+    "prompt": "Anything else?",
+    "answer": "Could I get two more towels, please?",
+    "audio": "a0086",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m03_l02",
+    "prompt": "Breakfast is from seven to ten.",
+    "answer": "Is breakfast from seven to ten AM?",
+    "audio": "a0089",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m03_l02",
+    "prompt": "Check-out is at eleven.",
+    "answer": "Is late check-out available?",
+    "audio": "a0092",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m03_l03",
+    "prompt": "What's the problem?",
+    "answer": "There's no hot water in my room.",
+    "audio": "a0095",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m03_l03",
+    "prompt": "What's your room number?",
+    "answer": "I'm in room 305.",
+    "audio": "a0098",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m03_l03",
+    "prompt": "We'll send someone up.",
+    "answer": "When will someone be able to come?",
+    "audio": "a0101",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m03_l03",
+    "prompt": "Would you like another room?",
+    "answer": "Yes, I'd like another room, please.",
+    "audio": "a0104",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m04_l01",
+    "prompt": "Where are you going?",
+    "answer": "I'd like to go to the Maple Garden Hotel.",
+    "audio": "a0107",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m04_l01",
+    "prompt": "Is this the address?",
+    "answer": "Yes, that's the correct address.",
+    "audio": "a0110",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m04_l01",
+    "prompt": "Do you have luggage?",
+    "answer": "I have two bags.",
+    "audio": "a0113",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m04_l01",
+    "prompt": "We're here.",
+    "answer": "How much is the fare?",
+    "audio": "a0116",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m04_l02",
+    "prompt": "Where are you heading?",
+    "answer": "I'm going downtown.",
+    "audio": "a0119",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m04_l02",
+    "prompt": "Single or return?",
+    "answer": "I'd like a single ticket, please.",
+    "audio": "a0122",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m04_l02",
+    "prompt": "Take the blue line.",
+    "answer": "So, I need to take the blue line, right?",
+    "audio": "a0125",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m04_l02",
+    "prompt": "Change at Central Station.",
+    "answer": "Could you show me where to change on the map?",
+    "audio": "a0128",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m04_l03",
+    "prompt": "Can I help you?",
+    "answer": "I'm looking for the museum.",
+    "audio": "a0130",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m04_l03",
+    "prompt": "Go straight for two blocks.",
+    "answer": "So, I go straight for two blocks?",
+    "audio": "a0133",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m04_l03",
+    "prompt": "Turn left at the lights.",
+    "answer": "Do I turn left at the traffic lights?",
+    "audio": "a0136",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m04_l03",
+    "prompt": "It's next to the park.",
+    "answer": "Could you show me on the map?",
+    "audio": "a0139",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m05_l01",
+    "prompt": "How many people?",
+    "answer": "A table for two, please.",
+    "audio": "a0141",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m05_l01",
+    "prompt": "Do you have a reservation?",
+    "answer": "No, we don't have a reservation.",
+    "audio": "a0073",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m05_l01",
+    "prompt": "There's a twenty-minute wait.",
+    "answer": "That's fine, we can wait.",
+    "audio": "a0146",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m05_l01",
+    "prompt": "Would you like to sit outside?",
+    "answer": "We'd prefer to sit inside, please.",
+    "audio": "a0149",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m05_l02",
+    "prompt": "Are you ready to order?",
+    "answer": "I'd like the chicken, please.",
+    "audio": "a0152",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m05_l02",
+    "prompt": "What would you like to drink?",
+    "answer": "Could I get some water, please?",
+    "audio": "a0155",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m05_l02",
+    "prompt": "Still or sparkling?",
+    "answer": "Still water, please.",
+    "audio": "a0158",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m05_l02",
+    "prompt": "Does anyone have food allergies?",
+    "answer": "I'm allergic to peanuts. Does this contain peanuts?",
+    "audio": "a0161",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m05_l03",
+    "prompt": "Anything else?",
+    "answer": "Could we have the bill, please?",
+    "audio": "a0086",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m05_l03",
+    "prompt": "Cash or card?",
+    "answer": "I'd like to pay by card.",
+    "audio": "a0166",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m05_l03",
+    "prompt": "Would you like to split the bill?",
+    "answer": "Yes, could we split the bill, please?",
+    "audio": "a0169",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m05_l03",
+    "prompt": "Service is included.",
+    "answer": "Is the service charge already included?",
+    "audio": "a0171",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m06_l01",
+    "prompt": "Can I help you find anything?",
+    "answer": "I'm looking for a T-shirt.",
+    "audio": "a0174",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m06_l01",
+    "prompt": "This one is twenty-four ninety-nine.",
+    "answer": "Could you repeat the price, please?",
+    "audio": "a0177",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m06_l01",
+    "prompt": "It's available in blue and black.",
+    "answer": "I'd like the blue one, please.",
+    "audio": "a0179",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m06_l01",
+    "prompt": "Would you like anything else?",
+    "answer": "No, that's all, thank you.",
+    "audio": "a0182",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m06_l02",
+    "prompt": "What size do you need?",
+    "answer": "Do you have this in a medium?",
+    "audio": "a0185",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m06_l02",
+    "prompt": "Would you like to try it on?",
+    "answer": "Yes, where's the fitting room?",
+    "audio": "a0188",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m06_l02",
+    "prompt": "How does it fit?",
+    "answer": "It's a little too small.",
+    "audio": "a0190",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m06_l02",
+    "prompt": "Would you like a larger size?",
+    "answer": "Could I try a larger size, please?",
+    "audio": "a0193",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m06_l03",
+    "prompt": "Your total is thirty-five dollars.",
+    "answer": "Can I pay by card?",
+    "audio": "a0196",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m06_l03",
+    "prompt": "Would you like a receipt?",
+    "answer": "Yes, could I have a receipt?",
+    "audio": "a0198",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m06_l03",
+    "prompt": "How can I help you today?",
+    "answer": "I'd like to exchange this item.",
+    "audio": "a0200",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m06_l03",
+    "prompt": "Do you have the receipt?",
+    "answer": "Yes, here's the receipt.",
+    "audio": "a0203",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m07_l01",
+    "prompt": "How many tickets?",
+    "answer": "I'd like two adult tickets, please.",
+    "audio": "a0206",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m07_l01",
+    "prompt": "Which time slot?",
+    "answer": "We'd like the ten AM slot.",
+    "audio": "a0209",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m07_l01",
+    "prompt": "Would you like a guided tour?",
+    "answer": "Yes, we'd like a guided tour.",
+    "audio": "a0212",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m07_l01",
+    "prompt": "The tour lasts two hours.",
+    "answer": "So, the tour lasts two hours, right?",
+    "audio": "a0214",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m07_l02",
+    "prompt": "How can I help you?",
+    "answer": "What time does the museum open?",
+    "audio": "a0083",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m07_l02",
+    "prompt": "We open at nine.",
+    "answer": "What time does it close?",
+    "audio": "a0219",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m07_l02",
+    "prompt": "Photography is allowed without flash.",
+    "answer": "So, photos are allowed without flash, right?",
+    "audio": "a0222",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m07_l02",
+    "prompt": "The entrance is around the corner.",
+    "answer": "Could you show me where the entrance is?",
+    "audio": "a0225",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m07_l03",
+    "prompt": "Hi! Where are you from?",
+    "answer": "I'm from Brazil.",
+    "audio": "a0227",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m07_l03",
+    "prompt": "Are you enjoying your trip?",
+    "answer": "Yes, I'm having a great time.",
+    "audio": "a0230",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m07_l03",
+    "prompt": "Would you like me to take a photo?",
+    "answer": "Yes, could you take a photo of us, please?",
+    "audio": "a0233",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m07_l03",
+    "prompt": "Is this photo OK?",
+    "answer": "That's perfect, thank you so much!",
+    "audio": "a0235",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m08_l01",
+    "prompt": "How can I help you?",
+    "answer": "I don't feel well and I need help.",
+    "audio": "a0083",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m08_l01",
+    "prompt": "What symptoms do you have?",
+    "answer": "I have a headache.",
+    "audio": "a0240",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m08_l01",
+    "prompt": "Are you allergic to any medication?",
+    "answer": "I'm not sure. Could you help me check?",
+    "audio": "a0243",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m08_l01",
+    "prompt": "You should speak to a doctor.",
+    "answer": "Where can I find a doctor?",
+    "audio": "a0246",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m08_l02",
+    "prompt": "What's missing?",
+    "answer": "My suitcase hasn't arrived.",
+    "audio": "a0249",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m08_l02",
+    "prompt": "What does it look like?",
+    "answer": "It's a large black suitcase.",
+    "audio": "a0252",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m08_l02",
+    "prompt": "Do you have your baggage tag?",
+    "answer": "Yes, here's my baggage tag.",
+    "audio": "a0255",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m08_l02",
+    "prompt": "Where are you staying?",
+    "answer": "I'm staying at the Maple Garden Hotel.",
+    "audio": "a0044",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m08_l03",
+    "prompt": "What's happened?",
+    "answer": "I'm lost and I need help.",
+    "audio": "a0257",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m08_l03",
+    "prompt": "Do you have your phone?",
+    "answer": "No, I can't find my phone.",
+    "audio": "a0260",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m08_l03",
+    "prompt": "Do you need emergency assistance?",
+    "answer": "Yes, please call emergency services.",
+    "audio": "a0263",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m08_l03",
+    "prompt": "Can you tell me where you're staying?",
+    "answer": "Could I show you my hotel address?",
+    "audio": "a0265",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u01",
+    "prompt": "Your gate is eighteen.",
+    "answer": "18",
+    "audio": "a0268",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u01",
+    "prompt": "Two bags.",
+    "answer": "2",
+    "audio": "a0269",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u01",
+    "prompt": "Room fifteen.",
+    "answer": "15",
+    "audio": "a0270",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u02",
+    "prompt": "Your room is forty-six.",
+    "answer": "46",
+    "audio": "a0292",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u02",
+    "prompt": "Your gate is fifty-four.",
+    "answer": "54",
+    "audio": "a0293",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u02",
+    "prompt": "Thirty dollars.",
+    "answer": "30",
+    "audio": "a0294",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u03",
+    "prompt": "Room three oh eight.",
+    "answer": "308",
+    "audio": "a0306",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u03",
+    "prompt": "Two hundred fifty dollars.",
+    "answer": "250",
+    "audio": "a0307",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u03",
+    "prompt": "One thousand two hundred kilometers.",
+    "answer": "1200",
+    "audio": "a0308",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u03",
+    "prompt": "One hundred and fifteen dollars.",
+    "answer": "115",
+    "audio": "a0309",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u04",
+    "prompt": "Breakfast is on the second floor.",
+    "answer": "2",
+    "audio": "a0316",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u04",
+    "prompt": "The gym is on the fifth floor.",
+    "answer": "5",
+    "audio": "a0317",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u04",
+    "prompt": "Take the second street on the right.",
+    "answer": "2",
+    "audio": "a0318",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u05",
+    "prompt": "Four eight two.",
+    "answer": "482",
+    "audio": "a0350",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u05",
+    "prompt": "Two zero nine four.",
+    "answer": "2094",
+    "audio": "a0351",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u05",
+    "prompt": "Five double seven oh three.",
+    "answer": "57703",
+    "audio": "a0352",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u05",
+    "prompt": "Two zero two five five five zero one four eight.",
+    "answer": "2025550148",
+    "audio": "a0353",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u06",
+    "prompt": "Your flight is on June fifteenth.",
+    "answer": "June 15",
+    "audio": "a0360",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u06",
+    "prompt": "The museum tour is on June eighteenth.",
+    "answer": "June 18",
+    "audio": "a0361",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u06",
+    "prompt": "You check out on June twenty-sixth.",
+    "answer": "June 26",
+    "audio": "a0362",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u07",
+    "prompt": "Seven oh five AM.",
+    "answer": "07:05",
+    "audio": "a0384",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u07",
+    "prompt": "Two thirty PM.",
+    "answer": "14:30",
+    "audio": "a0385",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u07",
+    "prompt": "Boarding is at a quarter past nine tonight.",
+    "answer": "21:15",
+    "audio": "a0386",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u08",
+    "prompt": "Three dollars and fifty cents.",
+    "answer": "3.50",
+    "audio": "a0396",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u08",
+    "prompt": "Twenty-four ninety-nine.",
+    "answer": "24.99",
+    "audio": "a0397",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u08",
+    "prompt": "Your total is twenty-seven twenty-one.",
+    "answer": "27.21",
+    "audio": "a0398",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u09",
+    "prompt": "Flight four eight two, gate thirty-six.",
+    "answer": "36",
+    "audio": "a0411",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u09",
+    "prompt": "Breakfast is on the third floor.",
+    "answer": "3",
+    "audio": "a0412",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u09",
+    "prompt": "Your reservation is five double seven oh three.",
+    "answer": "57703",
+    "audio": "a0413",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u09",
+    "prompt": "The tour is on August twenty-first.",
+    "answer": "August 21",
+    "audio": "a0414",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u09",
+    "prompt": "The train leaves at a quarter to six this evening.",
+    "answer": "17:45",
+    "audio": "a0415",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l01_u09",
+    "prompt": "That’s twenty-four ninety-nine.",
+    "answer": "24.99",
+    "audio": "a0416",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u01",
+    "prompt": "G.",
+    "answer": "G",
+    "audio": "a0417",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u01",
+    "prompt": "A.",
+    "answer": "A",
+    "audio": "a0418",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u01",
+    "prompt": "M.",
+    "answer": "M",
+    "audio": "a0419",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u01",
+    "prompt": "Your gate is B twelve.",
+    "answer": "B12",
+    "audio": "a0420",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u01",
+    "prompt": "Your new gate is G fifteen.",
+    "answer": "G15",
+    "audio": "a0421",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u01",
+    "prompt": "Gate A oh eight.",
+    "answer": "A08",
+    "audio": "a0422",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u02",
+    "prompt": "J U L I A.",
+    "answer": "Julia",
+    "audio": "a0449",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u02",
+    "prompt": "S M I T H.",
+    "answer": "Smith",
+    "audio": "a0450",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u02",
+    "prompt": "M I L L E R.",
+    "answer": "Miller",
+    "audio": "a0451",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u02",
+    "prompt": "B R O W N.",
+    "answer": "Brown",
+    "audio": "a0452",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u03",
+    "prompt": "J K seven two B.",
+    "answer": "JK72B",
+    "audio": "a0459",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u03",
+    "prompt": "A five zero nine E.",
+    "answer": "A509E",
+    "audio": "a0460",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u03",
+    "prompt": "Julia dot Silva at example dot com.",
+    "answer": "julia.silva@example.com",
+    "audio": "a0461",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u03",
+    "prompt": "Daniel underscore seven at example dot com.",
+    "answer": "daniel_7@example.com",
+    "audio": "a0462",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u04",
+    "prompt": "M I L L E R.",
+    "answer": "Miller",
+    "audio": "a0451",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u04",
+    "prompt": "Gate H twenty-seven.",
+    "answer": "H27",
+    "audio": "a0472",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u04",
+    "prompt": "J E five zero nine.",
+    "answer": "JE509",
+    "audio": "a0473",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l02_u04",
+    "prompt": "Daniel underscore seven at example dot com.",
+    "answer": "daniel_7@example.com",
+    "audio": "a0462",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u01",
+    "prompt": "I’m Julia. I’m thirty-two.",
+    "answer": "32",
+    "audio": "a0474",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u01",
+    "prompt": "I’m Daniel. I live in São Paulo.",
+    "answer": "São Paulo",
+    "audio": "a0475",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u01",
+    "prompt": "I’m Emma. I’m from Canada.",
+    "answer": "Canada",
+    "audio": "a0476",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u02",
+    "prompt": "I work at a hospital. I’m a nurse.",
+    "answer": "nurse",
+    "audio": "a0492",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u02",
+    "prompt": "I’m retired.",
+    "answer": "retired",
+    "audio": "a0493",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u02",
+    "prompt": "I’m an accountant.",
+    "answer": "accountant",
+    "audio": "a0494",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u02",
+    "prompt": "I study engineering.",
+    "answer": "student",
+    "audio": "a0495",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u02",
+    "prompt": "I teach English.",
+    "answer": "teacher",
+    "audio": "a0496",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u03",
+    "prompt": "May tenth, nineteen ninety-four.",
+    "answer": "May 10 1994",
+    "audio": "a0512",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u03",
+    "prompt": "Julia dot Silva at example dot com.",
+    "answer": "julia.silva@example.com",
+    "audio": "a0461",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u03",
+    "prompt": "Two zero two five five five zero one four eight.",
+    "answer": "2025550148",
+    "audio": "a0353",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u04",
+    "prompt": "My full name is Daniel Santos.",
+    "answer": "Daniel Santos",
+    "audio": "a0520",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u04",
+    "prompt": "I’m thirty-five.",
+    "answer": "35",
+    "audio": "a0521",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u04",
+    "prompt": "I’m Brazilian.",
+    "answer": "Brazilian",
+    "audio": "a0522",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u04",
+    "prompt": "I live in São Paulo.",
+    "answer": "São Paulo",
+    "audio": "a0523",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l03_u04",
+    "prompt": "I’m an accountant.",
+    "answer": "accountant",
+    "audio": "a0494",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l04_u01",
+    "prompt": "How can I help you?",
+    "answer": "Can you help me, please?",
+    "audio": "a0083",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l04_u01",
+    "prompt": "Of course!",
+    "answer": "Thank you!",
+    "audio": "a0524",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l04_u02",
+    "prompt": "Your room is on the thirteenth floor.",
+    "answer": "13",
+    "audio": "a0533",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l04_u02",
+    "prompt": "Boarding starts at eight forty-five PM.",
+    "answer": "20:45",
+    "audio": "a0534",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l04_u02",
+    "prompt": "That’s fifteen dollars.",
+    "answer": "15",
+    "audio": "a0535",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l04_u02",
+    "prompt": "Your booking reference is G J four eight two.",
+    "answer": "GJ482",
+    "audio": "a0536",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l04_u03",
+    "prompt": "The Wi-Fi password is Hotel2027.",
+    "answer": "Could you write it down, please?",
+    "audio": "a0545",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l04_u03",
+    "prompt": "The museum is near the park.",
+    "answer": "Could you show me on the map?",
+    "audio": "a0546",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l04_u03",
+    "prompt": "It’s on Greenwich Street.",
+    "answer": "Could you spell that, please?",
+    "audio": "a0547",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l04_u04",
+    "prompt": "Your new gate is D thirty-six.",
+    "answer": "D36",
+    "audio": "a0556",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l04_u04",
+    "prompt": "What’s your booking reference?",
+    "answer": "GJ482",
+    "audio": "a0557",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l04_u04",
+    "prompt": "Breakfast is from seven to ten.",
+    "answer": "7–10 AM",
+    "audio": "a0089",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  {
+    "unit": "m00_l04_u04",
+    "prompt": "Is that for here or to go?",
+    "answer": "To go, please.",
+    "audio": "a0558",
+    "days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  }
+]
