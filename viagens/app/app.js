@@ -53,7 +53,7 @@ const T = en => {
 
 /* ---------- áudio: arquivos gerados (quando existirem) ou voz do navegador ---------- */
 const Audio_ = {
-  voices: [], cur: null, queue: [],
+  voices: [], cur: null, token: 0,
   init() {
     if (!('speechSynthesis' in window)) return;
     const BAD = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jester|junior|kathy|organ|pipe organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox|microsoft anna|microsoft david|microsoft james|microsoft mark|microsoft mike|microsoft paul|microsoft richard|microsoft sam)/i;
@@ -73,43 +73,48 @@ const Audio_ = {
     const ranked = nice.length ? nice.concat(pool.filter(v => !NICE.test(v.name))) : pool;
     return speaker === 'traveler' ? ranked[0] : (ranked[1] || ranked[0]);
   },
-  stop() { this.queue = []; try { speechSynthesis.cancel(); } catch (e) {} if (this.cur && this.cur.pause) this.cur.pause(); this.cur = null; document.querySelectorAll('.play.playing').forEach(b => b.classList.remove('playing')); },
-  say(text, speaker, speed, done) {
-    const mode = C.meta.audio_mode || 'tts';
-    const id = this.idFor(text);
-    if (mode === 'files' && id && C.audio[id]) {
-      const a = new Audio('audio/' + C.audio[id].files[speed]);
-      this.cur = a; a.onended = done; a.play().catch(() => this.tts(text, speaker, speed, done));
+  stop() { this.token++; try { speechSynthesis.cancel(); } catch (e) {} if (this.cur && this.cur.pause) this.cur.pause(); this.cur = null; document.querySelectorAll('.play.playing').forEach(b => b.classList.remove('playing')); },
+  // um item: {id} (áudio do manifesto), {text, speaker} ou {pause: ms}
+  one(it, speed, done) {
+    if (it.pause) { setTimeout(done, it.pause); return; }
+    const a = it.id ? C.audio[it.id] : null;
+    const text = a ? a.script : it.text, speaker = a ? a.speaker : (it.speaker || 'traveler');
+    if ((C.meta.audio_mode || 'tts') === 'files' && it.id && a) {
+      const el = new Audio('audio/' + (a.files[speed] || `${it.id}_${speed}.mp3`));
+      this.cur = el; el.onended = done; el.onerror = () => this.tts(text, speaker, speed, done);
+      el.play().catch(() => this.tts(text, speaker, speed, done));
       return;
     }
     this.tts(text, speaker, speed, done);
   },
   tts(text, speaker, speed, done) {
-    if (!('speechSynthesis' in window)) { done && done(); return; }
+    if (!('speechSynthesis' in window) || !text) { done && done(); return; }
+    const tk = this.token;
     setTimeout(() => {
-      const u = new SpeechSynthesisUtterance(text.replace(/…/g, '...'));
+      if (tk !== this.token) return;
+      const u = new SpeechSynthesisUtterance(String(text).replace(/…/g, '...'));
       u.lang = 'en-US'; u.rate = speed === 'slow' ? 0.68 : 0.95; u.pitch = speaker === 'traveler' ? 1.05 : 0.95;
       const v = this.voiceFor(speaker); if (v) u.voice = v;
-      u.onend = () => done && done(); u.onerror = () => done && done();
+      let fired = false; const fin = () => { if (!fired) { fired = true; done && done(); } };
+      u.onend = fin; u.onerror = fin;
       speechSynthesis.speak(u);
     }, 60);
   },
-  idFor(text) { return C.byText[text]; },
-  playId(id, speed, btn) {
-    const a = C.audio[id]; if (!a) return;
-    this.playList([{ text: a.script, speaker: a.speaker }], speed, btn);
-  },
-  playText(text, speaker, speed, btn) { this.playList([{ text, speaker }], speed, btn); },
-  playList(list, speed, btn) {
+  playList(list, speed, btn, onStep) {
     this.stop();
+    const tk = this.token; list = list.slice(); let k = -1;
     if (btn) btn.classList.add('playing');
     const next = () => {
-      const it = list.shift();
-      if (!it) { if (btn) btn.classList.remove('playing'); return; }
-      this.say(it.text, it.speaker, speed || S.speed, () => setTimeout(next, 350));
+      if (tk !== this.token) return;
+      const it = list.shift(); k++;
+      if (!it) { if (btn) btn.classList.remove('playing'); onStep && onStep(-1); return; }
+      onStep && onStep(k, it);
+      this.one(it, speed || S.speed, () => setTimeout(next, it.pause ? 0 : 300));
     };
     next();
-  }
+  },
+  playId(id, speed, btn) { if (C.audio[id]) this.playList([{ id }], speed, btn); },
+  playText(text, speaker, speed, btn) { const id = C.byText[text]; this.playList([id ? { id } : { text, speaker }], speed, btn); }
 };
 
 /* ---------- utilidades de curso ---------- */
@@ -153,7 +158,7 @@ const Cmp = {
         ${S.showPT || o.pt ? '' : `<button class="mini" data-a="showpt">Ver tradução</button>`}
         ${o.expand ? `<button class="mini" data-a="bigshow" data-text="${esc(en)}">Ampliar</button>` : ''}
       </div></div>
-      ${Cmp.play(en, o.speaker || 'traveler')}</div>`,
+      ${o.id ? playIdBtn(o.id) : Cmp.play(en, o.speaker || 'traveler')}</div>`,
   speedSeg: () => `<div class="seg" role="group" aria-label="Velocidade do áudio">
       <button data-a="speed" data-v="natural" class="${S.speed === 'natural' ? 'on' : ''}">Ritmo normal</button>
       <button data-a="speed" data-v="slow" class="${S.speed === 'slow' ? 'on' : ''}">Devagar</button></div>`,
@@ -220,6 +225,7 @@ Views.module = ({ m }) => {
     <div class="list">${mod.lessons.map((l, i) => Cmp.item(meta.icon, l.title, l.context, '', 'open', `data-id="${l.id}"`, isDone(l.id))).join('')}</div></section>
   <section class="stack"><h3>Depois das cenas</h3>
     <div class="list">
+      ${Cmp.item('eye', 'Vocabulary preview', 'As frases-chave do módulo', '', 'vocab', `data-m="${m}"`)}
       ${Cmp.item('flag', 'Travel Mission', 'Simulação com as situações do módulo', '', 'mission', `data-m="${m}"`, !!S.missions[m])}
       ${Cmp.item('doc', 'Pocket guide', 'Ouvir e dizer, pronto para a viagem', '', 'guide', `data-m="${m}"`)}
     </div></section>`;
@@ -232,122 +238,83 @@ const buildFlow = id => {
   const x = findUnit(id);
   const steps = [];
   if (x.kind === 'm') {
-    const l = x.u, mod = C.course.modules[x.m];
-    const lc = l.activities.find(a => a.type === 'ListenChoose');
+    const l = x.u;
+    const base = l.activities.find(a => a.type !== 'GuidedRoleplay');
     const rp = l.activities.find(a => a.type === 'GuidedRoleplay');
-    steps.push({ t: 'intro', eyebrow: `MÓDULO ${x.m} · ${C.meta.modules[x.m].pt.toUpperCase()}`, title: l.title, context: l.context, mission: l.mission });
-    steps.push({ t: 'phrases', title: 'Vocabulary preview', sub: 'As frases que você vai usar nesta cena.', items: l.travel_phrases });
-    steps.push({ t: 'dialogue', turns: l.dialogue });
-    steps.push({ t: 'toolkit', turns: l.dialogue });
-    if (lc) steps.push({ t: 'choose', title: 'Listen & Choose', sub: 'Ouça e escolha a melhor resposta.', items: lc.items });
-    if (rp) steps.push({ t: 'roleplay', title: 'Your turn', sub: 'Agora quem responde é você, em voz alta.', turns: rp.items });
-    if (l.beyond) steps.push({ t: 'beyond', b: l.beyond, last: l.dialogue[l.dialogue.length - 1] });
-    steps.push({ t: 'wrap' });
+    const arch = l.architecture || [];
+    const lab = (i, d) => arch[i] || d;
+    steps.push({ t: 'intro', label: lab(0, 'Your Mission'), eyebrow: `MÓDULO ${x.m} · ${C.meta.modules[x.m].pt.toUpperCase()}`, title: l.title, context: l.context, mission: l.mission });
+    steps.push({ t: 'scene', label: lab(1, 'Listen to Scene'), turns: l.dialogue });
+    if (base) steps.push({ t: 'act', label: lab(2, 'Decode Conversation'), act: base });
+    steps.push({ t: 'toolkit', label: lab(3, 'Build Toolkit'), turns: l.dialogue });
+    steps.push({ t: 'speak', label: lab(4, 'Speak Along'), turns: l.dialogue });
+    if (rp) steps.push({ t: 'act', label: lab(5, 'Your Turn'), act: rp });
+    if (l.beyond) steps.push({ t: 'beyond', label: lab(6, 'Beyond the Script'), b: l.beyond, last: l.dialogue[l.dialogue.length - 1] });
+    steps.push({ t: 'wrap', label: lab(7, 'Mission Check'), mission: l.mission, turns: l.dialogue });
     return { id, x, steps, i: 0, ctx: {}, errors: 0, back: { name: 'module', params: { m: x.m } } };
   }
   const u = x.u;
-  steps.push({ t: 'intro', eyebrow: `MÓDULO 0 · ${(C.meta.foundation.lessons[x.li] || '').toUpperCase()}`, title: u.title, context: u.mission, mission: 'Ouvir e reconhecer na hora, como acontece na viagem.' });
-  steps.push({ t: 'phrases', title: 'Vocabulary', sub: 'Toque para ouvir. Repita em voz alta.', items: u.vocabulary.map(v => v.text), chips: u.vocabulary.every(v => v.text.length < 18) });
-  u.activities.forEach(a => steps.push({ t: 'answer', title: a.title, sub: a.type === 'guided_application' ? 'Agora em uma situação de viagem.' : 'Ouça e responda.', items: a.items, pool: C.course.foundation[x.li].units.flatMap(z => z.activities.flatMap(q => q.items.map(it => it.answer))) }));
-  steps.push({ t: 'wrap' });
+  steps.push({ t: 'intro', label: 'Your Mission', eyebrow: `MÓDULO 0 · ${(C.meta.foundation.lessons[x.li] || '').toUpperCase()}`, title: u.title, context: u.mission, mission: 'Ouvir com atenção e usar a informação na hora, como acontece na viagem.' });
+  u.activities.forEach(a => steps.push({ t: 'act', label: a.title, act: a }));
+  steps.push({ t: 'wrap', label: 'Mission Check', mission: u.mission });
   return { id, x, steps, i: 0, ctx: {}, errors: 0, back: { name: 'flesson', params: { li: x.li } } };
 };
 
 const ctx = (init) => { const k = F.i; if (!F.ctx[k]) F.ctx[k] = init(); return F.ctx[k]; };
+const playIdBtn = (id, cls = '') => id ? `<button class="play ${cls}" data-a="sayid" data-id="${esc(id)}" aria-label="Ouvir">${I('play')}</button>` : '';
 
 const Steps = {
   intro: s => `<div class="hero"><span class="eyebrow">${esc(s.eyebrow)}</span><h1>${esc(s.title)}</h1>
       <p class="muted">${esc(s.context)}</p></div>
-    <div class="mission"><div class="eyebrow">OBJETIVO</div><p style="margin-top:4px">${esc(s.mission)}</p></div>
-    ${Cmp.speedSeg()}
-    <p class="note">Áudio provisório com a voz do navegador. Os áudios finais (Julia, Daniel e interlocutores) entram quando forem gerados.</p>`,
+    <div class="mission"><div class="eyebrow">${esc(s.label.toUpperCase())}</div><p style="margin-top:4px">${esc(s.mission)}</p></div>
+    <div class="stack"><b>Ritmo do áudio</b>${Cmp.speedSeg()}<p class="small muted">Você pode trocar a qualquer momento.</p></div>`,
 
-  phrases: s => `<div class="stack"><h2>${esc(s.title)}</h2><p class="muted small">${esc(s.sub)}</p></div>
-    ${Cmp.speedSeg()}
-    ${s.chips ? `<div class="row" style="flex-wrap:wrap;gap:8px">${s.items.map(t => `<button class="chip" data-a="say" data-text="${esc(t)}" data-sp="traveler">${I('play', 'style="width:14px;height:14px"')}${esc(t)}</button>`).join('')}</div>
-      <button class="mini" data-a="togglept">${S.showPT ? 'Esconder traduções' : 'Ver traduções'}</button>
-      ${S.showPT ? `<div class="note">${s.items.map(t => `${esc(t)}: ${esc(T(t))}`).join('<br>')}</div>` : ''}`
-      : `<div class="list">${s.items.map(t => Cmp.phrase(t)).join('')}</div>`}`,
-
-  dialogue: s => {
+  scene: s => {
     const c = ctx(() => ({ show: false }));
-    const list = s.turns.flatMap(t => [{ text: t.hear, speaker: 'interlocutor' }, { text: S.level === 'essential' ? t.essential : t.natural, speaker: 'traveler' }]);
-    return `<div class="stack"><h2>O diálogo</h2><p class="muted small">Ouça a cena inteira primeiro. A transcrição fica escondida até você pedir.</p></div>
-    <div class="row">${`<button class="play big" data-a="playall" aria-label="Ouvir o diálogo inteiro">${I('play')}</button>`}
-      <div class="stack" style="gap:6px;flex:1">${Cmp.speedSeg()}</div></div>
-    ${Cmp.levelSeg()}
-    <div class="bubbles">${list.map((b, i) => `<div class="bub ${b.speaker === 'traveler' ? 'me' : 'them'}">
-        <div style="flex:1"><div class="who">${b.speaker === 'traveler' ? 'Você' : 'Atendente'}</div>
+    const list = s.turns.flatMap(t => [{ id: t.audio[0], text: t.hear, who: 'them' }, { id: t.audio[2], text: t.natural, who: 'me' }]);
+    return `<div class="stack"><span class="eyebrow">${esc(s.label.toUpperCase())}</span><h2>Ouça a cena</h2><p class="muted small">Ouça a conversa inteira antes de ler. A transcrição fica guardada até você pedir.</p></div>
+    <div class="row"><button class="play big" data-a="playscene" aria-label="Ouvir a cena inteira">${I('play')}</button><div style="flex:1">${Cmp.speedSeg()}</div></div>
+    <div class="bubbles">${list.map(b => `<div class="bub ${b.who}">
+        <div style="flex:1"><div class="who">${b.who === 'me' ? 'Você' : 'Atendente'}</div>
         <div class="en ${c.show ? '' : 'hid'}">${esc(b.text)}</div>
         ${c.show && S.showPT ? `<div class="pt">${esc(T(b.text))}</div>` : ''}</div>
-        ${Cmp.play(b.text, b.speaker)}</div>`).join('')}</div>
+        ${playIdBtn(b.id)}</div>`).join('')}</div>
     <div class="row" style="gap:16px"><button class="mini" data-a="transcript">${c.show ? 'Esconder transcrição' : 'Mostrar transcrição'}</button>
       ${c.show ? `<button class="mini" data-a="togglept">${S.showPT ? 'Esconder tradução' : 'Ver tradução'}</button>` : ''}</div>`;
   },
 
-  toolkit: s => `<div class="stack"><h2>Toolkit</h2><p class="muted small">Para cada fala, duas formas de responder. A Essential resolve; a Natural soa como um nativo. Ouça e repita em voz alta.</p></div>
+  toolkit: s => `<div class="stack"><span class="eyebrow">${esc(s.label.toUpperCase())}</span><h2>Monte seu kit de frases</h2><p class="muted small">Para cada fala, duas formas de responder. A Essential resolve; a Natural soa mais fluente. Ouça e repita em voz alta.</p></div>
     ${Cmp.speedSeg()}
     ${s.turns.map(t => `<div class="card stack">
-      <div class="row"><div style="flex:1"><div class="eyebrow">VOCÊ OUVE</div><div style="font-weight:600">${esc(t.hear)}</div></div>${Cmp.play(t.hear, 'interlocutor')}</div>
-      ${Cmp.phrase(t.essential, { tag: 'Essential' })}
-      ${Cmp.phrase(t.natural, { tag: 'Natural' })}</div>`).join('')}`,
+      <div class="row"><div style="flex:1"><div class="eyebrow">VOCÊ OUVE</div><div style="font-weight:600">${esc(t.hear)}</div></div>${playIdBtn(t.audio[0])}</div>
+      ${Cmp.phrase(t.essential, { tag: 'Essential', id: t.audio[1] })}
+      ${Cmp.phrase(t.natural, { tag: 'Natural', id: t.audio[2] })}</div>`).join('')}`,
 
-  choose: s => {
-    const c = ctx(() => ({ i: 0, picked: null, opts: s.items.map(it => shuffle(it.options)) }));
-    const it = s.items[c.i]; if (!it) return '';
-    const a = C.audio[it.audio];
-    return `<div class="stack"><span class="eyebrow">${c.i + 1} DE ${s.items.length}</span><h2>${esc(s.title)}</h2><p class="muted small">${esc(s.sub)}</p></div>
-      <div class="row"><button class="play big" data-a="sayid" data-id="${it.audio}" aria-label="Ouvir">${I('play')}</button>
-        <div class="stack" style="flex:1;gap:4px"><b>O que a pessoa disse?</b>${c.picked !== null ? `<span class="small muted">"${esc(a && a.script)}"</span>` : '<span class="small muted">Ouça quantas vezes quiser.</span>'}</div></div>
-      <div class="stack">${c.opts[c.i].map(o => {
-        const cls = c.picked === null ? '' : (o === it.correct ? 'ok' : (o === c.picked ? 'no' : ''));
-        return `<button class="opt ${cls}" data-a="pick" data-v="${esc(o)}" ${c.picked !== null ? 'disabled' : ''}>${esc(o)}</button>`;
-      }).join('')}</div>
-      ${c.picked !== null ? `<div class="fb ${c.picked === it.correct ? 'ok' : 'no'}">${c.picked === it.correct ? 'Isso! Essa resposta resolve.' : 'Quase. A resposta que combina é: ' + esc(it.correct)}<br><span class="small">${esc(it.feedback)}</span></div>
-        ${c.i < s.items.length - 1 ? `<button class="btn soft block" data-a="nextitem">Próximo</button>` : ''}` : ''}`;
+  speak: s => {
+    const c = ctx(() => ({ cur: -1, ver: 'natural' }));
+    return `<div class="stack"><span class="eyebrow">${esc(s.label.toUpperCase())}</span><h2>Fale junto</h2><p class="muted small">O áudio toca a pergunta e a resposta e faz uma pausa para você repetir a resposta em voz alta.</p></div>
+    ${Cmp.speedSeg()}
+    <div class="seg" role="group" aria-label="Versão"><button data-a="spver" data-v="essential" class="${c.ver === 'essential' ? 'on' : ''}">Essential</button><button data-a="spver" data-v="natural" class="${c.ver === 'natural' ? 'on' : ''}">Natural</button></div>
+    <button class="btn block" data-a="speakall">${I('mic')} Começar a repetição</button>
+    <div class="list">${s.turns.map((t, k) => `<div class="phrase" id="sp${k}" style="${c.cur === k ? 'border-color:var(--blue);background:var(--sky-bg)' : ''}">
+      <div class="txt"><div class="tag">${esc(t.hear)}</div><div class="en">${esc(c.ver === 'natural' ? t.natural : t.essential)}</div></div>
+      ${playIdBtn(c.ver === 'natural' ? t.audio[2] : t.audio[1])}</div>`).join('')}</div>`;
   },
 
-  answer: s => {
-    const c = ctx(() => ({ i: 0, val: '', state: null, opts: s.items.map(it => isPhrase(it.answer) ? makeOptions(it.answer, s.pool) : null) }));
-    const it = s.items[c.i]; if (!it) return '';
-    const opts = c.opts[c.i];
-    const fb = c.state ? `<div class="fb ${c.state === 'ok' ? 'ok' : c.state === 'shown' ? 'info' : 'no'}">${c.state === 'ok' ? 'Isso mesmo!' : c.state === 'shown' ? 'Resposta: ' + esc(it.answer) : 'Ainda não. Ouça de novo e tente outra vez.'}
-      ${c.state !== 'no' ? `<br><span class="small">Você ouviu: "${esc(it.stimulus)}"</span>` : ''}</div>` : '';
-    return `<div class="stack"><span class="eyebrow">${c.i + 1} DE ${s.items.length}</span><h2>${esc(s.title)}</h2><p class="muted small">${esc(s.sub)}</p></div>
-      ${Cmp.speedSeg()}
-      <div class="row"><button class="play big" data-a="sayid" data-id="${it.audio}" aria-label="Ouvir">${I('play')}</button>
-        <b style="flex:1">${opts ? 'O que você responderia?' : 'Anote o que você ouviu.'}</b></div>
-      ${opts ? `<div class="stack">${opts.map(o => {
-          const cls = c.state && c.state !== 'no' ? (o === it.answer ? 'ok' : (o === c.val ? 'no' : '')) : (c.state === 'no' && o === c.val ? 'no' : '');
-          return `<button class="opt ${cls}" data-a="pickans" data-v="${esc(o)}" ${c.state === 'ok' || c.state === 'shown' ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div>`
-      : `<form class="stack" data-f="ans"><label class="field">Sua resposta<input id="ansIn" value="${esc(c.val)}" autocomplete="off" autocapitalize="off" spellcheck="false" ${c.state === 'ok' || c.state === 'shown' ? 'disabled' : ''}></label>
-          ${c.state === 'ok' || c.state === 'shown' ? '' : `<div class="row"><button class="btn" type="submit" style="flex:1">Conferir</button><button class="btn ghost" type="button" data-a="reveal">Ver resposta</button></div>`}</form>`}
-      ${fb}
-      ${(c.state === 'ok' || c.state === 'shown') && c.i < s.items.length - 1 ? `<button class="btn soft block" data-a="nextitem">Próximo</button>` : ''}`;
-  },
-
-  roleplay: s => {
-    const c = ctx(() => ({ i: 0, revealed: false }));
-    const t = s.turns[c.i]; if (!t) return '';
-    return `<div class="stack"><span class="eyebrow">${c.i + 1} DE ${s.turns.length}</span><h2>${esc(s.title)}</h2><p class="muted small">${esc(s.sub)}</p></div>
-      <div class="bubbles">
-        <div class="bub them"><div style="flex:1"><div class="who">Atendente</div><div class="en">${esc(t.hear)}</div></div>${Cmp.play(t.hear, 'interlocutor')}</div>
-        ${c.revealed ? `<div class="bub me"><div style="flex:1"><div class="who">Resposta-modelo · Essential</div><div class="en">${esc(t.essential)}</div></div>${Cmp.play(t.essential)}</div>
-          <div class="bub me"><div style="flex:1"><div class="who">Resposta-modelo · Natural</div><div class="en">${esc(t.natural)}</div>${S.showPT ? `<div class="pt">${esc(T(t.natural))}</div>` : ''}</div>${Cmp.play(t.natural)}</div>`
-        : `<div class="bub me" style="opacity:.75"><div class="row" style="gap:8px">${I('mic')}<span>Sua vez: responda em voz alta</span></div></div>`}
-      </div>
-      ${c.revealed ? `<p class="small muted">Sua resposta não precisa ser igual: se passou a mesma ideia, funcionou. O app não reconhece fala, então a avaliação é sua.</p>
-        <div class="grid2"><button class="btn ghost" data-a="selfcheck" data-v="help">Preciso praticar</button><button class="btn" data-a="selfcheck" data-v="ok">Consegui</button></div>`
-      : `<button class="btn block" data-a="revealturn">Já respondi, ver modelo</button>`}`;
+  act: s => {
+    const M = App.Mech[s.act.type];
+    const c = ctx(() => ({ i: 0, s: {} }));
+    if (!M) return `<div class="fb no">Atividade "${esc(s.act.type)}" ainda sem componente.</div>`;
+    return `<div class="stack" style="gap:2px" data-act="${esc(s.act.title)}"><span class="eyebrow">${esc((s.label || '').toUpperCase())}</span></div>` + M.render(s, c);
   },
 
   beyond: s => {
     const c = ctx(() => ({ revealed: false }));
-    return `<div class="stack"><span class="eyebrow">BEYOND THE SCRIPT</span><h2>E se a conversa sair do roteiro?</h2>
+    return `<div class="stack"><span class="eyebrow">${esc(s.label.toUpperCase())}</span><h2>E se a conversa sair do roteiro?</h2>
       <p class="muted small">Na vida real a pessoa pode pedir para você repetir. Responda em voz alta antes de ver o modelo.</p></div>
       <div class="bubbles">
-        <div class="bub me"><div style="flex:1"><div class="who">Você</div><div class="en">${esc(s.last.natural)}</div></div>${Cmp.play(s.last.natural)}</div>
-        <div class="bub them"><div style="flex:1"><div class="who">Atendente</div><div class="en">${esc(s.b.hear)}</div></div>${Cmp.play(s.b.hear, 'interlocutor')}</div>
+        <div class="bub me"><div style="flex:1"><div class="who">Você</div><div class="en">${esc(s.last.natural)}</div></div>${playIdBtn(s.last.audio[2])}</div>
+        <div class="bub them"><div style="flex:1"><div class="who">Atendente</div><div class="en">${esc(s.b.hear)}</div></div>${playIdBtn(s.b.audio)}</div>
         ${c.revealed ? `<div class="bub me"><div style="flex:1"><div class="who">Modelo</div><div class="en">${esc(s.b.natural)}</div><div class="pt">${esc(T(s.b.natural))}</div></div>${Cmp.play(s.b.natural)}</div>` : ''}
       </div>
       ${c.revealed ? '' : `<button class="btn block" data-a="revealb">Já respondi, ver modelo</button>`}`;
@@ -355,27 +322,16 @@ const Steps = {
 
   wrap: s => {
     const x = F.x;
-    return `<div class="hero" style="text-align:center;align-items:center"><span class="ico" style="width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center">${I('check', 'style="width:30px;height:30px"')}</span>
-      <h1>Etapa concluída</h1><p class="muted">${esc(x.title)}</p></div>
+    return `<div class="hero" style="text-align:center;align-items:center"><span class="eyebrow">${esc(s.label.toUpperCase())}</span>
+      <span style="width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center">${I('check', 'style="width:30px;height:30px"')}</span>
+      <h1>${esc(x.title)}</h1><p class="muted">${esc(s.mission)}</p></div>
+      ${s.turns ? `<div class="card stack"><b>Você consegue responder sem olhar?</b>${s.turns.map(t => `<div class="row small"><span style="flex:1">${esc(t.hear)}</span>${playIdBtn(t.audio[0])}</div>`).join('')}</div>` : ''}
       <div class="card stack"><b>Como foi?</b><p class="small muted">Sua resposta ajusta quando estas frases voltam na revisão. Não é nota.</p>
-      <div class="grid2"><button class="btn ghost" data-a="finish" data-v="hard">Ainda difícil</button><button class="btn" data-a="finish" data-v="good">Tranquilo</button></div></div>
-      ${F.errors ? `<p class="note">Você pediu ajuda ou errou ${F.errors} ${F.errors > 1 ? 'vezes' : 'vez'} nesta etapa. As frases voltam na revisão antes, para fixar.</p>` : ''}`
+      <div class="grid2"><button class="btn ghost" data-a="finish" data-v="hard">Ainda difícil</button><button class="btn" data-a="finish" data-v="good">Missão cumprida</button></div></div>
+      ${F.errors ? `<p class="note">Você pediu apoio ou errou ${F.errors} ${F.errors > 1 ? 'vezes' : 'vez'} nesta etapa. As frases voltam na revisão antes, para fixar.</p>` : ''}`;
   }
 };
 
-const isPhrase = a => /\s/.test(a) && /[a-z]{3,}/i.test(a) && !/@/.test(a) && (/[?!.]$/.test(a) || /^(January|February|March|April|May|June|July|August|September|October|November|December) \d/.test(a) || /\d.?\d* ?(AM|PM)$/.test(a));
-const makeOptions = (ans, pool) => {
-  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const m = ans.match(/^([A-Z][a-z]+) (\d+)(.*)$/);
-  if (m && months.includes(m[1])) {
-    const d = +m[2], mi = months.indexOf(m[1]);
-    return shuffle([ans, `${m[1]} ${d > 10 ? d - 10 : d + 10}${m[3]}`, `${months[(mi + 1) % 12]} ${d}${m[3]}`]);
-  }
-  if (/AM|PM/.test(ans)) return shuffle([ans, ans.replace('AM', 'PM'), ans.replace(/^7/, '9')].filter((v, i, a) => a.indexOf(v) === i));
-  const others = shuffle([...new Set(pool.filter(p => p !== ans && isPhrase(p)))]).slice(0, 2);
-  const extra = ['Could you say that again, please?', 'Excuse me.', 'Is that right?'].filter(p => p !== ans && !others.includes(p));
-  return shuffle([ans, ...others, ...extra].slice(0, 3));
-};
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, '').trim();
 const checkAnswer = (user, ans) => {
   const u = norm(user), a = norm(ans);
@@ -391,6 +347,15 @@ const checkAnswer = (user, ans) => {
     if (ap === 'pm' && h < 12) h += 12; if (ap === 'am' && h === 12) h = 0;
     const target = +tm[1] * 60 + +tm[2];
     return h * 60 + mi === target || (!ap && (h + 12) * 60 + mi === target);
+  }
+  const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+  const md = a.match(/^([a-z]+) (\d{1,2})$/);
+  if (md && MONTHS.includes(md[1])) {
+    const mo = MONTHS.indexOf(md[1]) + 1, d = +md[2];
+    const w = MONTHS.findIndex(m => u.includes(m.slice(0, 3)));
+    const nums = (u.match(/\d+/g) || []).map(Number);
+    if (w >= 0) return w + 1 === mo && nums.includes(d);
+    return nums.length >= 2 && ((nums[0] === d && nums[1] === mo) || (nums[0] === mo && nums[1] === d));
   }
   const num = x => parseFloat(x.replace(/[$€£\s]/g, '').replace(',', '.'));
   if (/^[\d.]+$/.test(a) && !isNaN(num(u))) return Math.abs(num(u) - parseFloat(a)) < 0.001;
@@ -451,6 +416,9 @@ Views.mission = ({ m }) => {
 };
 Views.missionAfter = () => { const st = Views._ms; const t = C.course.modules[st.m].travel_mission[st.i]; if (t && !st.revealed) Audio_.playText(t.hear, 'interlocutor', S.speed, document.querySelector('.bub.them:last-of-type .play')); };
 
+Views.vocab = ({ m }) => `<div class="hero"><span class="eyebrow">VOCABULARY PREVIEW · MÓDULO ${m}</span><h1>${esc(C.meta.modules[m].pt)}</h1><p class="muted small">Ouça e repita. A tradução aparece quando você pedir.</p></div>
+  ${Cmp.speedSeg()}<div class="list">${(C.course.modules[m].vocabulary_preview || []).map(v => Cmp.phrase(v.text, { id: v.audio })).join('')}</div>`;
+
 Views.guide = ({ m }) => {
   const mod = C.course.modules[m];
   return `<div class="hero"><span class="eyebrow">POCKET GUIDE · MÓDULO ${m}</span><h1>${esc(C.meta.modules[m].pt)}</h1>
@@ -470,7 +438,7 @@ Views.review = () => {
   if (!due.length) return `<div class="hero"><span class="eyebrow">REVISÕES ESPAÇADAS</span><h1>Tudo em dia</h1>
     <p class="muted">${total ? `Você tem ${total} frases no ciclo de revisão. A próxima aparece em ${Math.max(1, Math.min(...Object.values(S.reviews).map(r => r.due)) - today())} dia(s).` : 'Conclua uma etapa no Study Mode e as frases dela entram aqui, voltando nos dias 1, 3, 7, 14 e 30.'}</p></div>
     <p class="note">Errou ou pediu ajuda numa etapa? As frases dela voltam antes. Para testar o ciclo, use os ajustes de teste (engrenagem) e avance os dias.</p>`;
-  if (!st.k || !due.includes(st.k)) { st.k = due[0]; st.shown = false; }
+  if (!st.k || !due.includes(st.k)) { st.k = due[0]; st.shown = false; st.help = false; }
   const r = S.reviews[st.k]; const [unit, prompt] = st.k.split('|');
   const item = C.reviews.find(x => x.unit === unit && x.prompt === prompt) || { prompt, answer: '' };
   const u = findUnit(unit);
@@ -479,7 +447,7 @@ Views.review = () => {
     ${Cmp.speedSeg()}
     <div class="card stack" style="align-items:center;text-align:center;padding:24px">
       <button class="play big" data-a="say" data-text="${esc(item.prompt)}" data-sp="interlocutor" aria-label="Ouvir">${I('play')}</button>
-      <div style="font-size:20px;font-weight:600">${esc(item.prompt)}</div>
+      ${st.shown || st.help ? `<div style="font-size:20px;font-weight:600">${esc(item.prompt)}</div>` : `<p class="small muted">Ouça a pessoa. O texto fica escondido até você tentar.</p><button class="mini" data-a="rhelp">Mostrar o texto (apoio)</button>`}
       ${st.shown ? `<div class="fb info" style="width:100%"><b>${esc(item.answer)}</b><br><span class="small">${esc(T(item.answer))}</span></div>${Cmp.play(item.answer)}` : '<p class="small muted">Responda em voz alta, depois confira.</p>'}
     </div>
     ${st.shown ? `<div class="grid2"><button class="btn ghost" data-a="rate" data-v="again">Precisei de ajuda</button><button class="btn" data-a="rate" data-v="good">Lembrei</button></div>
@@ -581,13 +549,15 @@ const closeSheet = () => { sheet.hidden = true; sheet.innerHTML = ''; };
 sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
 const toast = msg => { const t = document.createElement('div'); t.className = 'fb info'; t.style.cssText = 'position:fixed;left:16px;right:16px;bottom:84px;max-width:528px;margin:0 auto;z-index:30;box-shadow:var(--shadow)'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2400); };
 
-const settingsHTML = () => `<h2>Ajustes de teste</h2>
-  <p class="small muted">Só para os testes internos. Hoje no app: dia ${S.dayOffset ? '+' + S.dayOffset : '0'}.</p>
-  <button class="btn soft block" data-a="adv" data-v="1">Avançar 1 dia</button>
-  <button class="btn soft block" data-a="adv" data-v="7">Avançar 7 dias</button>
-  <button class="btn ghost block" data-a="adv" data-v="0">Voltar para hoje</button>
-  <button class="btn ghost block" data-a="reset" style="color:var(--no);border-color:var(--no)">Apagar todo o progresso</button>
-  <p class="note">Áudio: voz do navegador, provisória. Quando os MP3 do manifesto forem gerados, basta colocá-los na pasta audio/ e trocar "audio_mode" para "files" em content/meta.json.</p>
+const settingsHTML = () => `<h2>Ajustes</h2>
+  <div class="stack"><b>Ritmo do áudio</b>${Cmp.speedSeg()}</div>
+  <div class="stack"><b>Traduções</b><button class="btn ghost block" data-a="togglept2">${S.showPT ? 'Esconder traduções automáticas' : 'Mostrar traduções sempre'}</button></div>
+  <details class="card"><summary style="font-weight:600;cursor:pointer">Ferramentas de avaliação</summary>
+    <div class="stack" style="margin-top:12px"><p class="small muted">Para validar o ciclo de revisões sem esperar. Dia no app: ${S.dayOffset ? '+' + S.dayOffset : 'hoje'}.</p>
+    <button class="btn soft block" data-a="adv" data-v="1">Avançar 1 dia</button>
+    <button class="btn soft block" data-a="adv" data-v="7">Avançar 7 dias</button>
+    <button class="btn ghost block" data-a="adv" data-v="0">Voltar para hoje</button>
+    <button class="btn ghost block" data-a="reset" style="color:var(--no);border-color:var(--no)">Apagar todo o progresso</button></div></details>
   <button class="btn block" data-a="close">Fechar</button>`;
 
 /* ---------- ações (um único ouvinte de cliques) ---------- */
@@ -598,6 +568,7 @@ const A = {
   module: el => go('module', { m: el.dataset.m }),
   mission: el => { Views._ms = null; go('mission', { m: el.dataset.m }); },
   guide: el => go('guide', { m: el.dataset.m }),
+  vocab: el => go('vocab', { m: el.dataset.m }),
   open_guide: el => go('guide', { m: el.dataset.m }),
   tsit: el => go('tsit', { m: el.dataset.m }),
   survival: () => go('survival'),
@@ -613,6 +584,7 @@ const A = {
       <p class="small muted" style="text-align:center">Mostre a tela para a pessoa ou toque para ouvir.</p><button class="btn block" data-a="close">Fechar</button>`),
   close: () => { Audio_.stop(); closeSheet(); },
   settings: () => openSheet(settingsHTML()),
+  togglept2: () => { S.showPT = !S.showPT; save(); openSheet(settingsHTML()); render(); },
   adv: el => { const v = +el.dataset.v; S.dayOffset = v ? (S.dayOffset || 0) + v : 0; save(); openSheet(settingsHTML()); render(); },
   reset: () => openSheet(`<h2>Apagar todo o progresso?</h2><p class="muted">Etapas, revisões e o Travel Card deste aparelho serão apagados.</p>
       <div class="grid2"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn" data-a="resetok" style="background:var(--no);border-color:var(--no)">Apagar</button></div>`),
@@ -620,17 +592,20 @@ const A = {
   // fluxo
   fnext: () => { Audio_.stop(); if (F.i < F.steps.length - 1) F.i++; render(); },
   fprev: () => { Audio_.stop(); if (F.i > 0) F.i--; render(); },
-  playall: el => {
-    const s = F.steps[F.i];
-    Audio_.playList(s.turns.flatMap(t => [{ text: t.hear, speaker: 'interlocutor' }, { text: S.level === 'essential' ? t.essential : t.natural, speaker: 'traveler' }]), S.speed, el);
-  },
+  playscene: el => { const st = F.steps[F.i]; Audio_.playList(st.turns.flatMap(t => [{ id: t.audio[0] }, { id: t.audio[2] }]), S.speed, el); },
   transcript: () => { const c = F.ctx[F.i]; c.show = !c.show; render(); },
-  pick: el => { const c = F.ctx[F.i], s = F.steps[F.i]; c.picked = el.dataset.v; if (c.picked !== s.items[c.i].correct) F.errors++; render(); },
-  nextitem: () => { const c = F.ctx[F.i]; c.i++; c.picked = null; c.state = null; c.val = ''; c.revealed = false; render(); },
-  pickans: el => { const c = F.ctx[F.i], s = F.steps[F.i]; c.val = el.dataset.v; if (c.val === s.items[c.i].answer) c.state = 'ok'; else { c.state = 'no'; F.errors++; } render(); },
-  reveal: () => { const c = F.ctx[F.i]; c.state = 'shown'; F.errors++; render(); },
-  revealturn: () => { F.ctx[F.i].revealed = true; render(); const s = F.steps[F.i]; Audio_.playText(s.turns[F.ctx[F.i].i].natural, 'traveler', S.speed); },
-  selfcheck: el => { const c = F.ctx[F.i], s = F.steps[F.i]; if (el.dataset.v === 'help') F.errors++; if (c.i < s.turns.length - 1) { c.i++; c.revealed = false; render(); } else A.fnext(); },
+  spver: el => { F.ctx[F.i].ver = el.dataset.v; render(); },
+  speakall: el => {
+    const st = F.steps[F.i], c = F.ctx[F.i];
+    const list = st.turns.flatMap(t => { const id = c.ver === 'natural' ? t.audio[2] : t.audio[1]; const words = (C.audio[id] ? C.audio[id].script : '').split(' ').length;
+      return [{ id: t.audio[0] }, { id }, { pause: 1200 + words * (S.speed === 'slow' ? 650 : 450) }]; });
+    Audio_.playList(list, S.speed, null, (k) => { document.querySelectorAll('[id^=sp]').forEach(e => e.style.cssText = ''); if (k >= 0) { const e = document.getElementById('sp' + Math.floor(k / 3)); if (e) { e.style.cssText = 'border-color:var(--blue);background:var(--sky-bg)'; if (k % 3 === 2) e.querySelector('.tag').textContent = 'Sua vez: repita em voz alta'; } } });
+  },
+  m: el => { const st = F.steps[F.i], c = F.ctx[F.i], M = App.Mech[st.act.type]; const op = el.dataset.op;
+    if (op === 'next') { c.i++; render(); return; }
+    if (op === 'support') { const x = App.cur(c); x.help = true; App.help(); render(); return; }
+    if (op === 'reveal') { const x = App.cur(c); x.shown = true; App.help(); if (M.onReveal) M.onReveal(st, c, x); render(); return; }
+    if (M.on && M.on[op] && M.on[op](el, st, c) !== false) render(); },
   revealb: () => { F.ctx[F.i].revealed = true; render(); },
   finish: el => finishUnit(el.dataset.v),
   // missão
@@ -640,6 +615,7 @@ const A = {
   missionagain: () => { const st = Views._ms; st.i = 0; st.revealed = false; st.log = []; render(); },
   // revisão
   rshow: () => { Views._rv.shown = true; render(); },
+  rhelp: () => { Views._rv.help = true; render(); },
   rate: el => rate(el.dataset.v),
   // cards
   tcedit: () => { Views._tc.edit = true; render(); },
@@ -647,7 +623,7 @@ const A = {
       <div class="grid2"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn" data-a="tcdelok" style="background:var(--no);border-color:var(--no)">Apagar</button></div>`),
   tcdelok: () => { S.card = { f: {}, show: {} }; save(); closeSheet(); Views._tc = { edit: true }; render(); },
   tcimg: () => cardImage(),
-  print: () => { try { window.print(); } catch (e) {} setTimeout(() => toast('Se a janela de impressão não abrir aqui no teste, ela funciona quando o curso estiver na plataforma.'), 400); },
+  print: () => { try { window.print(); } catch (e) {} setTimeout(() => toast('Se a janela de impressão não abrir, use o menu do navegador: Compartilhar ou Imprimir.'), 400); },
   copyguide: el => copyText(C.course.modules[el.dataset.m].pocket_guide.map(g => `You hear: ${g.hear}\nYou say: ${g.say}\n(${T(g.say)})`).join('\n\n')),
   copysurv: () => copyText(C.survival.categories.map(c => c.title + '\n' + c.items.map(i => `• ${i.text} — ${T(i.text)}`).join('\n')).join('\n\n'))
 };
@@ -669,7 +645,7 @@ const cardImage = () => {
   });
   const url = cv.toDataURL('image/png');
   openSheet(`<h2>Imagem do cartão</h2><img src="${url}" alt="My Travel Card" style="width:100%;border-radius:16px;border:1px solid var(--line)">
-    <p class="small muted">No celular, toque e segure a imagem para salvar. Na plataforma, o download será automático.</p>
+    <p class="small muted">No celular, você também pode tocar e segurar a imagem para salvar.</p>
     <a class="btn block" href="${url}" download="my-travel-card.png">Baixar imagem</a><button class="btn ghost block" data-a="close">Fechar</button>`);
 };
 
@@ -680,19 +656,25 @@ document.addEventListener('click', e => {
 backBtn.addEventListener('click', () => { if (stack[stack.length - 1].name === 'flow') { stack.pop(); F = null; render(); } else back(); });
 document.addEventListener('submit', e => {
   const form = e.target; e.preventDefault();
-  if (form.dataset.f === 'ans') {
-    const c = F.ctx[F.i], s = F.steps[F.i], v = document.getElementById('ansIn').value;
-    c.val = v;
-    if (checkAnswer(v, s.items[c.i].answer)) c.state = 'ok'; else { c.state = 'no'; F.errors++; }
-    render();
-    if (c.state === 'no') { const i = document.getElementById('ansIn'); i && i.focus(); }
-  }
+  if (form.dataset.f === 'm') { const st = F.steps[F.i], c = F.ctx[F.i], M = App.Mech[st.act.type]; if (M.submit && M.submit(form, st, c) !== false) render(); return; }
   if (form.dataset.f === 'tcard') {
     const d = new FormData(form);
     FIELDS.forEach(([k]) => { S.card.f[k] = (d.get(k) || '').trim(); S.card.show[k] = d.get('show_' + k) === 'on'; });
     save(); Views._tc.edit = false; render(); toast('Cartão salvo neste aparelho.');
   }
 });
+
+/* ---------- API para os componentes de atividade (activities.js) ---------- */
+window.App = {
+  Mech: window.App ? window.App.Mech || {} : {},
+  esc, I, T: x => T(x), norm: x => norm(x), check: (u, a) => checkAnswer(u, a), shuffle,
+  speedSeg: () => Cmp.speedSeg(), playId: playIdBtn, playText: (t, sp) => Cmp.play(t, sp || 'traveler'),
+  playList: list => Audio_.playList(list, S.speed), sayId: id => Audio_.playId(id, S.speed), sayText: (t, sp) => Audio_.playText(t, sp || 'traveler', S.speed),
+  audioText: id => (C.audio[id] ? C.audio[id].script : ''),
+  err: () => { if (F) F.errors++; }, help: () => { if (F) F.errors++; },
+  cur: c => (c.s[c.i] || (c.s[c.i] = {})),
+  get speed() { return S.speed; }
+};
 
 /* ---------- carregar conteúdo ---------- */
 const J = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
