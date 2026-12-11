@@ -56,14 +56,22 @@ const Audio_ = {
   voices: [], cur: null, queue: [],
   init() {
     if (!('speechSynthesis' in window)) return;
-    const load = () => { this.voices = speechSynthesis.getVoices().filter(v => /^en(-|_)/i.test(v.lang)); };
+    const BAD = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jester|junior|kathy|organ|pipe organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox|microsoft anna|microsoft david|microsoft james|microsoft mark|microsoft mike|microsoft paul|microsoft richard|microsoft sam)/i;
+    const load = () => {
+      const en = speechSynthesis.getVoices().filter(v => /^en(-|_)/i.test(v.lang));
+      const good = en.filter(v => !BAD.test(v.name));
+      this.voices = good.length ? good : en;
+    };
     load(); try { speechSynthesis.onvoiceschanged = load; } catch (e) {}
   },
   voiceFor(speaker) {
     const us = this.voices.filter(v => /en.US/i.test(v.lang));
     const pool = us.length ? us : this.voices;
     if (!pool.length) return null;
-    return speaker === 'traveler' ? pool[0] : (pool[1] || pool[0]);
+    const NICE = /\((enhanced|premium|natural)\)/i;
+    const nice = pool.filter(v => NICE.test(v.name));
+    const ranked = nice.length ? nice.concat(pool.filter(v => !NICE.test(v.name))) : pool;
+    return speaker === 'traveler' ? ranked[0] : (ranked[1] || ranked[0]);
   },
   stop() { this.queue = []; try { speechSynthesis.cancel(); } catch (e) {} if (this.cur && this.cur.pause) this.cur.pause(); this.cur = null; document.querySelectorAll('.play.playing').forEach(b => b.classList.remove('playing')); },
   say(text, speaker, speed, done) {
@@ -78,11 +86,13 @@ const Audio_ = {
   },
   tts(text, speaker, speed, done) {
     if (!('speechSynthesis' in window)) { done && done(); return; }
-    const u = new SpeechSynthesisUtterance(text.replace(/…/g, '...'));
-    u.lang = 'en-US'; u.rate = speed === 'slow' ? 0.68 : 0.95; u.pitch = speaker === 'traveler' ? 1.05 : 0.95;
-    const v = this.voiceFor(speaker); if (v) u.voice = v;
-    u.onend = () => done && done(); u.onerror = () => done && done();
-    speechSynthesis.speak(u);
+    setTimeout(() => {
+      const u = new SpeechSynthesisUtterance(text.replace(/…/g, '...'));
+      u.lang = 'en-US'; u.rate = speed === 'slow' ? 0.68 : 0.95; u.pitch = speaker === 'traveler' ? 1.05 : 0.95;
+      const v = this.voiceFor(speaker); if (v) u.voice = v;
+      u.onend = () => done && done(); u.onerror = () => done && done();
+      speechSynthesis.speak(u);
+    }, 60);
   },
   idFor(text) { return C.byText[text]; },
   playId(id, speed, btn) {
