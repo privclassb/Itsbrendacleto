@@ -56,7 +56,8 @@
       if (data) { profile = data; break; }
       if (i < 4) await new Promise(r => setTimeout(r, 400 * (i + 1)));
     }
-    if (!profile || profile.role !== 'professora') { blocked(); return; }
+    const isBrenda = ((profile && profile.full_name) || '').toLowerCase().includes('brenda');
+    if (!profile || profile.role !== 'professora' || !isBrenda) { blocked(); return; }
   }catch(e){ blocked(); return; }
   document.getElementById('gateMsg').remove();
   document.getElementById('app').style.display = '';
