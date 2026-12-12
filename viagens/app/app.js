@@ -244,6 +244,7 @@ const buildFlow = id => {
     const arch = l.architecture || [];
     const lab = (i, d) => arch[i] || d;
     steps.push({ t: 'intro', label: lab(0, 'Your Mission'), eyebrow: `MÓDULO ${x.m} · ${C.meta.modules[x.m].pt.toUpperCase()}`, title: l.title, context: l.context, mission: l.mission });
+    if (l.travel_phrases && l.travel_phrases.length) steps.push({ t: 'phrases', label: 'Vocabulary preview', items: l.travel_phrases.map(t => ({ text: t })), chips: l.travel_phrases.every(t => t.length < 18) });
     steps.push({ t: 'scene', label: lab(1, 'Listen to Scene'), turns: l.dialogue });
     if (base) steps.push({ t: 'act', label: lab(2, 'Decode Conversation'), act: base });
     steps.push({ t: 'toolkit', label: lab(3, 'Build Toolkit'), turns: l.dialogue });
