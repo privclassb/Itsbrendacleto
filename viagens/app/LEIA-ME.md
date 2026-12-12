@@ -46,11 +46,21 @@ Cada tipo de atividade do `course.json` tem um componente próprio em `activitie
 
 Regras seguidas: o texto ouvido só aparece depois da tentativa ou quando o aluno pede apoio, e pedir apoio antecipa a revisão. O app não avalia a fala: a autoavaliação é do aluno.
 
-As cenas dos módulos 1 a 8 seguem a `architecture` de cada lição: Your Mission → Listen to Scene → Decode Conversation (atividade-base) → Build Toolkit → Speak Along → Your Turn (GuidedRoleplay) → Beyond the Script → Mission Check.
+As cenas dos módulos 1 a 8 seguem a `architecture` de cada lição: Your Mission → Vocabulary preview → Listen to Scene → Decode Conversation (atividade-base) → Good to Know → Build Toolkit → Speak Along → Your Turn (GuidedRoleplay) → Beyond the Script → Mission Check. As unidades do Módulo 0 seguem: Your Mission → Vocabulary → Good to Know → Context in Action → atividades → Mission Check.
+
+## Conteúdo pedagógico (`teaching`)
+
+Cada unidade/lição tem um objeto `teaching` (pacote pedagógico integrado V3), mesclado por `id` sem alterar nenhuma atividade, diálogo ou mecânica existente. É a fonte de:
+- `your_mission` (texto completo da missão, usado no step Your Mission)
+- `listen_repeat` / `vocabulary` (vocabulário bilíngue com áudio próprio — substitui `vocabulary`/`travel_phrases` quando presente)
+- `good_to_know` e `english_around_world` (dica de uso e nota de sotaque — step novo "Good to Know", a explicação de estrutura que faltava)
+- `context_in_action` (Módulo 0: frases de exemplo em contexto, step novo)
+
+Ainda não integrados neste pacote (ficam para uma próxima consolidação, para não arriscar as mecânicas já testadas): `listen_for_clues` (checagem de compreensão), `spaced_review` como tela própria (hoje só o sistema de revisão por repetição espaçada do app já existente), e a reescrita de `listen_to_scene`/`decode_conversation`/`build_toolkit`/`speak_along`/`your_turn`/`beyond_the_script`/`mission_check` para usar o texto bilíngue embutido em vez do `dialogue` original (ambos têm o mesmo conteúdo; só a fonte mudaria).
 
 ## Áudio
 
-Os 872 áudios do manifesto (`content/audio.json`) já estão em `audio/`, com voz fixa (Julia/Daniel como viajante, alternando por módulo; um atendente por cena com sotaques variados) em vez da voz do navegador. `"audio_mode": "files"` em `content/meta.json`. Se faltar algum arquivo, o app cai de volta para a voz do navegador automaticamente.
+Dois manifestos juntos em `content/audio.json` (1736 entradas): os 872 originais (`a0xxx`, com voz fixa Julia/Daniel + atendentes, arquivos em `audio/`) e os 864 novos do pacote V3 (`v3_xxx`, por enquanto só roteiro — sem MP3 ainda). `"audio_mode": "files"` em `content/meta.json`. Quando falta o arquivo (todo `v3_xxx` hoje), o app cai de volta para a voz do navegador automaticamente — sem quebrar a reprodução.
 
 ## Dados do aluno
 
@@ -64,8 +74,8 @@ O progresso, as revisões e o My Travel Card ficam só no aparelho (localStorage
 
 ## Pendências antes da venda
 
-- Documento Norteador Pedagógico: não veio no pacote
-- Vocabulary preview com substantivos e verbos contextualizados: hoje mostra as frases-chave do módulo
+- Gerar os MP3 dos 864 áudios novos (`v3_xxx`); até lá, essas falas usam a voz do navegador
+- Integrar `listen_for_clues`, `spaced_review` como tela própria e o texto bilíngue de `listen_to_scene`/`build_toolkit`/etc. (ver seção "Conteúdo pedagógico" acima)
 - Pendências que o próprio kit V2 lista: traduções, diálogos ampliados, vocabulário temático, variações do Beyond the Script, guias e banco de revisões
 - Revisar traduções, alternativas e naturalidade
 - Conferir o Beyond the Script do m02_l01, que gera "Sure. Sure, here is my return ticket."

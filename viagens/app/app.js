@@ -153,7 +153,7 @@ const Cmp = {
   play: (text, speaker = 'traveler', cls = '') => `<button class="play ${cls}" data-a="say" data-text="${esc(text)}" data-sp="${speaker}" aria-label="Ouvir">${I('play')}</button>`,
   phrase: (en, o = {}) => `<div class="phrase">
       <div class="txt">${o.tag ? `<div class="tag">${esc(o.tag)}</div>` : ''}<div class="en">${esc(en)}</div>
-      <div class="pt" ${S.showPT || o.pt ? '' : 'hidden'} data-pt>${esc(T(en) || 'tradução em revisão')}</div>
+      <div class="pt" ${S.showPT || o.pt ? '' : 'hidden'} data-pt>${esc(o.ptText || T(en) || 'tradução em revisão')}</div>
       <div class="row" style="gap:14px">
         ${S.showPT || o.pt ? '' : `<button class="mini" data-a="showpt">Ver tradução</button>`}
         ${o.expand ? `<button class="mini" data-a="bigshow" data-text="${esc(en)}">Ampliar</button>` : ''}
@@ -239,14 +239,18 @@ const buildFlow = id => {
   const steps = [];
   if (x.kind === 'm') {
     const l = x.u;
+    const tc = l.teaching || {};
     const base = l.activities.find(a => a.type !== 'GuidedRoleplay');
     const rp = l.activities.find(a => a.type === 'GuidedRoleplay');
     const arch = l.architecture || [];
     const lab = (i, d) => arch[i] || d;
-    steps.push({ t: 'intro', label: lab(0, 'Your Mission'), eyebrow: `MÓDULO ${x.m} · ${C.meta.modules[x.m].pt.toUpperCase()}`, title: l.title, context: l.context, mission: l.mission });
-    if (l.travel_phrases && l.travel_phrases.length) steps.push({ t: 'phrases', label: 'Vocabulary preview', items: l.travel_phrases.map(t => ({ text: t })), chips: l.travel_phrases.every(t => t.length < 18) });
+    const vocab = (tc.vocabulary && tc.vocabulary.length) ? tc.vocabulary.map(v => ({ text: v.en, pt: v.pt, audio: v.audio }))
+      : (l.travel_phrases || []).map(t => ({ text: t }));
+    steps.push({ t: 'intro', label: lab(0, 'Your Mission'), eyebrow: `MÓDULO ${x.m} · ${C.meta.modules[x.m].pt.toUpperCase()}`, title: l.title, context: l.context, mission: tc.your_mission || l.mission });
+    if (vocab.length) steps.push({ t: 'phrases', label: 'Vocabulary preview', items: vocab, chips: vocab.every(v => v.text.length < 18) });
     steps.push({ t: 'scene', label: lab(1, 'Listen to Scene'), turns: l.dialogue });
     if (base) steps.push({ t: 'act', label: lab(2, 'Decode Conversation'), act: base });
+    if (tc.good_to_know || tc.english_around_world) steps.push({ t: 'good', label: 'Good to Know', good: tc.good_to_know, world: tc.english_around_world });
     steps.push({ t: 'toolkit', label: lab(3, 'Build Toolkit'), turns: l.dialogue });
     steps.push({ t: 'speak', label: lab(4, 'Speak Along'), turns: l.dialogue });
     if (rp) steps.push({ t: 'act', label: lab(5, 'Your Turn'), act: rp });
@@ -255,8 +259,13 @@ const buildFlow = id => {
     return { id, x, steps, i: 0, ctx: {}, errors: 0, back: { name: 'module', params: { m: x.m } } };
   }
   const u = x.u;
-  steps.push({ t: 'intro', label: 'Your Mission', eyebrow: `MÓDULO 0 · ${(C.meta.foundation.lessons[x.li] || '').toUpperCase()}`, title: u.title, context: u.mission, mission: 'Ouvir com atenção e usar a informação na hora, como acontece na viagem.' });
-  if (u.vocabulary && u.vocabulary.length) steps.push({ t: 'phrases', label: 'Vocabulary', items: u.vocabulary, chips: u.vocabulary.every(v => v.text.length < 18) });
+  const ut = u.teaching || {};
+  const uvocab = (ut.listen_repeat && ut.listen_repeat.length) ? ut.listen_repeat.map(v => ({ text: v.en, pt: v.pt, audio: v.audio }))
+    : (u.vocabulary || []).map(v => ({ text: v.text, audio: v.audio }));
+  steps.push({ t: 'intro', label: 'Your Mission', eyebrow: `MÓDULO 0 · ${(C.meta.foundation.lessons[x.li] || '').toUpperCase()}`, title: u.title, context: u.mission, mission: ut.your_mission || 'Ouvir com atenção e usar a informação na hora, como acontece na viagem.' });
+  if (uvocab.length) steps.push({ t: 'phrases', label: 'Vocabulary', items: uvocab, chips: uvocab.every(v => v.text.length < 18) });
+  if (ut.good_to_know || ut.english_around_world) steps.push({ t: 'good', label: 'Good to Know', good: ut.good_to_know, world: ut.english_around_world });
+  if (ut.context_in_action && ut.context_in_action.length) steps.push({ t: 'context', label: 'Context in Action', items: ut.context_in_action.map(v => ({ text: v.en, pt: v.pt, audio: v.audio })) });
   u.activities.forEach(a => steps.push({ t: 'act', label: a.title, act: a }));
   steps.push({ t: 'wrap', label: 'Mission Check', mission: u.mission });
   return { id, x, steps, i: 0, ctx: {}, errors: 0, back: { name: 'flesson', params: { li: x.li } } };
@@ -306,7 +315,15 @@ const Steps = {
   phrases: s => `<div class="stack"><span class="eyebrow">${esc(s.label.toUpperCase())}</span><h2>Vocabulary</h2><p class="muted small">Ouça e repita em voz alta antes de praticar.</p></div>
     ${Cmp.speedSeg()}
     ${s.chips ? `<div class="row" style="flex-wrap:wrap;gap:8px">${s.items.map(v => `<button class="chip" data-a="sayid" data-id="${esc(v.audio)}">${I('play', 'style="width:14px;height:14px"')}${esc(v.text)}</button>`).join('')}</div>`
-      : `<div class="list">${s.items.map(v => Cmp.phrase(v.text, { id: v.audio, expand: true })).join('')}</div>`}`,
+      : `<div class="list">${s.items.map(v => Cmp.phrase(v.text, { id: v.audio, ptText: v.pt, expand: true })).join('')}</div>`}`,
+
+  good: s => `<div class="stack"><span class="eyebrow">${esc(s.label.toUpperCase())}</span><h2>Good to Know</h2></div>
+    ${s.good ? `<div class="card stack"><b>💡 Dica</b><p>${esc(s.good)}</p></div>` : ''}
+    ${s.world ? `<div class="card stack"><b>🌍 English Around the World</b><p>${esc(s.world)}</p><p class="small muted">Sotaques diferentes, mesma mensagem — o objetivo é entender, não copiar um sotaque específico.</p></div>` : ''}`,
+
+  context: s => `<div class="stack"><span class="eyebrow">${esc(s.label.toUpperCase())}</span><h2>Context in Action</h2><p class="muted small">Veja o vocabulário em frases reais antes de praticar.</p></div>
+    ${Cmp.speedSeg()}
+    <div class="list">${s.items.map(v => Cmp.phrase(v.text, { id: v.audio, ptText: v.pt, expand: true })).join('')}</div>`,
 
   act: s => {
     const M = App.Mech[s.act.type];
