@@ -255,6 +255,7 @@ const buildFlow = id => {
   }
   const u = x.u;
   steps.push({ t: 'intro', label: 'Your Mission', eyebrow: `MÓDULO 0 · ${(C.meta.foundation.lessons[x.li] || '').toUpperCase()}`, title: u.title, context: u.mission, mission: 'Ouvir com atenção e usar a informação na hora, como acontece na viagem.' });
+  if (u.vocabulary && u.vocabulary.length) steps.push({ t: 'phrases', label: 'Vocabulary', items: u.vocabulary, chips: u.vocabulary.every(v => v.text.length < 18) });
   u.activities.forEach(a => steps.push({ t: 'act', label: a.title, act: a }));
   steps.push({ t: 'wrap', label: 'Mission Check', mission: u.mission });
   return { id, x, steps, i: 0, ctx: {}, errors: 0, back: { name: 'flesson', params: { li: x.li } } };
@@ -300,6 +301,11 @@ const Steps = {
       <div class="txt"><div class="tag">${esc(t.hear)}</div><div class="en">${esc(c.ver === 'natural' ? t.natural : t.essential)}</div></div>
       ${playIdBtn(c.ver === 'natural' ? t.audio[2] : t.audio[1])}</div>`).join('')}</div>`;
   },
+
+  phrases: s => `<div class="stack"><span class="eyebrow">${esc(s.label.toUpperCase())}</span><h2>Vocabulary</h2><p class="muted small">Ouça e repita em voz alta antes de praticar.</p></div>
+    ${Cmp.speedSeg()}
+    ${s.chips ? `<div class="row" style="flex-wrap:wrap;gap:8px">${s.items.map(v => `<button class="chip" data-a="sayid" data-id="${esc(v.audio)}">${I('play', 'style="width:14px;height:14px"')}${esc(v.text)}</button>`).join('')}</div>`
+      : `<div class="list">${s.items.map(v => Cmp.phrase(v.text, { id: v.audio, expand: true })).join('')}</div>`}`,
 
   act: s => {
     const M = App.Mech[s.act.type];
