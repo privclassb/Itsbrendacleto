@@ -298,6 +298,19 @@
           <div class="stat-card"><div class="stat-label">Saldo da reserva</div><div class="stat-value" id="vgReservaSaldo">—</div><div class="stat-sub" id="vgReservaPct"></div></div>
         </div>
       </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Descontos de indicação ("Indique e Ganhe")</span>
+          <a class="btn-secondary" href="painel-comercial.html" style="text-decoration:none;">Ver na Gestão Comercial →</a>
+        </div>
+        <div class="stat-grid" id="vgReferralDiscountGrid">
+          <div class="stat-card"><div class="stat-label">Aguardando aprovação/liberação</div><div class="stat-value" id="vgRefPendentesValor">—</div><div class="stat-sub" id="vgRefPendentesQtd"></div></div>
+          <div class="stat-card"><div class="stat-label">Aprovados/programados</div><div class="stat-value" id="vgRefAprovadosValor">—</div><div class="stat-sub" id="vgRefAprovadosQtd"></div></div>
+          <div class="stat-card"><div class="stat-label">Já aplicados</div><div class="stat-value" id="vgRefAplicadosValor">—</div><div class="stat-sub" id="vgRefAplicadosQtd"></div></div>
+        </div>
+        <div class="modal-hint">Só informativo — nenhum valor aqui é lançado automaticamente em Entradas/Saídas. A aplicação de um desconto continua sendo feita manualmente, como qualquer outro lançamento.</div>
+      </div>
     </div>
 
     <!-- ENTRADAS -->
@@ -1469,6 +1482,25 @@
     renderLeads();
   }
 
+  // ---- Descontos de indicação (Indique e Ganhe) — só leitura, informativo ----
+  async function loadReferralDiscounts() {
+    const grid = document.getElementById('vgReferralDiscountGrid');
+    if (!grid) return;
+    const { data, error } = await sb.from('lead_referrals').select('*');
+    if (error) { console.warn('Erro ao carregar indicações:', error); return; }
+    const rows = data || [];
+    const sum = (list) => list.reduce((a, r) => a + (Number(r.discount_value) || 0), 0);
+    const pendentes = rows.filter(r => ['registrada', 'em_atendimento', 'matricula_pendente', 'aguardando_pagamento', 'aguardando_liberacao'].includes(r.status));
+    const aprovados = rows.filter(r => ['aprovado', 'programado'].includes(r.status));
+    const aplicados = rows.filter(r => r.status === 'aplicado');
+    document.getElementById('vgRefPendentesValor').textContent = formatBRL(sum(pendentes));
+    document.getElementById('vgRefPendentesQtd').textContent = pendentes.length + ' indicação(ões)';
+    document.getElementById('vgRefAprovadosValor').textContent = formatBRL(sum(aprovados));
+    document.getElementById('vgRefAprovadosQtd').textContent = aprovados.length + ' indicação(ões)';
+    document.getElementById('vgRefAplicadosValor').textContent = formatBRL(sum(aplicados));
+    document.getElementById('vgRefAplicadosQtd').textContent = aplicados.length + ' indicação(ões)';
+  }
+
   function renderLeads() {
     const searchEl = document.getElementById('leadSearch');
     const search = searchEl ? searchEl.value.toLowerCase().trim() : '';
@@ -1832,7 +1864,7 @@
     document.getElementById('loadingCard').style.display = 'none';
     document.getElementById('mainContent').style.display = 'block';
 
-    await Promise.all([loadEntradas(), loadSaidas(), loadReserva(), loadMetas(), loadLeads()]);
+    await Promise.all([loadEntradas(), loadSaidas(), loadReserva(), loadMetas(), loadLeads(), loadReferralDiscounts()]);
   }
 
   document.getElementById('logoutBtn').addEventListener('click', async () => {
