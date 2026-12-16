@@ -718,9 +718,11 @@
     <div class="modal-actions">
       <button class="btn-secondary" onclick="openAgendaTask(currentLeadId)">🗓️ Agendar follow-up</button>
       <button class="btn-primary" id="leadDetailMatriculaBtn" style="background:#1E7A5C;" onclick="openConvertLead()">🎓 Registrar matrícula</button>
+      <button class="btn-secondary" id="leadDetailCadastroAlunoBtn" style="display:none;" onclick="openStudentRegistration()">👤 Cadastrar aluno no sistema →</button>
       <button class="btn-secondary" style="color:#C0392B; border-color:#F3C9C2;" onclick="deleteLead()">Excluir lead</button>
       <button class="btn-secondary" onclick="closeLeadDetail()">Fechar</button>
     </div>
+    <div class="modal-hint" id="leadDetailCadastroAlunoHint" style="display:none;">Isso abre a tela de "Novo aluno" na Gestão Pedagógica, já com nome e valor da parcela preenchidos. E-mail, senha, professor, turma e horários continuam sendo definidos manualmente por lá — essa parte não é automática.</div>
   </div>
 </div>
 
@@ -1263,7 +1265,7 @@
     document.getElementById('leadContactDate').value = todayISO();
     document.getElementById('leadContactNote').value = '';
 
-    document.getElementById('leadDetailMatriculaBtn').style.display = (lead.funnel_stage === 'convertido') ? 'none' : 'inline-flex';
+    updateMatriculaBtns(lead);
 
     document.getElementById('modalLeadDetail').classList.add('open');
     loadLeadContacts(id);
@@ -1743,6 +1745,24 @@
   }
 
   // ---- Conversão / matrícula ----
+  function updateMatriculaBtns(lead) {
+    const converted = lead.funnel_stage === 'convertido';
+    document.getElementById('leadDetailMatriculaBtn').style.display = converted ? 'none' : 'inline-flex';
+    document.getElementById('leadDetailCadastroAlunoBtn').style.display = converted ? 'inline-flex' : 'none';
+    document.getElementById('leadDetailCadastroAlunoHint').style.display = converted ? 'block' : 'none';
+  }
+
+  function openStudentRegistration() {
+    const lead = leadsCache.find(l => l.id === currentLeadId);
+    if (!lead) return;
+    const params = new URLSearchParams();
+    params.set('openAddStudent', '1');
+    if (lead.nome) params.set('prefillName', lead.nome);
+    if (lead.valor_parcela_contratada) params.set('prefillFee', lead.valor_parcela_contratada);
+    if (lead.data_formalizacao) params.set('prefillContractStart', lead.data_formalizacao);
+    window.open('painel-professora.html?' + params.toString(), '_blank');
+  }
+
   function openConvertLead() {
     const lead = leadsCache.find(l => l.id === currentLeadId);
     if (!lead) return;
@@ -1782,7 +1802,7 @@
     const lead = leadsCache.find(l => l.id === currentLeadId);
     if (lead) Object.assign(lead, payload);
     document.getElementById('leadDetailFunnel').value = 'convertido';
-    document.getElementById('leadDetailMatriculaBtn').style.display = 'none';
+    if (lead) updateMatriculaBtns(lead);
     closeModal('modalConvertLead');
     renderLeads();
     renderKanban();

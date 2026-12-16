@@ -1625,6 +1625,23 @@
         if (ptab) showProfileTab(ptab);
       }
     }
+
+    // Link direto da Gestão Comercial (painel-comercial.html), depois de
+    // registrar uma matrícula: abre "Novo aluno" com nome e valor da
+    // parcela já preenchidos. E-mail, senha, professor, turma e horários
+    // continuam manuais — essa parte não é preenchida automaticamente.
+    if (params.get('openAddStudent') === '1' && isBrenda) {
+      if (document.readyState === 'loading') {
+        await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
+      }
+      await openAddStudent();
+      const prefillName = params.get('prefillName');
+      const prefillFee = params.get('prefillFee');
+      const prefillContractStart = params.get('prefillContractStart');
+      if (prefillName) document.getElementById('newStudentName').value = prefillName;
+      if (prefillFee) document.getElementById('newStudentFee').value = prefillFee;
+      if (prefillContractStart) document.getElementById('newStudentContractStart').value = prefillContractStart;
+    }
   }
 
   async function loadStudents(teacherId, seeAll) {
