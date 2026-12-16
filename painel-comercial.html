@@ -196,6 +196,14 @@
     .agenda-task-desc { font-size: 12.5px; color: var(--text); margin-top: 4px; }
     .agenda-task-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .agenda-task.completed { opacity: 0.65; }
+
+    /* Metas */
+    .goal-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .goal-status { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; border-radius: 99px; padding: 3px 10px; }
+    .goal-status-ativa { background: #E8F5F0; color: #1E7A5C; }
+    .goal-status-concluida { background: var(--sand); color: var(--brown); }
+    .goal-status-cancelada { background: #F1F1F1; color: #8A8A8A; }
+    .goal-period { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#56468A" />
@@ -380,12 +388,13 @@
     <!-- METAS -->
     <div class="com-panel" id="panel-metas">
       <div class="card">
-        <div class="construction-box">
-          <div class="emoji">🎯</div>
-          <h3>Metas comerciais</h3>
-          <p>A meta "Operação 20 Matrículas" (16/12/2026 a 31/01/2027) já está cadastrada — o progresso dela aparece na Visão geral. A tela completa de gestão de metas chega na próxima atualização.</p>
+        <div class="card-title">
+          <span>Metas comerciais</span>
+          <button class="btn-secondary" onclick="openGoalModal()">+ Nova meta</button>
         </div>
+        <div class="modal-hint">Metas mensais, trimestrais, anuais ou por período personalizado. O progresso é calculado a partir das matrículas registradas no período.</div>
       </div>
+      <div id="metasList"></div>
     </div>
 
     <!-- RELATÓRIOS -->
@@ -763,6 +772,39 @@
   </div>
 </div>
 
+<!-- Modal: Nova/editar meta comercial -->
+<div class="modal-overlay" id="modalGoal">
+  <div class="modal-box">
+    <div class="modal-title" id="goalModalTitle">Nova meta</div>
+    <input type="hidden" id="goalId" />
+    <div class="modal-error" id="goalError"></div>
+    <div class="modal-row"><label class="modal-label">Nome da meta</label><input type="text" class="modal-input" id="goalName" placeholder="Ex: Operação 20 Matrículas" /></div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Data inicial</label><input type="date" class="modal-input" id="goalStart" /></div>
+      <div class="modal-row"><label class="modal-label">Data final</label><input type="date" class="modal-input" id="goalEnd" /></div>
+    </div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Matrículas desejadas</label><input type="number" step="1" class="modal-input" id="goalTarget" /></div>
+      <div class="modal-row"><label class="modal-label">Parcela média estimada (R$)</label><input type="number" step="0.01" class="modal-input" id="goalAvgInstallment" /></div>
+    </div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Duração estimada dos contratos (parcelas)</label><input type="number" step="1" class="modal-input" id="goalDuration" /></div>
+      <div class="modal-row"><label class="modal-label">Status</label>
+        <select class="modal-select" id="goalStatus">
+          <option value="ativa">Ativa</option>
+          <option value="concluida">Concluída</option>
+          <option value="cancelada">Cancelada</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-row"><label class="modal-label">Observações</label><textarea class="modal-textarea" id="goalNotes" rows="2"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('modalGoal')">Cancelar</button>
+      <button class="btn-primary" onclick="saveGoal()">Salvar</button>
+    </div>
+  </div>
+</div>
+
 <script>
   const SUPABASE_URL = 'https://vbqumpzlxseakvmyvkem.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_NjK_Rdqnl1ZCRd9LlUG-fA_OvdYsKvj';
@@ -789,6 +831,11 @@
   function formatBRL(v) {
     const n = Number(v) || 0;
     return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+  function formatDateBR2(iso) {
+    if (!iso) return '—';
+    const [y, m, d] = iso.split('-');
+    return d + '/' + m + '/' + y;
   }
   function monthKeyLabel(key) {
     const [y, m] = key.split('-');
@@ -1635,28 +1682,127 @@
     await loadGoalProgress();
   }
 
-  async function loadGoalProgress() {
-    const { data, error } = await sb.from('commercial_goals').select('*').eq('status', 'ativa').order('start_date', { ascending: false }).limit(1);
-    if (error || !data || !data[0]) { document.getElementById('vgGoalCard').style.display = 'none'; return; }
-    const goal = data[0];
-    const matriculasNoPeriodo = leadsCache.filter(l => l.funnel_stage === 'convertido' && l.data_conversao && l.data_conversao >= goal.start_date && l.data_conversao <= goal.end_date).length;
-    const restantes = Math.max(0, goal.target_enrollments - matriculasNoPeriodo);
-    const pct = goal.target_enrollments > 0 ? Math.min(100, (matriculasNoPeriodo / goal.target_enrollments) * 100) : 0;
+  function goalProgressStats(goal) {
+    const converted = leadsCache.filter(l => l.funnel_stage === 'convertido' && l.data_conversao && l.data_conversao >= goal.start_date && l.data_conversao <= goal.end_date);
+    const matriculas = converted.length;
+    const restantes = Math.max(0, goal.target_enrollments - matriculas);
+    const pct = goal.target_enrollments > 0 ? Math.min(100, (matriculas / goal.target_enrollments) * 100) : 0;
     const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const inicio = new Date(goal.start_date + 'T00:00:00');
     const fim = new Date(goal.end_date + 'T00:00:00');
     const diasRestantes = Math.max(0, Math.round((fim - hoje) / 86400000));
-    const receitaMensal = leadsCache.filter(l => l.funnel_stage === 'convertido' && l.data_conversao && l.data_conversao >= goal.start_date && l.data_conversao <= goal.end_date && l.valor_parcela_contratada)
-      .reduce((a, l) => a + l.valor_parcela_contratada, 0);
-    document.getElementById('vgGoalCard').style.display = 'block';
-    document.getElementById('vgGoalContent').innerHTML = `
-      <div class="stat-grid">
-        <div class="stat-card"><div class="stat-label">${escapeHtml(goal.name)}</div><div class="stat-value">${matriculasNoPeriodo} / ${goal.target_enrollments}</div><div class="stat-sub">${pct.toFixed(0)}% atingido</div></div>
-        <div class="stat-card"><div class="stat-label">Matrículas restantes</div><div class="stat-value">${restantes}</div></div>
-        <div class="stat-card"><div class="stat-label">Dias restantes</div><div class="stat-value">${diasRestantes}</div></div>
-        <div class="stat-card"><div class="stat-label">Receita mensal contratada no período</div><div class="stat-value positive">${formatBRL(receitaMensal)}</div></div>
+    const diasDecorridos = Math.max(1, Math.round((Math.min(hoje, fim) - inicio) / 86400000) + 1);
+    const mediaSemanal = matriculas / Math.max(1, diasDecorridos / 7);
+    const ritmoNecessario = restantes / Math.max(diasRestantes / 7, 1 / 7);
+    const receitaMensal = converted.filter(l => l.valor_parcela_contratada).reduce((a, l) => a + l.valor_parcela_contratada, 0);
+    const valorTotal = converted.filter(l => l.valor_total_contratado).reduce((a, l) => a + l.valor_total_contratado, 0);
+    return { matriculas, restantes, pct, diasRestantes, mediaSemanal, ritmoNecessario, receitaMensal, valorTotal };
+  }
+
+  const GOAL_STATUS_LABELS = { ativa: 'Ativa', concluida: 'Concluída', cancelada: 'Cancelada' };
+
+  function renderGoalCard(goal, bare) {
+    const s = goalProgressStats(goal);
+    const inner = `
+      <div class="goal-card-head">
+        <span class="card-title" style="margin-bottom:0;">${escapeHtml(goal.name)}</span>
+        <span class="goal-status goal-status-${goal.status}">${GOAL_STATUS_LABELS[goal.status] || goal.status}</span>
       </div>
-      <div class="progress-track" style="background:var(--sand); border-radius:99px; height:14px; overflow:hidden; margin-top:14px;"><div style="height:100%; width:${pct}%; background:linear-gradient(90deg, var(--mint), var(--brown-light)); border-radius:99px;"></div></div>
+      <div class="goal-period">${formatDateBR2(goal.start_date)} a ${formatDateBR2(goal.end_date)}</div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-label">Matrículas</div><div class="stat-value">${s.matriculas} / ${goal.target_enrollments}</div><div class="stat-sub">${s.pct.toFixed(0)}% atingido</div></div>
+        <div class="stat-card"><div class="stat-label">Restantes</div><div class="stat-value">${s.restantes}</div></div>
+        <div class="stat-card"><div class="stat-label">Dias restantes</div><div class="stat-value">${s.diasRestantes}</div></div>
+        <div class="stat-card"><div class="stat-label">Média semanal</div><div class="stat-value">${s.mediaSemanal.toFixed(1)}</div></div>
+        <div class="stat-card"><div class="stat-label">Ritmo necessário / semana</div><div class="stat-value">${s.ritmoNecessario.toFixed(1)}</div></div>
+        <div class="stat-card"><div class="stat-label">Receita mensal contratada</div><div class="stat-value positive">${formatBRL(s.receitaMensal)}</div></div>
+        <div class="stat-card"><div class="stat-label">Valor total contratado</div><div class="stat-value positive">${formatBRL(s.valorTotal)}</div></div>
+      </div>
+      <div class="progress-track" style="background:var(--sand); border-radius:99px; height:14px; overflow:hidden; margin:14px 0;"><div style="height:100%; width:${s.pct}%; background:linear-gradient(90deg, var(--mint), var(--brown-light)); border-radius:99px;"></div></div>
+      ${goal.notes ? `<div class="modal-hint" style="margin-bottom:10px;">${escapeHtml(goal.notes)}</div>` : ''}
+      ${bare ? '' : `<button class="btn-secondary" onclick="openGoalModal('${goal.id}')">Editar</button>`}
     `;
+    return bare ? inner : `<div class="card">${inner}</div>`;
+  }
+
+  let goalsCache = [];
+  async function loadGoals() {
+    const { data, error } = await sb.from('commercial_goals').select('*').order('start_date', { ascending: false });
+    if (error) { console.warn('Erro ao carregar metas:', error); return; }
+    goalsCache = data || [];
+    renderMetas();
+  }
+
+  function renderMetas() {
+    const el = document.getElementById('metasList');
+    if (!el) return;
+    if (goalsCache.length === 0) { el.innerHTML = '<div class="card"><div class="empty-msg">Nenhuma meta cadastrada ainda.</div></div>'; return; }
+    el.innerHTML = goalsCache.map(g => renderGoalCard(g)).join('');
+  }
+
+  function openGoalModal(goalId) {
+    document.getElementById('goalError').style.display = 'none';
+    document.getElementById('goalId').value = goalId || '';
+    document.getElementById('goalModalTitle').textContent = goalId ? 'Editar meta' : 'Nova meta';
+    if (goalId) {
+      const g = goalsCache.find(x => x.id === goalId);
+      if (g) {
+        document.getElementById('goalName').value = g.name || '';
+        document.getElementById('goalStart').value = g.start_date || '';
+        document.getElementById('goalEnd').value = g.end_date || '';
+        document.getElementById('goalTarget').value = g.target_enrollments || '';
+        document.getElementById('goalAvgInstallment').value = g.avg_installment_value || '';
+        document.getElementById('goalDuration').value = g.estimated_duration_installments || '';
+        document.getElementById('goalStatus').value = g.status || 'ativa';
+        document.getElementById('goalNotes').value = g.notes || '';
+      }
+    } else {
+      document.getElementById('goalName').value = '';
+      document.getElementById('goalStart').value = todayISO();
+      document.getElementById('goalEnd').value = '';
+      document.getElementById('goalTarget').value = '';
+      document.getElementById('goalAvgInstallment').value = '';
+      document.getElementById('goalDuration').value = '';
+      document.getElementById('goalStatus').value = 'ativa';
+      document.getElementById('goalNotes').value = '';
+    }
+    document.getElementById('modalGoal').classList.add('open');
+  }
+
+  async function saveGoal() {
+    const errEl = document.getElementById('goalError');
+    const id = document.getElementById('goalId').value;
+    const name = document.getElementById('goalName').value.trim();
+    const start = document.getElementById('goalStart').value;
+    const end = document.getElementById('goalEnd').value;
+    const target = parseInt(document.getElementById('goalTarget').value, 10);
+    if (!name || !start || !end || !target) { errEl.textContent = 'Preencha nome, período e matrículas desejadas.'; errEl.style.display = 'block'; return; }
+    const payload = {
+      name, start_date: start, end_date: end, target_enrollments: target,
+      avg_installment_value: parseFloat(document.getElementById('goalAvgInstallment').value) || null,
+      estimated_duration_installments: parseInt(document.getElementById('goalDuration').value, 10) || null,
+      status: document.getElementById('goalStatus').value,
+      notes: document.getElementById('goalNotes').value.trim() || null
+    };
+    if (id) {
+      const { error } = await sb.from('commercial_goals').update(payload).eq('id', id);
+      if (error) { errEl.textContent = 'Erro: ' + error.message; errEl.style.display = 'block'; return; }
+      Object.assign(goalsCache.find(g => g.id === id), payload);
+    } else {
+      const { data, error } = await sb.from('commercial_goals').insert(payload).select();
+      if (error) { errEl.textContent = 'Erro: ' + error.message; errEl.style.display = 'block'; return; }
+      if (data && data[0]) goalsCache.unshift(data[0]);
+    }
+    closeModal('modalGoal');
+    renderMetas();
+    loadVisaoGeral();
+  }
+
+  function loadGoalProgress() {
+    const active = goalsCache.filter(g => g.status === 'ativa').sort((a, b) => b.start_date.localeCompare(a.start_date));
+    if (active.length === 0) { document.getElementById('vgGoalCard').style.display = 'none'; return; }
+    document.getElementById('vgGoalCard').style.display = 'block';
+    document.getElementById('vgGoalContent').innerHTML = renderGoalCard(active[0], true);
   }
 
   // ---- Init ----
@@ -1667,6 +1813,7 @@
     document.getElementById('mainContent').style.display = 'block';
     await loadLeads();
     await loadTasks();
+    await loadGoals();
     await loadVisaoGeral();
   }
 
