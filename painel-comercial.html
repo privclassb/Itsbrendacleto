@@ -220,6 +220,14 @@
     .campaign-status-ativa { background: #E8F5F0; color: #1E7A5C; }
     .campaign-status-pausada { background: #FFF8E5; color: #A9740C; }
     .campaign-status-encerrada { background: #F1F1F1; color: #8A8A8A; }
+
+    /* Charts */
+    .chart-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; font-size: 11.5px; color: var(--muted); }
+    .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .chart-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .chart-empty { font-size: 12px; color: var(--muted); padding: 10px 0; }
+    .status-tile { display: flex; align-items: center; gap: 8px; }
+    .status-tile .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#56468A" />
@@ -295,6 +303,38 @@
     <!-- VISÃO GERAL -->
     <div class="com-panel active" id="panel-visao">
       <div class="card">
+        <div class="card-title">Filtros</div>
+        <div class="kanban-toolbar">
+          <select class="modal-select" id="vgFilterPeriod" onchange="onVgFilterChange()">
+            <option value="all">Todo o período</option>
+            <option value="hoje">Hoje</option>
+            <option value="7dias">Últimos 7 dias</option>
+            <option value="mes_atual">Mês atual</option>
+            <option value="mes_anterior">Mês anterior</option>
+            <option value="custom">Período personalizado</option>
+          </select>
+          <input type="date" class="modal-input" id="vgCustomStart" style="display:none; width:auto;" onchange="onVgFilterChange()" />
+          <input type="date" class="modal-input" id="vgCustomEnd" style="display:none; width:auto;" onchange="onVgFilterChange()" />
+          <select class="modal-select" id="vgFilterOrigem" onchange="onVgFilterChange()">
+            <option value="todos">Todas as origens</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Indicação de aluno">Indicação de aluno</option>
+            <option value="Comunidade do WhatsApp">Comunidade do WhatsApp</option>
+            <option value="Outros">Outros</option>
+          </select>
+          <select class="modal-select" id="vgFilterModelo" onchange="onVgFilterChange()">
+            <option value="todos">Todas as modalidades</option>
+            <option value="Individual">Individual</option>
+            <option value="Turma">Turma</option>
+            <option value="Em dupla">Em dupla</option>
+          </select>
+          <select class="modal-select" id="vgFilterCampaign" onchange="onVgFilterChange()">
+            <option value="todos">Todas as campanhas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="card-title">Indicadores</div>
         <div class="stat-grid" id="vgStatsGrid">
           <div class="stat-card"><div class="stat-label">Total de leads</div><div class="stat-value" id="vgTotalLeads">—</div></div>
@@ -313,12 +353,41 @@
           <div class="stat-card"><div class="stat-label">Follow-ups hoje</div><div class="stat-value" id="vgFollowupsHoje">—</div></div>
           <div class="stat-card"><div class="stat-label">Tempo médio até 1º atendimento</div><div class="stat-value" id="vgTempoAtendimento">—</div></div>
         </div>
-        <div class="modal-hint" style="margin-top:14px;">Os indicadores consideram todos os leads cadastrados até agora. Filtros por período e origem chegam numa próxima atualização.</div>
+        <div class="modal-hint" style="margin-top:14px;">Os indicadores respeitam os filtros acima (exceto follow-ups de hoje/atrasados, que são sempre em tempo real).</div>
       </div>
 
       <div class="card" id="vgGoalCard" style="display:none;">
         <div class="card-title">Meta em andamento</div>
         <div id="vgGoalContent"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Evolução da captação e das matrículas</div>
+        <div id="vgChartEvolucaoLeads"></div>
+        <div id="vgChartEvolucaoMatriculas" style="margin-top:16px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Leads e matrículas por origem</div>
+        <div id="vgChartOrigemLeads"></div>
+        <div id="vgChartOrigemMatriculas" style="margin-top:16px;"></div>
+        <div style="overflow-x:auto; margin-top:12px;"><table class="fin-report-table" id="vgOrigemTable"></table></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Distribuição por etapa comercial</div>
+        <div id="vgChartFunnel"></div>
+        <div class="stat-grid" style="margin-top:12px;" id="vgFunnelSideStats"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Motivos de perda</div>
+        <div id="vgChartMotivoPerda"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Desempenho das campanhas</div>
+        <div id="vgChartCampaigns"></div>
       </div>
     </div>
 
@@ -1758,16 +1827,195 @@
   }
 
   // ---- Visão geral ----
+  // ---- Visão geral: filtros ----
+  let vgFilters = { period: 'all', origem: 'todos', modelo: 'todos', campaign: 'todos' };
+
+  function populateVgCampaignFilter() {
+    const sel = document.getElementById('vgFilterCampaign');
+    if (!sel) return;
+    const current = sel.value;
+    sel.innerHTML = '<option value="todos">Todas as campanhas</option>' + campaignsCache.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+    sel.value = current || 'todos';
+  }
+
+  function onVgFilterChange() {
+    vgFilters.period = document.getElementById('vgFilterPeriod').value;
+    document.getElementById('vgCustomStart').style.display = vgFilters.period === 'custom' ? 'inline-block' : 'none';
+    document.getElementById('vgCustomEnd').style.display = vgFilters.period === 'custom' ? 'inline-block' : 'none';
+    vgFilters.origem = document.getElementById('vgFilterOrigem').value;
+    vgFilters.modelo = document.getElementById('vgFilterModelo').value;
+    vgFilters.campaign = document.getElementById('vgFilterCampaign').value;
+    loadVisaoGeral();
+  }
+
+  function vgPeriodRange() {
+    const now = new Date();
+    const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    if (vgFilters.period === 'hoje') { const s = startOfDay(now); return { start: s, end: new Date(s.getTime() + 86400000 - 1) }; }
+    if (vgFilters.period === '7dias') { const s = startOfDay(new Date(now.getTime() - 6 * 86400000)); return { start: s, end: now }; }
+    if (vgFilters.period === 'mes_atual') { return { start: new Date(now.getFullYear(), now.getMonth(), 1), end: now }; }
+    if (vgFilters.period === 'mes_anterior') { return { start: new Date(now.getFullYear(), now.getMonth() - 1, 1), end: new Date(now.getFullYear(), now.getMonth(), 0, 23, 59, 59) }; }
+    if (vgFilters.period === 'custom') {
+      const s = document.getElementById('vgCustomStart').value, e = document.getElementById('vgCustomEnd').value;
+      if (!s || !e) return null;
+      return { start: new Date(s + 'T00:00:00'), end: new Date(e + 'T23:59:59') };
+    }
+    return null;
+  }
+
+  function vgFilteredLeads() {
+    let leads = leadsCache;
+    const range = vgPeriodRange();
+    if (range) leads = leads.filter(l => l.submitted_at && new Date(l.submitted_at) >= range.start && new Date(l.submitted_at) <= range.end);
+    if (vgFilters.origem !== 'todos') leads = leads.filter(l => l.como_conheceu === vgFilters.origem);
+    if (vgFilters.modelo !== 'todos') leads = leads.filter(l => l.modelo === vgFilters.modelo);
+    if (vgFilters.campaign !== 'todos') leads = leads.filter(l => l.campaign_id === vgFilters.campaign);
+    return leads;
+  }
+
+  // ---- Visão geral: gráficos (paleta validada do skill de dataviz) ----
+  const CHART_CATEGORICAL = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+  const CHART_OUTROS_COLOR = '#B9B4C7';
+  // Rampa ordinal validada (1 só matiz, degraus com contraste perceptível
+  // suficiente entre vizinhos — ver node scripts/validate_palette.js do skill
+  // de dataviz). O degrau documentado só comporta 5 passos distintos nessa
+  // faixa, então as 8 etapas do funil ativo são agrupadas em 5 níveis por
+  // fase (cada etapa mantém o próprio rótulo de texto, então a identidade
+  // nunca depende só da cor).
+  const CHART_ORDINAL_BLUE = ['#84b9f3', '#519ced', '#257de0', '#1b64be', '#0f4a96'];
+  const FUNNEL_ORDINAL_TIER = { novo_lead: 0, pendente_classificacao: 0, em_qualificacao: 1, qualificado: 1, proposta_enviada: 2, em_negociacao: 2, matricula_pendente: 3, convertido: 4 };
+  const ORIGEM_ORDER = ['Instagram', 'Indicação de aluno', 'Comunidade do WhatsApp', 'Outros'];
+  const MOTIVO_PERDA_ORDER = ['Investimento incompatível', 'Falta de disponibilidade de horário', 'Escolheu outra escola', 'Adiou o início das aulas', 'Modalidade indisponível', 'Expectativas incompatíveis', 'Não possui mais interesse', 'Não respondeu após as tentativas de contato', 'Outros'];
+
+  function colorForCategory(order, value) {
+    if (!value) return CHART_OUTROS_COLOR;
+    const idx = order.indexOf(value);
+    if (idx < 0 || idx >= CHART_CATEGORICAL.length || order[idx] === 'Outros') return CHART_OUTROS_COLOR;
+    return CHART_CATEGORICAL[idx];
+  }
+
+  function svgHBars(items, opts) {
+    opts = opts || {};
+    if (!items || items.length === 0) return '<div class="chart-empty">Sem dados suficientes ainda.</div>';
+    const max = Math.max(1, ...items.map(i => i.value));
+    const barH = 18, gap = 8, leftW = opts.leftW || 170, w = 560, rightPad = 54;
+    const plotW = w - leftW - rightPad;
+    const h = items.length * (barH + gap) + gap;
+    const fmt = opts.formatValue || (v => String(v));
+    const bars = items.map((it, i) => {
+      const y = gap + i * (barH + gap);
+      const bw = Math.max(2, (it.value / max) * plotW);
+      const tip = escapeHtml(it.label) + ': ' + fmt(it.value, it);
+      return `
+        <text x="${leftW - 8}" y="${y + barH / 2 + 4}" text-anchor="end" font-size="11" fill="#24213A">${escapeHtml(it.label)}</text>
+        <rect x="${leftW}" y="${y}" width="${plotW}" height="${barH}" fill="#E9E5EF" rx="4"></rect>
+        <rect x="${leftW}" y="${y}" width="${bw}" height="${barH}" fill="${it.color}" rx="4"><title>${tip}</title></rect>
+        <text x="${leftW + bw + 6}" y="${y + barH / 2 + 4}" font-size="11" font-weight="600" fill="#6A6680">${fmt(it.value, it)}</text>
+      `;
+    }).join('');
+    return `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;" role="img" aria-label="${opts.ariaLabel || ''}">${bars}</svg>`;
+  }
+
+  function svgVBarsByMonth(monthCounts, color, ariaLabel) {
+    const keys = Object.keys(monthCounts).sort();
+    if (keys.length === 0) return '<div class="chart-empty">Sem dados suficientes ainda.</div>';
+    const last = keys.slice(-6);
+    const max = Math.max(1, ...last.map(k => monthCounts[k]));
+    const w = 560, h = 140, barW = 28, gap = (w - last.length * barW) / (last.length + 1);
+    const baseline = h - 24;
+    const bars = last.map((k, i) => {
+      const x = gap + i * (barW + gap);
+      const bh = (monthCounts[k] / max) * (baseline - 16);
+      const y = baseline - bh;
+      const [yy, mm] = k.split('-');
+      const label = mm + '/' + yy.slice(2);
+      return `
+        <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="${color}"><title>${label}: ${monthCounts[k]}</title></rect>
+        <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="#6A6680">${monthCounts[k]}</text>
+        <text x="${x + barW / 2}" y="${baseline + 16}" text-anchor="middle" font-size="10.5" fill="#24213A">${label}</text>
+      `;
+    }).join('');
+    return `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;" role="img" aria-label="${ariaLabel}"><line x1="0" y1="${baseline}" x2="${w}" y2="${baseline}" stroke="#c2c2c2" stroke-width="1"></line>${bars}</svg>`;
+  }
+
+  function monthBuckets(items, dateField, months) {
+    const out = {};
+    const now = new Date();
+    for (let i = months - 1; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      out[d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')] = 0;
+    }
+    items.forEach(it => {
+      const v = it[dateField];
+      if (!v) return;
+      const d = new Date(v);
+      const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      if (key in out) out[key]++;
+    });
+    return out;
+  }
+
+  function renderVgCharts(leads) {
+    document.getElementById('vgChartEvolucaoLeads').innerHTML = '<div class="modal-hint" style="margin-bottom:6px;">Leads captados por mês (últimos 6 meses)</div>' + svgVBarsByMonth(monthBuckets(leadsCache, 'submitted_at', 6), '#56468A', 'Leads captados por mês');
+    document.getElementById('vgChartEvolucaoMatriculas').innerHTML = '<div class="modal-hint" style="margin-bottom:6px;">Matrículas por mês (últimos 6 meses)</div>' + svgVBarsByMonth(monthBuckets(leadsCache.filter(l => l.funnel_stage === 'convertido'), 'data_conversao', 6), '#3C8580', 'Matrículas por mês');
+
+    const origemLeads = ORIGEM_ORDER.map(o => ({ label: o, value: leads.filter(l => (l.como_conheceu || 'Outros') === o || (!l.como_conheceu && o === 'Outros')).length, color: colorForCategory(ORIGEM_ORDER, o) })).filter(x => x.value > 0);
+    document.getElementById('vgChartOrigemLeads').innerHTML = '<div class="modal-hint" style="margin-bottom:6px;">Leads por origem</div>' + svgHBars(origemLeads, { ariaLabel: 'Leads por origem' });
+    const origemConvertidos = ORIGEM_ORDER.map(o => ({ label: o, value: leads.filter(l => l.funnel_stage === 'convertido' && ((l.como_conheceu || 'Outros') === o || (!l.como_conheceu && o === 'Outros'))).length, color: colorForCategory(ORIGEM_ORDER, o) })).filter(x => x.value > 0);
+    document.getElementById('vgChartOrigemMatriculas').innerHTML = '<div class="modal-hint" style="margin-bottom:6px;">Matrículas por origem</div>' + svgHBars(origemConvertidos, { ariaLabel: 'Matrículas por origem' });
+
+    const origemTableRows = ORIGEM_ORDER.map(o => {
+      const total = leads.filter(l => (l.como_conheceu || 'Outros') === o || (!l.como_conheceu && o === 'Outros')).length;
+      const conv = leads.filter(l => l.funnel_stage === 'convertido' && ((l.como_conheceu || 'Outros') === o || (!l.como_conheceu && o === 'Outros'))).length;
+      const rate = total > 0 ? (conv / total * 100).toFixed(1).replace('.', ',') + '%' : '—';
+      return total > 0 ? `<tr><td>${escapeHtml(o)}</td><td>${total}</td><td>${conv}</td><td>${rate}</td></tr>` : '';
+    }).join('');
+    document.getElementById('vgOrigemTable').innerHTML = '<tr><th>Origem</th><th>Leads</th><th>Matrículas</th><th>Conversão</th></tr>' + (origemTableRows || '<tr><td colspan="4">Sem dados ainda.</td></tr>');
+
+    const funnelItems = KANBAN_ATIVO.map(stage => ({ label: FUNNEL_LABELS[stage], value: leads.filter(l => (l.funnel_stage || 'novo_lead') === stage).length, color: CHART_ORDINAL_BLUE[FUNNEL_ORDINAL_TIER[stage]] }));
+    document.getElementById('vgChartFunnel').innerHTML = svgHBars(funnelItems, { ariaLabel: 'Distribuição por etapa comercial' });
+    const nutricao = leads.filter(l => l.funnel_stage === 'em_nutricao').length;
+    const perdido = leads.filter(l => l.funnel_stage === 'perdido').length;
+    document.getElementById('vgFunnelSideStats').innerHTML = `
+      <div class="stat-card status-tile"><span class="dot" style="background:#fbb315;"></span><div><div class="stat-label">🌱 Em nutrição</div><div class="stat-value">${nutricao}</div></div></div>
+      <div class="stat-card status-tile"><span class="dot" style="background:#dc3c3d;"></span><div><div class="stat-label">❌ Perdidos</div><div class="stat-value">${perdido}</div></div></div>
+    `;
+
+    const motivoCounts = {};
+    leads.filter(l => l.funnel_stage === 'perdido' && l.motivo_perda).forEach(l => { motivoCounts[l.motivo_perda] = (motivoCounts[l.motivo_perda] || 0) + 1; });
+    const motivoItems = Object.keys(motivoCounts).map(m => ({ label: m, value: motivoCounts[m], color: colorForCategory(MOTIVO_PERDA_ORDER, m) })).sort((a, b) => b.value - a.value);
+    document.getElementById('vgChartMotivoPerda').innerHTML = svgHBars(motivoItems, { ariaLabel: 'Motivos de perda', leftW: 220 });
+
+    const campaignItems = campaignsCache.map((c, i) => {
+      const campLeads = leads.filter(l => l.campaign_id === c.id).length;
+      const campMatriculas = leads.filter(l => l.campaign_id === c.id && l.funnel_stage === 'convertido').length;
+      return { name: c.name, leads: campLeads, matriculas: campMatriculas };
+    }).filter(c => c.leads > 0 || c.matriculas > 0);
+    if (campaignItems.length === 0) {
+      document.getElementById('vgChartCampaigns').innerHTML = '<div class="chart-empty">Nenhuma campanha com leads vinculados ainda.</div>';
+    } else {
+      const rows = [];
+      campaignItems.forEach(c => {
+        rows.push({ label: c.name + ' · Leads', value: c.leads, color: CHART_CATEGORICAL[0] });
+        rows.push({ label: c.name + ' · Matrículas', value: c.matriculas, color: CHART_CATEGORICAL[5] });
+      });
+      document.getElementById('vgChartCampaigns').innerHTML =
+        '<div class="chart-legend"><span><i style="background:' + CHART_CATEGORICAL[0] + ';"></i>Leads</span><span><i style="background:' + CHART_CATEGORICAL[5] + ';"></i>Matrículas</span></div>' +
+        svgHBars(rows, { ariaLabel: 'Desempenho das campanhas', leftW: 200 });
+    }
+  }
+
   async function loadVisaoGeral() {
-    const total = leadsCache.length;
-    const novos = leadsCache.filter(l => (l.status || 'novo') === 'novo').length;
-    const responderam = leadsCache.filter(l => l.status === 'respondeu' || l.funnel_stage === 'convertido').length;
-    const qualificados = leadsCache.filter(l => ['qualificado', 'proposta_enviada', 'em_negociacao', 'matricula_pendente', 'convertido'].includes(l.funnel_stage)).length;
-    const propostasEnviadas = leadsCache.filter(l => !!l.data_envio_proposta).length;
-    const propostasAbertas = leadsCache.filter(l => ['proposta_enviada', 'em_negociacao', 'matricula_pendente'].includes(l.funnel_stage)).length;
-    const matriculas = leadsCache.filter(l => l.funnel_stage === 'convertido');
-    const contatados = leadsCache.filter(l => (l.status || 'novo') !== 'novo').length;
-    const taxaResposta = contatados > 0 ? ((leadsCache.filter(l => l.status === 'respondeu' || l.funnel_stage === 'convertido').length / contatados) * 100).toFixed(1).replace('.', ',') + '%' : '—';
+    const leads = vgFilteredLeads();
+    const total = leads.length;
+    const novos = leads.filter(l => (l.status || 'novo') === 'novo').length;
+    const responderam = leads.filter(l => l.status === 'respondeu' || l.funnel_stage === 'convertido').length;
+    const qualificados = leads.filter(l => ['qualificado', 'proposta_enviada', 'em_negociacao', 'matricula_pendente', 'convertido'].includes(l.funnel_stage)).length;
+    const propostasEnviadas = leads.filter(l => !!l.data_envio_proposta).length;
+    const propostasAbertas = leads.filter(l => ['proposta_enviada', 'em_negociacao', 'matricula_pendente'].includes(l.funnel_stage)).length;
+    const matriculas = leads.filter(l => l.funnel_stage === 'convertido');
+    const contatados = leads.filter(l => (l.status || 'novo') !== 'novo').length;
+    const taxaResposta = contatados > 0 ? ((leads.filter(l => l.status === 'respondeu' || l.funnel_stage === 'convertido').length / contatados) * 100).toFixed(1).replace('.', ',') + '%' : '—';
     const taxaConversao = total > 0 ? ((matriculas.length / total) * 100).toFixed(1).replace('.', ',') + '%' : '—';
     const parcelasValidas = matriculas.filter(l => l.valor_parcela_contratada).map(l => l.valor_parcela_contratada);
     const ticketMedio = parcelasValidas.length > 0 ? formatBRL(parcelasValidas.reduce((a, b) => a + b, 0) / parcelasValidas.length) : 'Indisponível';
@@ -1791,7 +2039,7 @@
     document.getElementById('vgFollowupsHoje').textContent = pendingTasks.filter(t => bucketFor(t) === 'hoje').length;
 
     const firstContactDurations = [];
-    leadsCache.forEach(l => {
+    leads.forEach(l => {
       if (!l.submitted_at) return;
       const leadTasks = tasksCache.filter(t => t.lead_id === l.id && t.completed && t.completed_at).sort((a, b) => new Date(a.completed_at) - new Date(b.completed_at));
       if (leadTasks.length) {
@@ -1803,6 +2051,7 @@
       ? (firstContactDurations.reduce((a, b) => a + b, 0) / firstContactDurations.length).toFixed(1) + 'h'
       : 'Indisponível';
 
+    renderVgCharts(leads);
     await loadGoalProgress();
   }
 
@@ -2177,6 +2426,7 @@
     await loadGoals();
     await loadReferrals();
     await loadCampaigns();
+    populateVgCampaignFilter();
     await loadVisaoGeral();
   }
 
