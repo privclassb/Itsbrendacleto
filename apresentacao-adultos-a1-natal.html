@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas special · A0/A1 · Inglês para a Vida Real</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#3C8580;
+  --ink:#24213A; --ink2:#6A6680; --line:#E9E5EF;
+  --plum:#56468A; --plum2:#7A6BAE; --plum-s:#F0EDF7;
+  --rose:#B9707A; --rose-s:#F7ECEC;
+  --teal:#3C8580; --teal-s:#E7F1EF;
+  --gold:#C99A3E; --gold-s:#FAF2E1;
+  --bg:#FAF8F5; --card:#FFFFFF;
+  --shadow:0 1px 2px rgba(36,33,58,.04),0 8px 24px rgba(36,33,58,.06);
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;font-size:clamp(15px,1.4vw,19px);line-height:1.5}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;margin:0;line-height:1.1;letter-spacing:-.015em}
+.i{display:block;flex:none}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.35;z-index:0;pointer-events:none}
+.b1{width:44vw;height:44vw;background:#E4DEF2;top:-18vw;right:-14vw}
+.b2{width:36vw;height:36vw;background:#F2E1E1;bottom:-18vw;left:-14vw}
+
+.top{position:fixed;top:0;left:0;right:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:5;background:rgba(250,248,245,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tag{font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--plum);white-space:nowrap}.left{display:flex;align-items:center;gap:10px;min-width:0}.exit-btn{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;background:#fff;color:var(--ink);text-decoration:none;white-space:nowrap}.exit-btn:hover{background:var(--plum-s)}@media (max-width:640px){.exit-btn{font-size:12px;padding:6px 8px}}
+.tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rose);margin-right:10px;vertical-align:1px}
+.ctl{display:flex;align-items:center;gap:8px}
+.cnt{font-weight:600;color:var(--ink2);font-size:13px;min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+.ctl button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;background:#fff;color:var(--ink)}
+@media (max-width:640px){.bot .dots{gap:4px;flex-wrap:nowrap;overflow:hidden;padding:0 6px}.bot .dots i{flex:none;width:5px;height:5px}.bot .dots i.on{width:14px}.bot .nav{padding:8px 12px;white-space:nowrap}}
+@media (max-width:640px){.top{padding:0 12px}.tag{font-size:10px;letter-spacing:.12em;overflow:hidden;text-overflow:ellipsis;min-width:0}.tag::before{display:none}.ctl{gap:6px}.ctl button{font-size:12px;padding:6px 8px;white-space:nowrap}.cnt{min-width:auto}#fsBtn{display:none}.bot{padding:0 12px}}
+.ctl button:hover{border-color:var(--plum2);color:var(--plum)}
+.bot{position:fixed;bottom:0;left:0;right:0;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:5;background:rgba(250,248,245,.86);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.nav{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--plum);border-radius:10px;padding:9px 18px;cursor:pointer;background:var(--plum);color:#fff}
+#prev{background:#fff;color:var(--plum)}
+.nav:disabled{opacity:.3;cursor:default}
+.dots{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;padding:0 10px}
+.dots i{width:7px;height:7px;border-radius:7px;background:#D8D3E3;cursor:pointer;transition:.25s}
+.dots i.on{width:22px;background:var(--plum)}
+
+.stage{position:fixed;top:58px;bottom:62px;left:0;right:0;z-index:1}
+.slide{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:clamp(16px,2.8vw,40px) clamp(20px,5.5vw,84px);overflow:auto}
+.slide.on{display:flex;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wrap{width:100%;max-width:1160px;margin:auto}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4.5vw,64px);align-items:center}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:14px}
+.eyebrow b{font-family:'Fraunces',serif;font-size:15px;letter-spacing:0;color:var(--plum);font-weight:600}
+.eyebrow::after{content:"";flex:0 0 48px;height:1px;background:currentColor;opacity:.5}
+.title{font-size:clamp(32px,4.6vw,58px)}
+.title em{font-style:italic;color:var(--plum)}
+.lead{font-size:clamp(16px,1.7vw,21px);color:var(--ink2);margin:14px 0 0;max-width:620px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(14px,2vw,24px);box-shadow:var(--shadow)}
+
+.say{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);cursor:pointer;background:#fff;color:var(--plum);display:inline-flex;align-items:center;justify-content:center;padding:0;transition:.15s}
+.say:hover{background:var(--plum);border-color:var(--plum);color:#fff}
+.say.playing{background:var(--plum);border-color:var(--plum);color:#fff;animation:pulse .9s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(86,70,138,.15)}}
+.say.lt{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
+.btn{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--plum);border-radius:10px;padding:9px 16px;cursor:pointer;background:#fff;color:var(--plum);display:inline-flex;align-items:center;gap:8px}
+.btn:hover,.btn.playing{background:var(--plum);color:#fff}
+.btn.solid{background:var(--plum);color:#fff}
+
+/* capa */
+.cover-num{font-family:'Fraunces',serif;font-size:clamp(90px,14vw,190px);line-height:.8;color:var(--plum-s);font-weight:600;-webkit-text-stroke:1.5px var(--plum2);color:transparent}
+.cover .title{font-size:clamp(44px,6.6vw,86px)}
+.cover .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--ink2);font-size:.9em}
+.cover .meta span{display:flex;align-items:center;gap:8px}
+.cover .meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
+svg.ill{width:100%;height:auto;max-height:60vh;display:block}
+
+/* greetings do dia */
+.day{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.5vw,18px);margin-top:26px}
+@media (max-width:820px){.day{grid-template-columns:repeat(2,1fr)}}
+.tod{border-radius:var(--r);padding:20px 18px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;min-height:200px}
+.tod .i{color:var(--c)}
+.tod .when{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-top:auto;padding-top:14px}
+.tod .en{font-family:'Fraunces',serif;font-size:clamp(20px,2.1vw,27px);display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.tod .pt{color:var(--ink2);font-size:.92em}
+.tod.dark{background:var(--ink);color:#fff;border-color:var(--ink)} .tod.dark .pt{color:#BDB8D0}
+.tod.dark .say{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+.note{margin-top:18px;display:flex;align-items:flex-start;gap:12px;color:var(--ink2);background:var(--gold-s);border-radius:12px;padding:12px 16px;max-width:760px}
+.note .i{color:var(--gold);margin-top:2px}
+.note b{color:var(--ink)}
+
+/* listas de vocabulário */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin-top:26px}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+.colh{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.14em;font-size:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.colh .i{color:var(--rose)}
+.vlist{display:grid;gap:10px}
+.vrow{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 18px}
+.vrow .tx{flex:1}
+.vrow .en{font-weight:600;font-size:clamp(16px,1.7vw,20px)}
+.vrow .pt{color:var(--ink2);font-size:.88em}
+.badge{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--rose-s);color:var(--rose);vertical-align:2px}
+
+/* diálogo */
+.dialog{margin-top:16px;display:grid;gap:10px}
+.bub{max-width:80%;padding:12px 16px;border-radius:16px;font-family:'Fraunces',serif;font-size:clamp(17px,1.8vw,22px)}
+.bub small{display:block;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+.bub.a{background:var(--plum);color:#fff;border-bottom-left-radius:4px}
+.bub.b{background:#fff;border:1px solid var(--line);justify-self:end;border-bottom-right-radius:4px}
+
+/* name */
+.qline{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.qbig{font-family:'Fraunces',serif;font-size:clamp(30px,4.2vw,54px);font-weight:500}
+.qbig em{color:var(--plum)}
+.qpt{color:var(--ink2);font-size:.95em;margin-top:6px}
+.contr{display:grid;gap:12px;margin-top:28px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px 16px;align-items:center}
+@media (max-width:820px){.pair{grid-template-columns:1fr;gap:6px}.pair .eq{font-size:20px;line-height:1}.contr{gap:20px}}
+.sent{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-family:'Fraunces',serif;font-size:clamp(20px,2.2vw,28px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sent .lbl{display:block;font-family:'DM Sans',sans-serif;margin-bottom:2px}
+.sent .k{color:var(--plum);font-style:italic} .sent .k2{color:var(--rose);font-style:italic}
+.eq{font-family:'Fraunces',serif;font-size:26px;color:var(--ink2);text-align:center}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+
+/* exercício 1.5 */
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.audio-tag{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.steps3{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:var(--ink2);font-size:.88em}
+.steps3 span b{font-family:'Fraunces',serif;color:var(--plum);margin-right:4px}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,16px);margin-top:22px}
+@media (max-width:820px){.people{grid-template-columns:repeat(2,1fr)}}
+.person{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;align-items:center;gap:14px;position:relative}
+.person > svg{width:clamp(56px,6vw,76px);height:auto;flex:none}
+.person .lt{font-family:'Fraunces',serif;font-weight:600;color:var(--ink2);font-size:14px;position:absolute;top:10px;left:14px}
+.person .nm{flex:1;font-family:'Fraunces',serif;font-size:clamp(19px,2vw,25px);display:flex;align-items:center;gap:10px}
+.person .box{width:38px;height:38px;border-radius:10px;border:1.5px dashed #CFC8DD;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#fff;flex:none}
+.person .box b{display:none}
+:is(.shown .person,.person.shown) .box{border:0;background:var(--teal)} :is(.shown .person,.person.shown) .box b{display:inline}
+
+/* alfabeto */
+.abc{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(6px,.9vw,10px);margin-top:24px}
+@media (max-width:820px){.abc{grid-template-columns:repeat(6,1fr)}}
+.ltb{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3vw,40px);border:1px solid var(--line);border-radius:12px;padding:14px 0;cursor:pointer;color:var(--ink);background:#fff;transition:.15s}
+.ltb:hover,.ltb.playing{background:var(--plum);border-color:var(--plum);color:#fff}
+.ltb.v{color:var(--rose)} .ltb.v:hover,.ltb.v.playing{color:#fff}
+.legend{display:flex;gap:18px;margin-top:14px;color:var(--ink2);font-size:.85em}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* grupos de som */
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,16px);margin-top:24px}
+@media (max-width:820px){.groups{grid-template-columns:repeat(2,1fr)}}
+.grp{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden}
+.grp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.grp .snd{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:baseline;justify-content:space-between}
+.grp .snd b{font-family:'Fraunces',serif;font-size:22px;letter-spacing:0;text-transform:none;color:var(--c);font-weight:600}
+.grp .ls{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.grp .ls button{font-family:'Fraunces',serif;font-size:clamp(18px,1.9vw,24px);width:clamp(38px,3.4vw,46px);height:clamp(38px,3.4vw,46px);border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;color:var(--ink)}
+.grp .ls button:hover,.grp .ls button.playing{background:var(--c);border-color:var(--c);color:#fff}
+.grp.tip{background:var(--gold-s);border-color:transparent}
+.grp.tip p{margin:8px 0 0;font-size:.9em;color:var(--ink)}
+
+/* nome completo */
+.namecard{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-top:24px}
+.namecard .hd{background:var(--plum);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.namecard .hd small{font-size:11px;font-weight:700;letter-spacing:.2em;opacity:.8}
+.namecard .hd b{font-family:'Fraunces',serif;font-weight:500;font-size:24px;font-style:italic}
+.parts{display:grid;grid-template-columns:repeat(3,1fr)}
+.part{padding:16px 14px;border-right:1px solid var(--line)}
+.part:last-child{border-right:0}
+.part .w{font-family:'Fraunces',serif;font-size:clamp(22px,2.5vw,32px)}
+.part .lb{font-weight:600;display:flex;align-items:center;gap:8px;margin-top:8px}
+.part .lp{color:var(--ink2);font-size:.82em}
+.part .lb .say{width:28px;height:28px}
+.full{border-top:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;background:var(--bg)}
+.full span small{font-weight:400;color:var(--ink2)}
+.spell{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.spell button{font-family:'Fraunces',serif;font-size:22px;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--plum);cursor:pointer}
+.spell button.playing,.spell button:hover{background:var(--plum);color:#fff;border-color:var(--plum)}
+.spell .gap{width:14px}
+.mini{font-family:'Fraunces',serif;font-size:clamp(18px,1.9vw,23px)}
+.mini.q{color:var(--ink2);font-style:italic}
+
+/* 1.9 */
+.example{display:inline-flex;align-items:center;gap:12px;margin-top:10px;color:var(--ink2)}
+.example b{font-family:'Fraunces',serif;color:var(--ink);letter-spacing:.06em;font-weight:500;font-size:1.1em}
+.blanks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;margin-top:24px}
+@media (max-width:820px){.blanks{grid-template-columns:repeat(2,1fr)}}
+.blank{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;min-height:60px}
+.blank .num{flex:none;font-family:'Fraunces',serif;color:var(--rose);font-weight:600;width:22px}
+.blank .line{flex:1;border-bottom:1.5px dashed #D6D0E2;height:22px}
+.blank .an{display:none;flex:1;font-family:'Fraunces',serif;font-size:clamp(18px,2vw,23px)}
+.blank .say{display:none}
+:is(.shown .blank,.blank.shown) .line{display:none}:is(.shown .blank,.blank.shown) .an{display:block}:is(.shown .blank,.blank.shown) .say{display:inline-flex}
+
+@media (max-width:600px){.people{grid-template-columns:1fr}.cover-num{display:none}.namecard .hd{flex-direction:column;align-items:flex-start;gap:2px}.part{padding:12px 10px}.blanks{grid-template-columns:1fr 1fr}}
+/* resumo */
+.recap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+@media (max-width:820px){.recap{grid-template-columns:1fr}}
+.recap .card{display:flex;flex-direction:column;gap:10px}
+.recap .card .i{color:var(--plum)}
+.recap .card b{font-family:'Fraunces',serif;font-weight:500;font-size:22px}
+.recap .card span{color:var(--ink2);font-size:.9em}
+.next-up{margin-top:26px;display:inline-flex;gap:10px;align-items:center;color:var(--ink2);font-size:.95em}
+.next-up b{color:var(--ink)}
+.next-up .i{color:var(--rose)}
+
+/* ===== Lesson 24 ===== */
+.wq{display:grid;gap:12px;margin-top:22px;max-width:820px}
+.wq div{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-family:'Fraunces',serif;font-size:clamp(19px,2.2vw,28px);box-shadow:var(--shadow)}
+.wq div>.i{color:var(--plum)} .wq div span{flex:1}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bank span{font-weight:600;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--plum)}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:760px){.pics{grid-template-columns:1fr 1fr}}
+.pic{position:relative;border-radius:14px;overflow:hidden;background:#24213A;height:calc((100vh - 430px)/2);min-height:90px;border:1px solid var(--line)}
+@media (max-width:760px){.pic{height:auto;aspect-ratio:3/2}}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic b{position:absolute;left:8px;top:8px;background:#fff;color:var(--rose);font-family:'Fraunces',serif;border-radius:8px;padding:0 8px}
+.pic .w{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:rgba(250,248,252,.94);font-family:'Fraunces',serif;font-weight:600;font-style:italic;color:var(--teal);transform:translateY(100%);transition:transform .2s}
+.pic.shown .w{transform:none}
+.cr{font-size:11px;color:var(--ink2);text-align:right;margin-top:4px}
+.vg2{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;margin-top:8px;max-width:960px;grid-auto-flow:column;grid-template-rows:repeat(8,auto)}
+@media (max-width:640px){.vg2{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}}
+.fr{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 8px 4px 14px}
+.fr .tx{flex:1;line-height:1.2}
+.fr .en{display:block;font-weight:600;font-size:clamp(14px,1.3vw,18px)}
+@media (max-height:740px){.fg .blank{font-size:18px}.fg{gap:5px}.fr .pt{display:inline;margin-left:6px}.fr .en{display:inline}.fg .blank{padding:4px 14px}}
+.fr .pt{color:var(--ink2);font-size:.8em}
+.fr .say{width:30px;height:30px}
+.bub{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media (max-width:760px){.bub{grid-template-columns:1fr}}
+.bb{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow)}
+.bb .av{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fraunces',serif;font-size:20px;background:var(--c)}
+.bb .tx{flex:1}
+.bb .nm{font-weight:700;color:var(--c);font-size:14px;letter-spacing:.04em}
+.bb p{margin:4px 0 0;font-family:'Fraunces',serif;font-size:clamp(15px,1.55vw,19px);line-height:1.35}
+.tbl{display:grid;grid-template-columns:110px repeat(4,1fr);gap:8px;margin-top:14px}
+@media (max-width:760px){.tbl{grid-template-columns:80px repeat(4,1fr);gap:4px}}
+.tbl .h{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--plum);background:#F0EDF7;border-radius:12px;font-size:14px}
+.tbl .tc{display:flex;align-items:center;justify-content:center;background:#fff;border:1px dashed #D6D0E2;border-radius:12px;min-height:52px;font-family:'Fraunces',serif;font-size:clamp(16px,1.8vw,22px);color:transparent}
+.tbl .tc.shown{color:var(--teal);font-style:italic;font-weight:600;border-style:solid}
+.tbl .ph{border-radius:12px;overflow:hidden;height:calc((100vh - 430px));min-height:90px}
+.tbl .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tbl .wh{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;min-height:46px;font-size:15px;text-align:center;padding:4px}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin-top:16px;max-width:900px}
+@media (max-width:760px){.wl{grid-template-columns:1fr}}
+.wl div{display:flex;align-items:center;gap:12px;border-bottom:1.5px solid var(--line);padding:4px 2px;min-height:40px}
+.wl b{font-family:'Fraunces',serif;color:var(--rose);width:24px}
+.wl span{flex:1;font-family:'Fraunces',serif;font-size:clamp(17px,1.9vw,22px);outline:none;min-height:1.2em}
+.wl span:focus{background:#F6F3FA;border-radius:6px}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+@media (max-width:820px){.pf{grid-template-columns:1fr}}
+.sent .k{color:var(--rose);font-style:italic;font-weight:600}
+.ms{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin-top:16px}
+@media (max-width:760px){.ms{grid-template-columns:1fr}}
+.ms div{display:flex;flex-direction:column;gap:4px;border-bottom:1.5px solid var(--line);padding:6px 2px}
+.ms label{font-family:'Fraunces',serif;font-size:clamp(17px,1.9vw,22px)}
+.ms label b{color:var(--rose);margin-right:6px}
+.ms span{font-family:'Fraunces',serif;font-style:italic;color:var(--teal);font-size:clamp(16px,1.7vw,20px);outline:none;min-height:1.3em}
+.ms span:focus{background:#F6F3FA;border-radius:6px}
+.fg{display:grid;gap:7px;margin-top:12px;max-width:820px}
+.fg .blank{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 14px;font-family:'Fraunces',serif;font-size:clamp(17px,1.8vw,22px)}
+.fg .blank b{color:var(--rose);width:20px}
+.slide .fg .blank{padding:5px 14px!important;min-height:0!important}
+.fg .blank .w{display:inline-block;min-width:150px;border-bottom:1.5px dashed #D6D0E2;color:transparent;font-style:italic;font-weight:600;text-align:center}
+.fg .blank.shown .w{color:var(--teal);border-bottom-color:transparent}
+
+.lh{display:flex;gap:clamp(18px,4vw,60px);flex-wrap:wrap;margin-top:12px}
+.lh div b{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:clamp(28px,3.4vw,44px);color:var(--plum)}
+.lh div span{font:700 12px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.fg .blank .w{min-width:130px}
+.slide .fg .blank{padding:4px 14px!important;min-height:0!important;font-size:clamp(15px,1.6vw,20px)!important}
+.slide .fg{gap:5px;margin-top:8px}
+.db{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:14px}
+@media (max-width:820px){.db{grid-template-columns:1fr}}
+.db div{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-family:'Fraunces',serif;font-size:clamp(15px,1.55vw,19px)}
+.db b{color:var(--rose);width:18px} .db span{flex:1}
+.ad{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ad span{font-weight:600;padding:5px 14px;border-radius:999px}
+
+
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+@media (max-width:820px){.dd{grid-template-columns:1fr}}
+.dcol{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.dcol h4{margin:0;font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,2.8vw,34px);color:var(--c)}
+.dcol .sub{margin:0;color:var(--ink2);font-size:14px}
+.fm{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:2px 0 4px}
+.fm span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:10px;background:#F6F3FA}
+.fm span.k{background:var(--c);color:#fff}
+.fm i{font-style:normal;color:var(--ink2)}
+.dx{border-top:1px solid var(--line);padding-top:6px}
+.dxe{display:flex;align-items:center;gap:8px;font-family:'Fraunces',serif;font-size:clamp(17px,1.8vw,22px)}
+.dxe span{flex:1}.dxe b{color:var(--c)}
+.dxp{font-size:14px;color:var(--ink2)}
+.dxp u{text-decoration:none;color:var(--c);font-weight:700}
+.tipbar{margin-top:12px;background:#F0EDF7;border-radius:14px;padding:10px 16px;font-size:clamp(14px,1.4vw,17px)}
+.tipbar b{color:var(--plum)}
+.qw{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:18px;max-width:820px;grid-auto-flow:column;grid-template-rows:repeat(3,auto)}
+.fr{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 18px}
+.fr .tx{flex:1}.fr .en{display:block;font-family:'Fraunces',serif;font-size:clamp(22px,2.6vw,32px)}.fr .pt{color:var(--ink2);font-size:14px}
+.use{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+@media (max-width:900px){.use{grid-template-columns:1fr 1fr}}
+.uc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;border-top:4px solid var(--c)}
+.uc h4{margin:0;font-family:'Fraunces',serif;font-weight:500;font-size:clamp(20px,2.2vw,28px);color:var(--c)}
+.uc p{margin:2px 0 6px;font-size:clamp(12.5px,1.15vw,14.5px);color:var(--ink2)}
+.uc .ex{display:flex;align-items:center;gap:6px;font-family:'Fraunces',serif;font-size:clamp(14px,1.35vw,17px);padding:2px 0}
+.uc .ex span{flex:1}.uc .say{width:26px;height:26px}
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:8px;grid-auto-flow:column;grid-template-rows:repeat(5,auto)}
+@media (max-width:820px){.mc{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}}
+.mc .blank{display:flex;flex-direction:column;align-items:flex-start!important;text-align:left;gap:3px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+.slide .mc .blank{min-height:0!important}
+.mc .q{font-family:'Fraunces',serif;font-size:clamp(15px,1.55vw,19px)}
+.mc .q b{color:var(--rose);margin-right:6px}
+.mc .w{display:inline-block;min-width:70px;border-bottom:1.5px dashed #D6D0E2;color:transparent;font-style:italic;font-weight:600;text-align:center}
+.mc .blank.shown .w{color:var(--teal);border-bottom-color:transparent}
+.mc .op{display:flex;gap:6px;padding-left:22px}
+.mc .op span{font-size:12.5px;padding:1px 10px;border-radius:999px;background:#F6F3FA;color:var(--ink2)}
+.cq{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;margin-top:10px}
+@media (max-width:820px){.cq{grid-template-columns:1fr}}
+.cq .tq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:clamp(14px,1.35vw,17px)}
+.cq .tq b{color:var(--rose);font-family:'Fraunces',serif;margin-right:6px}
+.cq .tq .a{display:block;color:transparent;font-family:'Fraunces',serif;font-style:italic;font-weight:600;border-bottom:1.5px dashed #D6D0E2;margin-top:3px;min-height:1.3em}
+.cq .tq.shown .a{color:var(--teal);border-bottom-color:transparent}
+.cq .tq.given .a{color:var(--ink2);border-bottom-color:transparent}
+.dl{display:grid;gap:4px;margin-top:6px;max-width:900px}
+.dl .ln{display:flex;gap:14px;align-items:baseline;font-size:clamp(14.5px,1.45vw,18px);padding:3px 12px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.dl .who{flex:none;width:70px;font-weight:700;color:var(--c)}
+.dl .w{display:inline-block;min-width:70px;border-bottom:1.5px dashed #D6D0E2;color:transparent;font-family:'Fraunces',serif;font-style:italic;font-weight:600;text-align:center}
+.dl .hl.shown .w,.dl .w.shown{color:var(--teal);border-bottom-color:transparent}
+.ask{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+@media (max-width:820px){.ask{grid-template-columns:1fr 1fr}}
+.ask .tq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:6px;min-height:120px;justify-content:center}
+.ask .tq .t{font-family:'Fraunces',serif;font-size:clamp(18px,2vw,24px)}
+.ask .tq .k{font-weight:700;color:var(--plum);font-size:14px}
+.ask .tq .a{color:transparent;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(13px,1.3vw,16px);border-top:1.5px dashed #D6D0E2;padding-top:6px}
+.ask .tq.shown .a{color:var(--teal);border-top-style:solid}
+.ri{cursor:pointer;transition:border-color .15s}.ri:hover{border-color:var(--plum2)}.akn{font-weight:500;opacity:.7;margin-left:4px}
+body.presenting .top,body.presenting .bot{display:none}
+body.presenting .stage{top:0;bottom:0}
+:fullscreen .top,:fullscreen .bot{display:none}
+:fullscreen .stage{top:0;bottom:0}
+.exit-presenting{display:none;position:fixed;top:10px;right:10px;z-index:50;border:0;border-radius:999px;width:34px;height:34px;background:rgba(0,0,0,.45);color:#fff;font-size:16px;line-height:1;cursor:pointer;align-items:center;justify-content:center}
+body.presenting .exit-presenting{display:flex}
+
+/* ===== Christmas special ===== */
+.slide.game{flex-direction:column;align-items:stretch;gap:10px}
+.gh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.gh span{font-family:'Fraunces',serif;font-size:clamp(24px,2.8vw,34px)}
+.slide.game iframe{flex:1;width:100%;border:1px solid var(--line);border-radius:18px;background:var(--bg);min-height:380px}
+.wq{display:grid;gap:12px;margin-top:22px;max-width:860px}
+.wq div{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;font-family:'Fraunces',serif;font-size:clamp(19px,2.2vw,27px);box-shadow:var(--shadow)}
+.wq div b{color:var(--rose);font-weight:500;width:26px} .wq div span{flex:1}
+.vg3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 14px;margin-top:16px;grid-auto-flow:column;grid-template-rows:repeat(4,auto)}
+@media (max-width:820px){.vg3{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}}
+.vw{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--c,var(--plum));border-radius:14px;padding:9px 10px 9px 14px}
+.vw div{flex:1}
+.vw .en{display:block;font-family:'Fraunces',serif;font-size:clamp(18px,1.95vw,24px)}
+.vw .pt{display:block;font-size:13.5px;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+@media (max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+.cards .tq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;justify-content:space-between;min-height:132px;text-align:center}
+.cards .tq .t{font-family:'Fraunces',serif;font-size:clamp(15px,1.55vw,19px);line-height:1.3}
+.cards .tq .t b{display:block;color:var(--rose);font-size:13px;font-family:'DM Sans',sans-serif;margin-bottom:4px}
+.cards .tq .a,.tf .tq .a{color:transparent;font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:clamp(15px,1.6vw,20px);border-top:1.5px dashed #D6D0E2;padding-top:6px}
+.cards .tq.shown .a,.tf .tq.shown .a{color:var(--teal);border-top-style:solid}
+.rd{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+@media (max-width:820px){.rd{grid-template-columns:1fr}}
+.rbox{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:14px 20px}
+.rbox .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.rbox h4{margin:0;flex:1;font-family:'Fraunces',serif;font-weight:500;font-size:clamp(22px,2.4vw,30px);color:var(--c)}
+.rbox p{margin:0;font-family:'Fraunces',serif;font-size:clamp(17px,1.8vw,22px);line-height:1.55}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:14px}
+@media (max-width:820px){.tf{grid-template-columns:1fr}}
+.tf .tq{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.tf .tq .t{flex:1;font-family:'Fraunces',serif;font-size:clamp(16px,1.75vw,21px)}
+.tf .tq .t b{color:var(--rose);margin-right:6px}
+.tf .tq .a{border-top:0;padding:0;min-width:70px;text-align:center;border-bottom:1.5px dashed #D6D0E2}
+.tf .tq.shown .a{border-bottom-color:transparent}
+.tk{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:16px}
+@media (max-width:820px){.tk{grid-template-columns:1fr}}
+.tk div{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-family:'Fraunces',serif;font-size:clamp(16px,1.75vw,21px)}
+.tk b{color:var(--rose);font-weight:500} .tk span{flex:1}\n.tk.tt{margin-top:12px;gap:8px 16px}.tk.tt div{padding:8px 12px}.tk.tt i{font-style:italic;color:var(--plum)}
+.box2{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:14px;align-items:start}
+@media (max-width:820px){.box2{grid-template-columns:1fr}}
+.qs{display:grid;gap:7px}
+.qs div{display:flex;align-items:center;gap:10px;background:var(--plum-s);border-radius:12px;padding:7px 8px 7px 14px;font-family:'Fraunces',serif;font-size:clamp(16px,1.7vw,20px)}
+.qs div span{flex:1}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gifts div{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;font-family:'Fraunces',serif;font-size:clamp(15px,1.6vw,19px)}
+.gifts div span{flex:1}
+.gifts .say,.qs .say{width:32px;height:32px}
+.lab{font:700 12px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:0 0 8px}
+.wsh{display:grid;gap:9px}
+.wsh .ln{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-family:'Fraunces',serif;font-size:clamp(17px,1.85vw,23px)}
+.wsh .ln span{flex:1} .wsh .ln em{color:var(--rose)}
+.wsh .ln.empty{border-style:dashed;color:var(--ink2);min-height:50px}
+.xcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.xcard:before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(var(--rose),var(--plum))}
+.xcard p{margin:0 0 8px;font-family:'Fraunces',serif;font-size:clamp(18px,1.95vw,24px);line-height:1.45;display:flex;align-items:center;gap:10px}
+.xcard p span{flex:1} .xcard p.sig{font-style:italic;color:var(--plum)}
+.xcard .k{color:var(--rose);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--plum)}
+@media (max-height:800px){.vw{padding:6px 8px 6px 12px}.vg3{gap:7px 12px;margin-top:10px}.cards .tq{min-height:112px}.wq{margin-top:12px}}
+
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="top">
+  <div class="left"><a class="exit-btn" href="material-de-aula.html">← Sair</a><span class="tag">A0/A1 · CHRISTMAS SPECIAL</span></div>
+  <div class="ctl">
+    <span class="cnt" id="cnt"></span>
+    <button id="noteBtn">📝 Teacher's Guide</button>
+    <button id="fsBtn">⛶ Fullscreen</button>
+  </div>
+</div>
+
+<button class="exit-presenting" id="exitPresentBtn" title="Sair da apresentação (Esc)">✕</button>
+<div class="stage" id="stage">
+
+<section class="slide">
+  <div class="wrap two cover">
+    <div>
+      <div class="eyebrow">Christmas special</div>
+      <h1 class="title">Merry <em>Christmas!</em></h1>
+      <p class="lead">Uma aula especial para falar sobre o Natal em inglês.</p>
+      <div class="meta"><span>Christmas words</span><span>Christmas around the world</span><span>Wishes</span></div>
+    </div>
+    <div style="position:relative">
+      <svg class="ill" viewBox="0 0 420 330" aria-hidden="true" style="position:relative">
+        <circle cx="220" cy="170" r="130" fill="#F0EDF7"/>
+        <polygon points="210,62 268,150 248,150 296,222 268,222 318,290 102,290 152,222 124,222 172,150 152,150" fill="#3C8580"/>
+        <rect x="196" y="290" width="28" height="22" rx="4" fill="#8C5E86"/>
+        <polygon points="210,36 217,54 236,54 221,65 227,83 210,72 193,83 199,65 184,54 203,54" fill="#C99A3E"/>
+        <circle cx="190" cy="130" r="7" fill="#B9707A"/><circle cx="232" cy="178" r="7" fill="#FAF2E1"/><circle cx="178" cy="206" r="7" fill="#C99A3E"/>
+        <circle cx="250" cy="250" r="7" fill="#B9707A"/><circle cx="160" cy="262" r="7" fill="#FAF2E1"/><circle cx="214" cy="232" r="7" fill="#56468A"/>
+        <rect x="300" y="248" width="62" height="54" rx="6" fill="#B9707A"/><rect x="326" y="248" width="10" height="54" fill="#FAF2E1"/>
+        <rect x="294" y="236" width="74" height="16" rx="4" fill="#8C5E86"/><path d="M331 236c-10-18-26-12-18-2zM331 236c10-18 26-12 18-2z" fill="none" stroke="#C99A3E" stroke-width="5"/>
+        <rect x="58" y="262" width="48" height="40" rx="6" fill="#56468A"/><rect x="78" y="262" width="8" height="40" fill="#C99A3E"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow">Warm-up</div>
+    <h2 class="title">Let&#x27;s <em>talk</em></h2>
+    <div class="wq"><div><b>1</b><span>Do you like Christmas?</span><button class="say " data-say="Do you like Christmas?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>2</b><span>Where do you spend Christmas?</span><button class="say " data-say="Where do you spend Christmas?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>3</b><span>Who do you spend Christmas with?</span><button class="say " data-say="Who do you spend Christmas with?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>4</b><span>What do you love about Christmas?</span><button class="say " data-say="What do you love about Christmas?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div>
+  </div>
+</section>
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow">Vocabulary</div>
+    <h2 class="title">Christmas <em>words</em></h2>
+    <div class="vg3"><div class="vw" style="--c:#56468A"><div><span class="en">Christmas tree</span><span class="pt">árvore de Natal</span></div><button class="say " data-say="Christmas tree" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#56468A"><div><span class="en">Santa Claus</span><span class="pt">Papai Noel</span></div><button class="say " data-say="Santa Claus" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#56468A"><div><span class="en">Gift / present</span><span class="pt">presente</span></div><button class="say " data-say="Gift, present" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#56468A"><div><span class="en">Star</span><span class="pt">estrela</span></div><button class="say " data-say="Star" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#B9707A"><div><span class="en">Christmas lights</span><span class="pt">pisca-pisca, luzes de Natal</span></div><button class="say " data-say="Christmas lights" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#B9707A"><div><span class="en">Decorations</span><span class="pt">enfeites</span></div><button class="say " data-say="Decorations" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#B9707A"><div><span class="en">Wreath</span><span class="pt">guirlanda</span></div><button class="say " data-say="Wreath" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#B9707A"><div><span class="en">Christmas card</span><span class="pt">cartão de Natal</span></div><button class="say " data-say="Christmas card" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#3C8580"><div><span class="en">Snowman</span><span class="pt">boneco de neve</span></div><button class="say " data-say="Snowman" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#3C8580"><div><span class="en">Reindeer</span><span class="pt">rena</span></div><button class="say " data-say="Reindeer" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#3C8580"><div><span class="en">Stocking</span><span class="pt">meia de Natal</span></div><button class="say " data-say="Stocking" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#3C8580"><div><span class="en">Candy cane</span><span class="pt">bengala doce</span></div><button class="say " data-say="Candy cane" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div>
+  </div>
+</section>
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow">Vocabulary</div>
+    <h2 class="title">Christmas <em>celebration</em></h2>
+    <div class="vg3"><div class="vw" style="--c:#56468A"><div><span class="en">Christmas Eve</span><span class="pt">véspera de Natal (dia 24)</span></div><button class="say " data-say="Christmas Eve" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#56468A"><div><span class="en">Christmas Day</span><span class="pt">dia de Natal (dia 25)</span></div><button class="say " data-say="Christmas Day" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#56468A"><div><span class="en">Christmas dinner</span><span class="pt">ceia de Natal</span></div><button class="say " data-say="Christmas dinner" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#56468A"><div><span class="en">Turkey</span><span class="pt">peru</span></div><button class="say " data-say="Turkey" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#B9707A"><div><span class="en">Ham</span><span class="pt">tender, presunto</span></div><button class="say " data-say="Ham" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#B9707A"><div><span class="en">Panettone</span><span class="pt">panetone</span></div><button class="say " data-say="Panettone" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#B9707A"><div><span class="en">Dessert</span><span class="pt">sobremesa</span></div><button class="say " data-say="Dessert" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#B9707A"><div><span class="en">Wine</span><span class="pt">vinho</span></div><button class="say " data-say="Wine" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#3C8580"><div><span class="en">Secret Santa</span><span class="pt">amigo secreto</span></div><button class="say " data-say="Secret Santa" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#3C8580"><div><span class="en">Family</span><span class="pt">família</span></div><button class="say " data-say="Family" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#3C8580"><div><span class="en">New Year&#x27;s Eve</span><span class="pt">Réveillon (dia 31)</span></div><button class="say " data-say="New Year&#x27;s Eve" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="vw" style="--c:#3C8580"><div><span class="en">Fireworks</span><span class="pt">fogos de artifício</span></div><button class="say " data-say="Fireworks" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div>
+  </div>
+</section>
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="eyebrow">Practice</div>
+      <h2 class="title">What <em>is it?</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Answer key</button>
+    </div>
+    <div class="cards"><div class="tq" data-ord="1"><span class="t"><b>1</b>He brings presents to children.</span><span class="a">Santa Claus</span></div><div class="tq" data-ord="2"><span class="t"><b>2</b>It is cold and white. It has a carrot nose.</span><span class="a">a snowman</span></div><div class="tq" data-ord="3"><span class="t"><b>3</b>We put it in the living room and decorate it.</span><span class="a">a Christmas tree</span></div><div class="tq" data-ord="4"><span class="t"><b>4</b>It is a big bird. We eat it at Christmas dinner.</span><span class="a">turkey</span></div><div class="tq" data-ord="5"><span class="t"><b>5</b>It is an Italian cake with fruit.</span><span class="a">panettone</span></div><div class="tq" data-ord="6"><span class="t"><b>6</b>It is on the top of the Christmas tree.</span><span class="a">a star</span></div><div class="tq" data-ord="7"><span class="t"><b>7</b>It is December 24th.</span><span class="a">Christmas Eve</span></div><div class="tq" data-ord="8"><span class="t"><b>8</b>It is Santa&#x27;s animal. It is brown.</span><span class="a">a reindeer</span></div><div class="tq" data-ord="9"><span class="t"><b>9</b>We play it at work or with friends. We give a gift to a secret person.</span><span class="a">Secret Santa</span></div><div class="tq" data-ord="10"><span class="t"><b>10</b>They are colorful. We see them in the sky on New Year&#x27;s Eve.</span><span class="a">fireworks</span></div></div>
+  </div>
+</section>
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow">Reading</div>
+    <h2 class="title">Christmas <em>around the world</em></h2>
+    <div class="rd">
+      <div class="rbox" style="--c:#3C8580"><div class="hd"><h4>Brazil</h4><button class="say " data-say="In Brazil, Christmas is in the summer. It is very hot! Families have Christmas dinner on Christmas Eve, at midnight. People eat turkey, rice, farofa and panettone. Many people play Secret Santa." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><p>In Brazil, Christmas is in the summer. It is very hot! Families have Christmas dinner on Christmas Eve, at midnight. People eat turkey, rice, farofa and panettone. Many people play Secret Santa.</p></div>
+      <div class="rbox" style="--c:#56468A"><div class="hd"><h4>The USA</h4><button class="say " data-say="In the USA, Christmas is in the winter. It is cold and sometimes it snows. Families have a big dinner on Christmas Day. Children open their presents on the morning of December 25th. People drink hot chocolate and eat cookies." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><p>In the USA, Christmas is in the winter. It is cold and sometimes it snows. Families have a big dinner on Christmas Day. Children open their presents on the morning of December 25th. People drink hot chocolate and eat cookies.</p></div>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <div class="wrap rv-area">
+    <div class="hrow">
+      <div><div class="eyebrow">Reading</div>
+      <h2 class="title">True <em>or false?</em></h2></div>
+      <button class="btn" data-ak><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Answer key</button>
+    </div>
+    <div class="tf"><div class="tq" data-ord="1"><span class="t"><b>1</b>In Brazil, Christmas is in the winter.</span><span class="a">False</span></div><div class="tq" data-ord="2"><span class="t"><b>2</b>In Brazil, families have dinner on Christmas Eve.</span><span class="a">True</span></div><div class="tq" data-ord="3"><span class="t"><b>3</b>In the USA, it is hot at Christmas.</span><span class="a">False</span></div><div class="tq" data-ord="4"><span class="t"><b>4</b>American children open their presents in the morning.</span><span class="a">True</span></div><div class="tq" data-ord="5"><span class="t"><b>5</b>People in Brazil eat panettone at Christmas.</span><span class="a">True</span></div><div class="tq" data-ord="6"><span class="t"><b>6</b>People in the USA drink cold juice at Christmas.</span><span class="a">False</span></div></div>
+  </div>
+</section>
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow">Speaking</div>
+    <h2 class="title">And <em>you?</em></h2>
+    <div class="tk"><div><b>1</b><span>Is Christmas hot or cold in your city?</span><button class="say " data-say="Is Christmas hot or cold in your city?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>2</b><span>What do you eat on Christmas Eve?</span><button class="say " data-say="What do you eat on Christmas Eve?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>3</b><span>When do you open your presents?</span><button class="say " data-say="When do you open your presents?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>4</b><span>Do you play Secret Santa?</span><button class="say " data-say="Do you play Secret Santa?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>5</b><span>What do you drink at Christmas?</span><button class="say " data-say="What do you drink at Christmas?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>6</b><span>Do you decorate your house?</span><button class="say " data-say="Do you decorate your house?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div>
+  </div>
+</section>
+<section class="slide">
+  <div class="wrap">
+    <div class="hrow">
+      <div><div class="eyebrow">Speaking</div>
+      <h2 class="title">Christmas: <em>this or that?</em></h2></div>
+      <div class="chips"><span>I like&hellip; because&hellip;</span><span>I love&hellip;!</span><span>I don&#x27;t like&hellip;</span></div>
+    </div>
+    <div class="tk tt"><div><b>1</b><span>Turkey <i>or</i> ham?</span><button class="say " data-say="Turkey or ham?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>2</b><span>Christmas Eve <i>or</i> Christmas Day?</span><button class="say " data-say="Christmas Eve or Christmas Day?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>3</b><span>Panettone <i>or</i> chocotone?</span><button class="say " data-say="Panettone or chocotone?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>4</b><span>Christmas movies <i>or</i> Christmas songs?</span><button class="say " data-say="Christmas movies or Christmas songs?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>5</b><span>Giving gifts <i>or</i> receiving gifts?</span><button class="say " data-say="Giving gifts or receiving gifts?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>6</b><span>Christmas at home <i>or</i> Christmas at a restaurant?</span><button class="say " data-say="Christmas at home or Christmas at a restaurant?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>7</b><span>White lights <i>or</i> colorful lights?</span><button class="say " data-say="White lights or colorful lights?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>8</b><span>A big dinner <i>or</i> a small dinner?</span><button class="say " data-say="A big dinner or a small dinner?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>9</b><span>Christmas in the summer <i>or</i> Christmas in the winter?</span><button class="say " data-say="Christmas in the summer or Christmas in the winter?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div><b>10</b><span>The beach <i>or</i> the mountains on New Year&#x27;s Eve?</span><button class="say " data-say="The beach or the mountains on New Year&#x27;s Eve?" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div>
+  </div>
+</section>
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow">Speaking</div>
+    <h2 class="title">My Christmas <em>wish list</em></h2>
+    <div class="box2">
+      <div><p class="lab">Examples</p><div class="wsh"><div class="ln"><span>I <em>want</em> a new bag.</span><button class="say " data-say="I want a new bag." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="ln"><span>I <em>want</em> to travel to the beach.</span><button class="say " data-say="I want to travel to the beach." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="ln"><span>I <em>need</em> new sneakers.</span><button class="say " data-say="I need new sneakers." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="ln"><span>I <em>don&#x27;t want</em> socks!</span><button class="say " data-say="I don&#x27;t want socks!" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div></div>
+      <div><p class="lab">And you? What do you want for Christmas?</p><div class="wsh">
+        <div class="ln empty"><span>1. I want&hellip;</span></div><div class="ln empty"><span>2. I want&hellip;</span></div>
+        <div class="ln empty"><span>3. I need&hellip;</span></div><div class="ln empty"><span>4. I don&#x27;t want&hellip;</span></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="slide game">
+  <div class="gh"><span>Spin the wheel: <em style="color:var(--plum)">let&#x27;s talk about Christmas!</em></span></div>
+  <iframe title="Spin the wheel" data-srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{--mint:#3C8580;--ink:#24213A;--ink2:#6A6680;--line:#E9E5EF;--plum:#56468A;--plum2:#7A6BAE;--plum-s:#F0EDF7;--rose:#B9707A;--rose-s:#F7ECEC;--teal:#3C8580;--teal-s:#E7F1EF;--gold:#C99A3E;--gold-s:#FAF2E1;--bg:#FAF8F5;--ok:#3C8580;--bad:#B9707A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:&#x27;DM Sans&#x27;,system-ui,sans-serif;color:var(--ink);background:var(--bg);padding:16px 22px;overflow:auto}
+.f{font-family:&#x27;Fraunces&#x27;,Georgia,serif}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.say{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--plum);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.say:hover{background:var(--plum);color:#fff;border-color:var(--plum)}
+button.b{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--plum);background:var(--plum);color:#fff}
+button.b.o{background:#fff;color:var(--plum)}
+button.b:disabled{opacity:.35;cursor:default}
+
+body{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,56px);flex-wrap:wrap}
+.wb{position:relative;width:min(80vh,44vw,460px);aspect-ratio:1}
+@media (max-width:700px){.wb{width:min(78vw,330px)}}
+#w{width:100%;height:100%;display:block;transition:transform 4.2s cubic-bezier(.17,.67,.12,1)}
+.ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);border-left:14px solid transparent;border-right:14px solid transparent;border-top:24px solid var(--ink);z-index:2}
+.hub{position:absolute;inset:0;margin:auto;width:24%;height:24%;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:&#x27;Fraunces&#x27;,serif;font-weight:600;color:var(--plum);font-size:clamp(14px,1.8vw,19px);box-shadow:0 4px 14px rgba(36,33,58,.12);cursor:pointer}
+.pn{width:min(100%,460px);display:grid;gap:14px}
+.tp{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--c,var(--ink2))}
+.q{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(24px,3.2vw,40px);line-height:1.2;display:flex;align-items:center;gap:12px;min-height:2.6em}
+.q.empty{color:var(--ink2);font-size:clamp(18px,2vw,24px);font-style:italic}
+.left{font-size:13px;color:var(--ink2)}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;wb&quot;&gt;&lt;div class=&quot;ptr&quot;&gt;&lt;/div&gt;&lt;svg id=&quot;w&quot; viewBox=&quot;-210 -210 420 420&quot;&gt;&lt;/svg&gt;&lt;div class=&quot;hub&quot; id=&quot;hub&quot;&gt;Spin&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;pn&quot;&gt;
+  &lt;div class=&quot;tp&quot; id=&quot;tp&quot;&gt;Talk about it&lt;/div&gt;
+  &lt;div class=&quot;q empty&quot; id=&quot;q&quot;&gt;Spin the wheel and answer the question.&lt;/div&gt;
+  &lt;div style=&quot;display:flex;gap:10px;flex-wrap:wrap&quot;&gt;&lt;button class=&quot;b&quot; id=&quot;spin&quot;&gt;Spin&lt;/button&gt;&lt;button class=&quot;b o&quot; id=&quot;other&quot; disabled&gt;Outra pergunta&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;left&quot; id=&quot;left&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+function pickBestVoice(sy){
+    var voices=(sy.getVoices&amp;&amp;sy.getVoices())||[];
+    var isEnUS=function(v){ return v.lang&amp;&amp;v.lang.toLowerCase().replace(&#x27;_&#x27;,&#x27;-&#x27;)===&#x27;en-us&#x27;; };
+    var isEn=function(v){ return v.lang&amp;&amp;v.lang.toLowerCase().indexOf(&#x27;en&#x27;)===0; };
+    var BAD=/^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jester|junior|kathy|organ|pipe organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)/i;
+    var good=voices.filter(function(v){ return isEnUS(v)&amp;&amp;!BAD.test(v.name); });
+    if(!good.length) good=voices.filter(function(v){ return isEn(v)&amp;&amp;!BAD.test(v.name); });
+    var PREF=[&#x27;Google US English&#x27;,&#x27;Samantha&#x27;,&#x27;Ava&#x27;,&#x27;Allison&#x27;,&#x27;Microsoft Zira Desktop&#x27;,&#x27;Microsoft Zira&#x27;,&#x27;Microsoft Aria Online (Natural) - English (United States)&#x27;,&#x27;Microsoft Jenny Online (Natural) - English (United States)&#x27;,&#x27;Victoria&#x27;,&#x27;Susan&#x27;];
+    for(var i=0;i&lt;PREF.length;i++){ for(var j=0;j&lt;good.length;j++){ if(good[j].name===PREF[i]) return good[j]; } }
+    if(good.length) return good[0];
+    var anyEnUS=voices.filter(isEnUS); if(anyEnUS.length) return anyEnUS[0];
+    var anyEn=voices.filter(isEn); return anyEn[0]||voices[0]||null;
+}
+
+var T=[[&quot;Christmas&quot;, [&quot;Do you like Christmas?&quot;, &quot;What do you love about Christmas?&quot;, &quot;Do you like Christmas songs?&quot;, &quot;What is your favorite Christmas movie?&quot;, &quot;Do you like Christmas in the summer?&quot;]], [&quot;Food&quot;, [&quot;What is your favorite Christmas food?&quot;, &quot;Do you like panettone?&quot;, &quot;Do you eat turkey at Christmas?&quot;, &quot;What do you drink on Christmas Eve?&quot;, &quot;Do you cook on Christmas Eve?&quot;]], [&quot;Family&quot;, [&quot;Who do you spend Christmas with?&quot;, &quot;Where does your family have Christmas dinner?&quot;, &quot;Does your family play Secret Santa?&quot;, &quot;Who is the funniest person in your family?&quot;, &quot;Is your family big or small?&quot;]], [&quot;Gifts&quot;, [&quot;What do you want for Christmas?&quot;, &quot;What is a good gift for your mother?&quot;, &quot;Do you like giving or receiving gifts?&quot;, &quot;Do you buy gifts online or at the mall?&quot;, &quot;What is a bad gift?&quot;]], [&quot;Decorations&quot;, [&quot;Do you have a Christmas tree?&quot;, &quot;What color are your Christmas decorations?&quot;, &quot;When do you decorate your house?&quot;, &quot;Do you like Christmas lights?&quot;, &quot;Do you have a nativity scene?&quot;]], [&quot;New Year&quot;, [&quot;Where do you spend New Year&#x27;s Eve?&quot;, &quot;What color do you wear on New Year&#x27;s Eve?&quot;, &quot;Do you like fireworks?&quot;, &quot;Do you go to the beach on New Year&#x27;s Eve?&quot;, &quot;What do you want for next year?&quot;]], [&quot;Vacation&quot;, [&quot;Do you work in December?&quot;, &quot;Do you travel in January?&quot;, &quot;What do you want to do on your vacation?&quot;, &quot;Do you like the beach or the mountains?&quot;, &quot;Do you need a vacation?&quot;]]], C=[&quot;#56468A&quot;,&quot;#B9707A&quot;,&quot;#3C8580&quot;,&quot;#C99A3E&quot;,&quot;#7A6BAE&quot;,&quot;#8C5E86&quot;,&quot;#4F7A9A&quot;];
+var N=T.length, seg=360/N, w=document.getElementById(&#x27;w&#x27;), rot=0, cur=-1, busy=false, used={};
+var SPK=&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;path d=&quot;M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z&quot; fill=&quot;currentColor&quot;/&gt;&lt;path d=&quot;M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&#x27;;
+function pt(a,r){ var t=(a-90)*Math.PI/180; return [r*Math.cos(t), r*Math.sin(t)]; }
+var h=&#x27;&#x27;;
+for(var i=0;i&lt;N;i++){ var a0=i*seg,a1=a0+seg,p0=pt(a0,200),p1=pt(a1,200),m=a0+seg/2,tp=pt(m,128);
+  h+=&#x27;&lt;path d=&quot;M0 0 L&#x27;+p0+&#x27; A200 200 0 0 1 &#x27;+p1+&#x27; Z&quot; fill=&quot;&#x27;+C[i%C.length]+&#x27;&quot; stroke=&quot;#fff&quot; stroke-width=&quot;3&quot;/&gt;&#x27;;
+  h+=&#x27;&lt;text x=&quot;&#x27;+tp[0]+&#x27;&quot; y=&quot;&#x27;+tp[1]+&#x27;&quot; fill=&quot;#fff&quot; font-family=&quot;DM Sans&quot; font-weight=&quot;700&quot; font-size=&quot;15&quot; text-anchor=&quot;middle&quot; dominant-baseline=&quot;middle&quot;&gt;&#x27;+T[i][0]+&#x27;&lt;/text&gt;&#x27;; }
+w.innerHTML=h;
+function speak(t){ try{ var s=speechSynthesis; s.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang=&#x27;en-US&#x27;; u.rate=.85; var v=pickBestVoice(s); if(v) u.voice=v; s.speak(u);}catch(e){} }
+function left(i){ used[i]=used[i]||[]; return T[i][1].filter(function(_,k){ return used[i].indexOf(k)&lt;0; }); }
+function ask(i){ cur=i; var l=left(i); if(!l.length){ used[i]=[]; l=T[i][1]; }
+  var q=l[Math.floor(Math.random()*l.length)]; used[i].push(T[i][1].indexOf(q));
+  var tp=document.getElementById(&#x27;tp&#x27;); tp.textContent=T[i][0]; tp.style.setProperty(&#x27;--c&#x27;,C[i%C.length]);
+  var el=document.getElementById(&#x27;q&#x27;); el.className=&#x27;q&#x27;; el.innerHTML=&#x27;&lt;span&gt;&#x27;+q.replace(/&lt;/g,&#x27;&amp;lt;&#x27;)+&#x27;&lt;/span&gt;&lt;button class=&quot;say&quot; title=&quot;Ouvir&quot;&gt;&#x27;+SPK+&#x27;&lt;/button&gt;&#x27;;
+  el.querySelector(&#x27;.say&#x27;).onclick=function(){ speak(q); };
+  document.getElementById(&#x27;other&#x27;).disabled=false;
+  document.getElementById(&#x27;left&#x27;).textContent=left(i).length+&#x27; pergunta(s) restante(s) em &#x27;+T[i][0]; }
+function spin(){ if(busy) return; busy=true; var i=Math.floor(Math.random()*N); if(i===cur) i=(i+1)%N;
+  var target=360-(i*seg+seg/2), base=rot-(rot%360); rot=base+360*5+target; w.style.transform=&#x27;rotate(&#x27;+rot+&#x27;deg)&#x27;;
+  document.getElementById(&#x27;q&#x27;).className=&#x27;q empty&#x27;; document.getElementById(&#x27;q&#x27;).textContent=&#x27;…&#x27;;
+  setTimeout(function(){ busy=false; ask(i); },4300); }
+document.getElementById(&#x27;spin&#x27;).onclick=spin; document.getElementById(&#x27;hub&#x27;).onclick=spin;
+document.getElementById(&#x27;other&#x27;).onclick=function(){ if(cur&gt;=0) ask(cur); };
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</section>
+<section class="slide game">
+  <div class="gh"><span>Christmas <em style="color:var(--plum)">quiz</em></span></div>
+  <iframe title="Christmas quiz" data-srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{--mint:#3C8580;--ink:#24213A;--ink2:#6A6680;--line:#E9E5EF;--plum:#56468A;--plum2:#7A6BAE;--plum-s:#F0EDF7;--rose:#B9707A;--rose-s:#F7ECEC;--teal:#3C8580;--teal-s:#E7F1EF;--gold:#C99A3E;--gold-s:#FAF2E1;--bg:#FAF8F5;--ok:#3C8580;--bad:#B9707A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:&#x27;DM Sans&#x27;,system-ui,sans-serif;color:var(--ink);background:var(--bg);padding:16px 22px;overflow:auto}
+.f{font-family:&#x27;Fraunces&#x27;,Georgia,serif}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.say{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--plum);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.say:hover{background:var(--plum);color:#fff;border-color:var(--plum)}
+button.b{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--plum);background:var(--plum);color:#fff}
+button.b.o{background:#fff;color:var(--plum)}
+button.b:disabled{opacity:.35;cursor:default}
+
+body{display:flex;flex-direction:column;gap:10px}
+.setup{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;z-index:5;text-align:center}
+.setup h3{font-family:&#x27;Fraunces&#x27;,serif;font-weight:500;font-size:clamp(24px,3.4vw,36px);margin:0}
+.setup .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.opt{font:inherit;font-weight:600;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.opt.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;width:100%}
+.mode .opt{text-align:left;padding:12px 14px;line-height:1.35}
+.mode .opt small{display:block;font-weight:400;opacity:.8;margin-top:2px}
+.names{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.names input{font:inherit;font-weight:600;padding:7px 10px;border-radius:10px;border:1px solid var(--line);width:130px;text-align:center;color:var(--c)}
+.teams{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tm{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 12px}
+.tm.turn{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.tm b{color:var(--c);font-size:14px}
+.tm .sc{font-family:&#x27;Fraunces&#x27;,serif;font-size:24px;min-width:34px;text-align:center}
+.tm button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;color:var(--ink2);padding:0}
+.grid{flex:1;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:9px;min-height:0}
+.tile{border:0;border-radius:14px;background:var(--c);color:#fff;font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(22px,3.6vw,38px);cursor:pointer;box-shadow:0 6px 16px rgba(36,33,58,.12);transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile.done{background:#E9E5EF;color:#B5AEC4;box-shadow:none;cursor:default}
+.card{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;z-index:4}
+.card.on{display:flex}
+.card .n{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.card .who{font-weight:600;color:var(--c)}
+.card .q{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(24px,4vw,46px);line-height:1.2;max-width:900px;display:flex;align-items:center;gap:14px;justify-content:center}
+.card .q.bad{color:var(--rose);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(185,112,122,.5)}
+.card .ans{font-family:&#x27;Fraunces&#x27;,serif;font-style:italic;font-size:clamp(22px,3.4vw,38px);color:var(--teal);display:none;flex-direction:column;align-items:center;gap:4px}
+.card .ans.on{display:flex}
+.card .ans div{display:flex;align-items:center;gap:12px}
+.card .pts{font-weight:700;color:var(--gold);letter-spacing:.06em}
+.clock{width:clamp(150px,28vh,240px);height:auto}
+.scale{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:820px}
+.scale span{padding:6px 14px;border-radius:999px;background:var(--plum-s);font-weight:600;color:var(--plum)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pw{font-size:clamp(46px,8vw,80px);line-height:1}
+.pw-t{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(26px,4vw,44px)}
+.pw-d{color:var(--ink2);max-width:560px}
+.end{font-family:&#x27;Fraunces&#x27;,serif;font-size:clamp(26px,4vw,44px)}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;setup&quot; id=&quot;setup&quot;&gt;
+  &lt;h3&gt;Christmas quiz&lt;/h3&gt;
+  &lt;div class=&quot;lbl&quot;&gt;Teams&lt;/div&gt;
+  &lt;div class=&quot;row&quot; id=&quot;nteams&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;names&quot; id=&quot;names&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;lbl&quot;&gt;Mode&lt;/div&gt;
+  &lt;div class=&quot;mode&quot;&gt;
+    &lt;button class=&quot;opt on&quot; data-m=&quot;q&quot;&gt;Questions only&lt;small&gt;Só perguntas&lt;/small&gt;&lt;/button&gt;
+    &lt;button class=&quot;opt&quot; data-m=&quot;p&quot;&gt;Questions + power-ups&lt;small&gt;Com poderes: roubar pontos, trocar, ir para o 1º lugar…&lt;/small&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;b&quot; id=&quot;start&quot;&gt;Start ▶&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;teams&quot; id=&quot;teams&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;grid&quot; id=&quot;grid&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot; id=&quot;card&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+function pickBestVoice(sy){
+    var voices=(sy.getVoices&amp;&amp;sy.getVoices())||[];
+    var isEnUS=function(v){ return v.lang&amp;&amp;v.lang.toLowerCase().replace(&#x27;_&#x27;,&#x27;-&#x27;)===&#x27;en-us&#x27;; };
+    var isEn=function(v){ return v.lang&amp;&amp;v.lang.toLowerCase().indexOf(&#x27;en&#x27;)===0; };
+    var BAD=/^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jester|junior|kathy|organ|pipe organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)/i;
+    var good=voices.filter(function(v){ return isEnUS(v)&amp;&amp;!BAD.test(v.name); });
+    if(!good.length) good=voices.filter(function(v){ return isEn(v)&amp;&amp;!BAD.test(v.name); });
+    var PREF=[&#x27;Google US English&#x27;,&#x27;Samantha&#x27;,&#x27;Ava&#x27;,&#x27;Allison&#x27;,&#x27;Microsoft Zira Desktop&#x27;,&#x27;Microsoft Zira&#x27;,&#x27;Microsoft Aria Online (Natural) - English (United States)&#x27;,&#x27;Microsoft Jenny Online (Natural) - English (United States)&#x27;,&#x27;Victoria&#x27;,&#x27;Susan&#x27;];
+    for(var i=0;i&lt;PREF.length;i++){ for(var j=0;j&lt;good.length;j++){ if(good[j].name===PREF[i]) return good[j]; } }
+    if(good.length) return good[0];
+    var anyEnUS=voices.filter(isEnUS); if(anyEnUS.length) return anyEnUS[0];
+    var anyEn=voices.filter(isEn); return anyEn[0]||voices[0]||null;
+}
+
+var MODE=&quot;qa&quot;, ITEMS=[{&quot;q&quot;: &quot;What is &#x27;peru&#x27; in English?&quot;, &quot;a&quot;: &quot;Turkey&quot;}, {&quot;q&quot;: &quot;What is &#x27;\u00e1rvore de Natal&#x27; in English?&quot;, &quot;a&quot;: &quot;Christmas tree&quot;}, {&quot;q&quot;: &quot;What is &#x27;amigo secreto&#x27; in English?&quot;, &quot;a&quot;: &quot;Secret Santa&quot;}, {&quot;q&quot;: &quot;What is &#x27;presente&#x27; in English?&quot;, &quot;a&quot;: &quot;Gift / present&quot;}, {&quot;q&quot;: &quot;What is &#x27;ceia de Natal&#x27; in English?&quot;, &quot;a&quot;: &quot;Christmas dinner&quot;}, {&quot;q&quot;: &quot;What is &#x27;fogos de artif\u00edcio&#x27; in English?&quot;, &quot;a&quot;: &quot;Fireworks&quot;}, {&quot;q&quot;: &quot;What is &#x27;enfeites&#x27; in English?&quot;, &quot;a&quot;: &quot;Decorations&quot;}, {&quot;q&quot;: &quot;What is &#x27;rena&#x27; in English?&quot;, &quot;a&quot;: &quot;Reindeer&quot;}, {&quot;q&quot;: &quot;What color is Santa Claus&#x27;s suit?&quot;, &quot;a&quot;: &quot;Red and white&quot;}, {&quot;q&quot;: &quot;What is the date of Christmas Day?&quot;, &quot;a&quot;: &quot;December 25th&quot;}, {&quot;q&quot;: &quot;What do people say on December 25th?&quot;, &quot;a&quot;: &quot;Merry Christmas!&quot;}, {&quot;q&quot;: &quot;What do people say on January 1st?&quot;, &quot;a&quot;: &quot;Happy New Year!&quot;}, {&quot;q&quot;: &quot;What color do people wear on New Year&#x27;s Eve in Brazil?&quot;, &quot;a&quot;: &quot;White&quot;}, {&quot;q&quot;: &quot;Spell the word: S-N-O-W-M-A-N&quot;, &quot;a&quot;: &quot;Snowman&quot;}, {&quot;q&quot;: &quot;Is Christmas hot or cold in Brazil?&quot;, &quot;a&quot;: &quot;It is hot!&quot;}], LBL=&quot;Christmas quiz&quot;, DEFPTS=10;
+var SPK=&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;path d=&quot;M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z&quot; fill=&quot;currentColor&quot;/&gt;&lt;path d=&quot;M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&#x27;;
+var $=function(x){return document.getElementById(x);};
+function speak(t){ try{ var s=speechSynthesis; s.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang=&#x27;en-US&#x27;; u.rate=.85; var v=pickBestVoice(s); if(v) u.voice=v; s.speak(u);}catch(e){} }
+function sayBtn(t){ var b=document.createElement(&#x27;button&#x27;); b.className=&#x27;say&#x27;; b.title=&#x27;Ouvir&#x27;; b.innerHTML=SPK; b.onclick=function(e){ e.stopPropagation(); speak(t); }; return b; }
+function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+var COLORS=[&#x27;#56468A&#x27;,&#x27;#B9707A&#x27;,&#x27;#3C8580&#x27;,&#x27;#C99A3E&#x27;,&#x27;#7A6BAE&#x27;,&#x27;#2F6F6A&#x27;];
+var NT=2, PW=false, T=[], turn=0, cells=[];
+var NAMES=[&#x27;Team A&#x27;,&#x27;Team B&#x27;,&#x27;Team C&#x27;,&#x27;Team D&#x27;,&#x27;Team E&#x27;,&#x27;Team F&#x27;];
+/* ---------- tempo por extenso ---------- */
+var NUM=[&#x27;twelve&#x27;,&#x27;one&#x27;,&#x27;two&#x27;,&#x27;three&#x27;,&#x27;four&#x27;,&#x27;five&#x27;,&#x27;six&#x27;,&#x27;seven&#x27;,&#x27;eight&#x27;,&#x27;nine&#x27;,&#x27;ten&#x27;,&#x27;eleven&#x27;,&#x27;twelve&#x27;,&#x27;thirteen&#x27;,&#x27;fourteen&#x27;,&#x27;fifteen&#x27;,&#x27;sixteen&#x27;,&#x27;seventeen&#x27;,&#x27;eighteen&#x27;,&#x27;nineteen&#x27;];
+var TENS={20:&#x27;twenty&#x27;,30:&#x27;thirty&#x27;,40:&#x27;forty&#x27;,50:&#x27;fifty&#x27;};
+function n2w(n){ if(n&lt;20) return n===0?&#x27;&#x27;:NUM[n]; var t=Math.floor(n/10)*10, u=n%10; return TENS[t]+(u?&#x27;-&#x27;+NUM[u]:&#x27;&#x27;); }
+function timeWays(h,m){ var hh=h%12===0?12:h%12, nx=(hh%12)+1, w=[];
+  if(m===0) w.push(&quot;It&#x27;s &quot;+NUM[hh]+&quot; o&#x27;clock.&quot;);
+  else w.push(&quot;It&#x27;s &quot;+NUM[hh]+&quot; &quot;+(m&lt;10?&#x27;oh-&#x27;+NUM[m]:n2w(m))+&quot;.&quot;);
+  if(m===15) w.push(&quot;It&#x27;s a quarter past &quot;+NUM[hh]+&quot;.&quot;);
+  if(m===30) w.push(&quot;It&#x27;s half past &quot;+NUM[hh]+&quot;.&quot;);
+  if(m===45) w.push(&quot;It&#x27;s a quarter to &quot;+NUM[nx]+&quot;.&quot;);
+  return w; }
+function clockSVG(h,m){ var a=(m/60)*360, b=((h%12)+m/60)/12*360, t=&#x27;&#x27;;
+  for(var i=0;i&lt;12;i++){ var r=i*30*Math.PI/180; t+=&#x27;&lt;line x1=&quot;&#x27;+(100+78*Math.sin(r))+&#x27;&quot; y1=&quot;&#x27;+(100-78*Math.cos(r))+&#x27;&quot; x2=&quot;&#x27;+(100+88*Math.sin(r))+&#x27;&quot; y2=&quot;&#x27;+(100-88*Math.cos(r))+&#x27;&quot; stroke=&quot;#24213A&quot; stroke-width=&quot;&#x27;+(i%3?2:4)+&#x27;&quot; stroke-linecap=&quot;round&quot;/&gt;&#x27;; }
+  for(var k=1;k&lt;=12;k++){ var q=k*30*Math.PI/180; t+=&#x27;&lt;text x=&quot;&#x27;+(100+64*Math.sin(q))+&#x27;&quot; y=&quot;&#x27;+(100-64*Math.cos(q)+6)+&#x27;&quot; text-anchor=&quot;middle&quot; font-family=&quot;Fraunces,serif&quot; font-size=&quot;17&quot; fill=&quot;#24213A&quot;&gt;&#x27;+k+&#x27;&lt;/text&gt;&#x27;; }
+  return &#x27;&lt;svg class=&quot;clock&quot; viewBox=&quot;0 0 200 200&quot;&gt;&lt;circle cx=&quot;100&quot; cy=&quot;100&quot; r=&quot;96&quot; fill=&quot;#fff&quot; stroke=&quot;#56468A&quot; stroke-width=&quot;6&quot;/&gt;&#x27;+t+
+    &#x27;&lt;line x1=&quot;100&quot; y1=&quot;100&quot; x2=&quot;100&quot; y2=&quot;54&quot; stroke=&quot;#24213A&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot; transform=&quot;rotate(&#x27;+b+&#x27; 100 100)&quot;/&gt;&#x27;+
+    &#x27;&lt;line x1=&quot;100&quot; y1=&quot;100&quot; x2=&quot;100&quot; y2=&quot;30&quot; stroke=&quot;#B9707A&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot; transform=&quot;rotate(&#x27;+a+&#x27; 100 100)&quot;/&gt;&#x27;+
+    &#x27;&lt;circle cx=&quot;100&quot; cy=&quot;100&quot; r=&quot;6&quot; fill=&quot;#24213A&quot;/&gt;&lt;/svg&gt;&#x27;; }
+/* ---------- poderes ---------- */
+var POWERS=[
+ {k:&#x27;steal&#x27;,i:&#x27;🦊&#x27;,t:&#x27;Steal 10 points&#x27;,d:&#x27;Roube 10 pontos de um time.&#x27;,target:true,f:function(me,o){ var v=Math.min(10,o.s); o.s-=v; me.s+=v; }},
+ {k:&#x27;swap&#x27;,i:&#x27;🔄&#x27;,t:&#x27;Swap points&#x27;,d:&#x27;Troque a sua pontuação com a de outro time.&#x27;,target:true,f:function(me,o){ var x=me.s; me.s=o.s; o.s=x; }},
+ {k:&#x27;first&#x27;,i:&#x27;🚀&#x27;,t:&#x27;Go to first place&#x27;,d:&#x27;Sua pontuação vira a do 1º lugar + 5.&#x27;,f:function(me){ var mx=Math.max.apply(null,T.map(function(t){return t.s;})); me.s=mx+5; }},
+ {k:&#x27;double&#x27;,i:&#x27;✖️2&#x27;,t:&#x27;Double points&#x27;,d:&#x27;Seus pontos dobram!&#x27;,f:function(me){ me.s*=2; }},
+ {k:&#x27;gift&#x27;,i:&#x27;🎁&#x27;,t:&#x27;Give 10 points&#x27;,d:&#x27;Dê 10 pontos para outro time.&#x27;,target:true,f:function(me,o){ var v=Math.min(10,me.s); me.s-=v; o.s+=v; }},
+ {k:&#x27;bonus&#x27;,i:&#x27;⭐&#x27;,t:&#x27;+20 points&#x27;,d:&#x27;Bônus de 20 pontos.&#x27;,f:function(me){ me.s+=20; }},
+ {k:&#x27;bomb&#x27;,i:&#x27;💣&#x27;,t:&#x27;Oops! Lose 10 points&#x27;,d:&#x27;Você perde 10 pontos.&#x27;,f:function(me){ me.s=Math.max(0,me.s-10); }},
+ {k:&#x27;all&#x27;,i:&#x27;🌪️&#x27;,t:&#x27;Everyone loses 10&#x27;,d:&#x27;Todos os outros times perdem 10 pontos.&#x27;,f:function(me){ T.forEach(function(t){ if(t!==me) t.s=Math.max(0,t.s-10); }); }}
+];
+/* ---------- setup ---------- */
+function setup(){ var r=$(&#x27;nteams&#x27;); r.innerHTML=&#x27;&#x27;; for(var i=1;i&lt;=6;i++){ (function(i){ var b=el(&#x27;button&#x27;,&#x27;opt&#x27;+(i===NT?&#x27; on&#x27;:&#x27;&#x27;),i); b.onclick=function(){ NT=i; setup(); }; r.appendChild(b); })(i); }
+  var nm=$(&#x27;names&#x27;); var old=[].map.call(nm.querySelectorAll(&#x27;input&#x27;),function(x){return x.value;}); nm.innerHTML=&#x27;&#x27;;
+  for(var j=0;j&lt;NT;j++){ var inp=el(&#x27;input&#x27;); inp.value=old[j]||NAMES[j]; inp.style.setProperty(&#x27;--c&#x27;,COLORS[j]); nm.appendChild(inp); } }
+[].forEach.call(document.querySelectorAll(&#x27;.mode .opt&#x27;),function(b){ b.onclick=function(){ [].forEach.call(document.querySelectorAll(&#x27;.mode .opt&#x27;),function(x){x.classList.remove(&#x27;on&#x27;);}); b.classList.add(&#x27;on&#x27;); PW=b.getAttribute(&#x27;data-m&#x27;)===&#x27;p&#x27;; }; });
+$(&#x27;start&#x27;).onclick=function(){ T=[].map.call($(&#x27;names&#x27;).querySelectorAll(&#x27;input&#x27;),function(x,i){ return {n:x.value||NAMES[i],s:0,c:COLORS[i]}; });
+  cells=ITEMS.map(function(it,i){ return {t:&#x27;q&#x27;,i:i}; });
+  if(PW){ var np=Math.max(3,Math.round(ITEMS.length*0.3)); var pool=POWERS.slice(); for(var p=0;p&lt;np;p++){ if(!pool.length) pool=POWERS.slice(); var k=Math.floor(Math.random()*pool.length); cells.push({t:&#x27;p&#x27;,p:pool.splice(k,1)[0]}); } }
+  for(var s=cells.length-1;s&gt;0;s--){ var r=Math.floor(Math.random()*(s+1)); var x=cells[s]; cells[s]=cells[r]; cells[r]=x; }
+  turn=0; $(&#x27;setup&#x27;).style.display=&#x27;none&#x27;; teams(); grid(); };
+/* ---------- placar e tabuleiro ---------- */
+function teams(){ var w=$(&#x27;teams&#x27;); w.innerHTML=&#x27;&#x27;; T.forEach(function(t,i){ var d=el(&#x27;div&#x27;,&#x27;tm&#x27;+(i===turn&amp;&amp;T.length&gt;1?&#x27; turn&#x27;:&#x27;&#x27;)); d.style.setProperty(&#x27;--c&#x27;,t.c);
+  d.appendChild(el(&#x27;b&#x27;,null,t.n)); var mi=el(&#x27;button&#x27;,null,&#x27;−&#x27;), sc=el(&#x27;span&#x27;,&#x27;sc&#x27;,t.s), pl=el(&#x27;button&#x27;,null,&#x27;+&#x27;);
+  mi.onclick=function(){ t.s=Math.max(0,t.s-5); teams(); }; pl.onclick=function(){ t.s+=5; teams(); };
+  d.appendChild(mi); d.appendChild(sc); d.appendChild(pl); w.appendChild(d); }); }
+function grid(){ var g=$(&#x27;grid&#x27;); g.innerHTML=&#x27;&#x27;; var n=cells.length, cols=n&gt;20?7:(n&gt;12?6:(n&gt;8?5:3)); g.style.setProperty(&#x27;--cols&#x27;,cols);
+  cells.forEach(function(c,i){ var b=el(&#x27;button&#x27;,&#x27;tile&#x27;+(c.done?&#x27; done&#x27;:&#x27;&#x27;),i+1); b.style.setProperty(&#x27;--c&#x27;,COLORS[i%COLORS.length]); if(!c.done) b.onclick=function(){ open(i); }; g.appendChild(b); });
+  if(cells.every(function(c){return c.done;})) finish(); }
+function next(){ if(T.length&gt;1) turn=(turn+1)%T.length; teams(); }
+function card(){ var c=$(&#x27;card&#x27;); c.innerHTML=&#x27;&#x27;; c.classList.add(&#x27;on&#x27;); return c; }
+function closeCard(i){ cells[i].done=true; $(&#x27;card&#x27;).classList.remove(&#x27;on&#x27;); next(); grid(); }
+function who(c){ if(T.length&lt;2) return; var w=el(&#x27;div&#x27;,&#x27;who&#x27;,T[turn].n); w.style.setProperty(&#x27;--c&#x27;,T[turn].c); c.appendChild(w); }
+function open(i){ var cell=cells[i]; if(cell.t===&#x27;p&#x27;) return power(i,cell.p); var it=ITEMS[cell.i], pts=it.p||DEFPTS, c=card();
+  c.appendChild(el(&#x27;div&#x27;,&#x27;n&#x27;,LBL+&#x27; · &#x27;+(i+1))); who(c);
+  var q=el(&#x27;div&#x27;,&#x27;q&#x27;+(MODE===&#x27;fix&#x27;?&#x27; bad&#x27;:&#x27;&#x27;));
+  if(MODE===&#x27;clock&#x27;){ q.innerHTML=clockSVG(it.h,it.m); var ql=el(&#x27;div&#x27;,&#x27;q&#x27;,&#x27;What time is it?&#x27;); ql.appendChild(sayBtn(&#x27;What time is it?&#x27;)); c.appendChild(ql); }
+  else { q.appendChild(el(&#x27;span&#x27;,null,it.q)); if(MODE===&#x27;guess&#x27;||MODE===&#x27;qa&#x27;) q.appendChild(sayBtn(it.q)); }
+  c.appendChild(q);
+  if(MODE===&#x27;guess&#x27;){ var sc=el(&#x27;div&#x27;,&#x27;scale&#x27;); [&#x27;always&#x27;,&#x27;usually&#x27;,&#x27;often&#x27;,&#x27;sometimes&#x27;,&#x27;rarely&#x27;,&#x27;never&#x27;].forEach(function(w){ sc.appendChild(el(&#x27;span&#x27;,null,w)); }); c.appendChild(sc); }
+  var a=el(&#x27;div&#x27;,&#x27;ans&#x27;); var lines=MODE===&#x27;clock&#x27;?timeWays(it.h,it.m):((MODE===&#x27;fix&#x27;||MODE===&#x27;qa&#x27;)?[it.a]:[]);
+  lines.forEach(function(L){ var d=el(&#x27;div&#x27;); d.appendChild(el(&#x27;span&#x27;,null,L)); d.appendChild(sayBtn(L)); a.appendChild(d); }); c.appendChild(a);
+  c.appendChild(el(&#x27;div&#x27;,&#x27;pts&#x27;,pts+&#x27; points&#x27;));
+  var ac=el(&#x27;div&#x27;,&#x27;acts&#x27;);
+  if(lines.length){ var r=el(&#x27;button&#x27;,&#x27;b o&#x27;,(MODE===&#x27;clock&#x27;||MODE===&#x27;qa&#x27;)?&#x27;Mostrar resposta&#x27;:&#x27;Mostrar correção&#x27;); r.onclick=function(){ a.classList.add(&#x27;on&#x27;); r.disabled=true; }; ac.appendChild(r); }
+  var ok=el(&#x27;button&#x27;,&#x27;b&#x27;,&#x27;✓ Correct (+&#x27;+pts+&#x27;)&#x27;); ok.onclick=function(){ T[turn].s+=pts; closeCard(i); };
+  var no=el(&#x27;button&#x27;,&#x27;b o&#x27;,&#x27;✗ Wrong&#x27;); no.onclick=function(){ closeCard(i); };
+  ac.appendChild(ok); ac.appendChild(no); c.appendChild(ac); }
+function power(i,p){ var c=card(); c.appendChild(el(&#x27;div&#x27;,&#x27;n&#x27;,&#x27;Power-up · &#x27;+(i+1))); who(c);
+  c.appendChild(el(&#x27;div&#x27;,&#x27;pw&#x27;,p.i)); c.appendChild(el(&#x27;div&#x27;,&#x27;pw-t&#x27;,p.t)); c.appendChild(el(&#x27;div&#x27;,&#x27;pw-d&#x27;,p.d));
+  var me=T[turn], ac=el(&#x27;div&#x27;,&#x27;acts&#x27;);
+  if(p.target&amp;&amp;T.length&gt;1){ T.forEach(function(o){ if(o===me) return; var b=el(&#x27;button&#x27;,&#x27;b o&#x27;,o.n); b.onclick=function(){ p.f(me,o); closeCard(i); }; ac.appendChild(b); }); }
+  else { var b=el(&#x27;button&#x27;,&#x27;b&#x27;,&#x27;OK&#x27;); b.onclick=function(){ p.f(me); closeCard(i); }; ac.appendChild(b); }
+  c.appendChild(ac); teams(); }
+function finish(){ var c=card(); var best=T.slice().sort(function(a,b){return b.s-a.s;});
+  c.appendChild(el(&#x27;div&#x27;,&#x27;n&#x27;,&#x27;Game over&#x27;));
+  c.appendChild(el(&#x27;div&#x27;,&#x27;end&#x27;,T.length&gt;1?(&#x27;🏆 &#x27;+best[0].n+&#x27; wins!&#x27;):(&#x27;Final score: &#x27;+best[0].s)));
+  var r=el(&#x27;div&#x27;,&#x27;acts&#x27;); best.forEach(function(t){ var s=el(&#x27;span&#x27;,&#x27;opt&#x27;,t.n+&#x27; · &#x27;+t.s); r.appendChild(s); }); c.appendChild(r);
+  var again=el(&#x27;button&#x27;,&#x27;b&#x27;,&#x27;🔄 Play again&#x27;); again.onclick=function(){ $(&#x27;card&#x27;).classList.remove(&#x27;on&#x27;); $(&#x27;setup&#x27;).style.display=&#x27;flex&#x27;; }; c.appendChild(again); }
+try{ speechSynthesis.getVoices(); }catch(e){}
+setup();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</section>
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow">Writing</div>
+    <h2 class="title">Write a Christmas <em>card</em></h2>
+    <div class="box2">
+      <div class="xcard"><p class="sig"><span>Dear Brenda,</span><button class="say " data-say="Dear Brenda," title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></p><p><span>Merry Christmas and Happy New Year!</span><button class="say " data-say="Merry Christmas and Happy New Year!" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></p><p><span>Thank you for the English classes.</span><button class="say " data-say="Thank you for the English classes." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></p><p><span>I wish you love, health and happiness.</span><button class="say " data-say="I wish you love, health and happiness." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></p><p class="sig"><span>Love, Ana</span><button class="say " data-say="Love, Ana" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></p></div>
+      <div><p class="lab">Useful phrases</p><div class="wsh"><div class="ln"><span>Merry Christmas!</span><button class="say " data-say="Merry Christmas!" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="ln"><span>Happy New Year!</span><button class="say " data-say="Happy New Year!" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="ln"><span>Happy holidays!</span><button class="say " data-say="Happy holidays!" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="ln"><span>I wish you peace and love.</span><button class="say " data-say="I wish you peace and love." title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div><div class="ln"><span>See you next year!</span><button class="say " data-say="See you next year!" title="Ouvir"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <div class="wrap">
+    <div class="eyebrow">See you in 2027</div>
+    <h2 class="title">Merry Christmas <em>&amp; Happy New Year!</em></h2>
+    <div class="recap">
+      <div class="card"><b>Christmas words</b><span>tree, gift, Santa Claus, Secret Santa</span></div>
+      <div class="card"><b>Talk about Christmas</b><span>I spend Christmas with my family.</span></div>
+      <div class="card"><b>Wishes</b><span>I want a new bag. I wish you love!</span></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="bot">
+  <button class="nav" id="prev">◀ Back</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav" id="next">Next ▶</button>
+</div>
+
+<script src="assets/lesson-editor.js?v=6"></script>
+<script>
+window.__lessonInit=function(){
+var slides=[].slice.call(document.querySelectorAll('.slide')); var cur=0;
+var dots=document.getElementById('dots');
+slides.forEach(function(_,i){ var d=document.createElement('i');
+d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+
+function go(i){
+  if(i<0||i>=slides.length) return; cur=i;
+  slides.forEach(function(s,k){ s.classList.toggle('on',k===i); });
+  [].forEach.call(dots.children,function(d,k){
+d.classList.toggle('on',k===i); });
+  document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;
+  document.getElementById('prev').disabled=i===0;
+  document.getElementById('next').disabled=i===slides.length-1;
+  load(slides[i]); // carrega o iframe do jogo na primeira vez que o slide aparece
+  try{ location.hash='s'+(i+1); }catch(e){}
+}
+
+/* lazy load dos jogos + nomes dos times/alunos */
+function nameVal(id){ var el=document.getElementById(id); return el?(el.value||'').trim():''; }
+function jsSafe(t){ return JSON.stringify(t).slice(1,-1).replace(/</g,'\\u003c'); }
+function load(s){
+  var f=s.querySelector('iframe[data-srcdoc]'); if(!f||f.getAttribute('srcdoc')) return;
+  var h=f.getAttribute('data-srcdoc');
+  h=h.split('__TEAM_A__').join(jsSafe(nameVal('teamA')||'Team A'));
+  h=h.split('__TEAM_B__').join(jsSafe(nameVal('teamB')));
+  f.setAttribute('srcdoc',h);
+}
+
+/* 🔊 pronúncia */
+function pickBestVoice(sy){
+    var voices=(sy.getVoices&&sy.getVoices())||[];
+    var isEnUS=function(v){ return v.lang&&v.lang.toLowerCase().replace('_','-')==='en-us'; };
+    var isEn=function(v){ return v.lang&&v.lang.toLowerCase().indexOf('en')===0; };
+    var BAD=/^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good news|grandma|grandpa|hysterical|jester|junior|kathy|organ|pipe organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)/i;
+    var good=voices.filter(function(v){ return isEnUS(v)&&!BAD.test(v.name); });
+    if(!good.length) good=voices.filter(function(v){ return isEn(v)&&!BAD.test(v.name); });
+    var PREF=['Google US English','Samantha','Ava','Allison','Microsoft Zira Desktop','Microsoft Zira','Microsoft Aria Online (Natural) - English (United States)','Microsoft Jenny Online (Natural) - English (United States)','Victoria','Susan'];
+    for(var i=0;i<PREF.length;i++){ for(var j=0;j<good.length;j++){ if(good[j].name===PREF[i]) return good[j]; } }
+    if(good.length) return good[0];
+    var anyEnUS=voices.filter(isEnUS); if(anyEnUS.length) return anyEnUS[0];
+    var anyEn=voices.filter(isEn); return anyEn[0]||voices[0]||null;
+}
+function speakEn(t,btn){
+    try{
+        var sy=window.speechSynthesis; if(!sy) return;
+        sy.cancel();
+        var u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=0.85;
+        var v=pickBestVoice(sy); if(v) u.voice=v;
+        if(btn){ btn.classList.add('playing'); u.onend=u.onerror=function(){ btn.classList.remove('playing'); }; }
+        sy.speak(u);
+    }catch(e){}
+}
+window.speakEn=speakEn;
+[].forEach.call(document.querySelectorAll('.say'),function(b){
+  b.addEventListener('click',function(){ speakEn(b.getAttribute('data-say'),b); }); });
+try{ if(window.speechSynthesis) speechSynthesis.getVoices(); }catch(e){}
+
+/* revelar respostas (answer key) e letras clicáveis */
+[].forEach.call(document.querySelectorAll('[data-ak]'),function(b){
+  var a=b.closest('.rv-area'); if(!a) return;
+  var ic=b.querySelector('svg'); ic=ic?ic.outerHTML+' ':'';
+  var its=[].slice.call(a.querySelectorAll('.fx,.person,.blank,.trow:not(.ex),.tc,.pic,.mq,.q2,.tq,.vqi,.hl'));
+  its.sort(function(x,y){ return (+x.getAttribute('data-ord')||0)-(+y.getAttribute('data-ord')||0); });
+  function n(){ return its.filter(function(x){ return x.classList.contains('shown'); }).length; }
+  function upd(){ var k=n(); b.innerHTML = k<its.length ? ic+'Próxima resposta <small class="akn">'+k+'/'+its.length+'</small>' : 'Esconder respostas'; }
+  its.forEach(function(it){ it.classList.add('ri'); it.addEventListener('click',function(e){ if(e.target.closest('.say')) return; it.classList.toggle('shown'); upd(); }); });
+  b.addEventListener('click',function(){ var nx=its.filter(function(x){ return !x.classList.contains('shown'); })[0];
+    if(nx){ nx.classList.add('shown'); try{ nx.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} } else its.forEach(function(x){ x.classList.remove('shown'); }); upd(); });
+  upd(); });
+[].forEach.call(document.querySelectorAll('.say-l'),function(b){
+  b.addEventListener('click',function(){ speakEn(b.getAttribute('data-say'),b); }); });
+
+
+/* fullscreen */
+document.getElementById('fsBtn').addEventListener('click',function(){
+  document.body.classList.toggle('presenting');
+});
+var exitPresentBtn=document.getElementById('exitPresentBtn');
+if(exitPresentBtn) exitPresentBtn.addEventListener('click',function(){ document.body.classList.remove('presenting'); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&document.body.classList.contains('presenting')) document.body.classList.remove('presenting'); });
+
+[].forEach.call(document.querySelectorAll('.go'),function(b){
+b.addEventListener('click',function(){ go(cur+1); }); });
+document.getElementById('prev').addEventListener('click',function(){ go(cur-1); });
+document.getElementById('next').addEventListener('click',function(){
+go(cur+1); });
+document.addEventListener('keydown',function(e){
+  if(/INPUT|TEXTAREA/.test((e.target.tagName||''))) return;
+  if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1);
+});
+var h=parseInt((location.hash||'').replace('#s',''),10);
+go(h>0&&h<=slides.length?h-1:0);
+window.__lessonNav={
+  indexOf:function(node){ return [].slice.call(document.querySelectorAll('.slide')).indexOf(node); },
+  rebuild:function(focusIndex){
+    slides=[].slice.call(document.querySelectorAll('.slide'));
+    dots.innerHTML='';
+    slides.forEach(function(_,i){ var d=document.createElement('i'); d.addEventListener('click',function(){go(i);}); dots.appendChild(d); });
+    var target=(typeof focusIndex==='number'&&focusIndex>=0&&focusIndex<slides.length)?focusIndex:Math.min(cur,slides.length-1);
+    go(target);
+  }
+};
+};
+if(window.LessonEditor){ LessonEditor.boot(); } else { window.__lessonInit(); }
+
+var nw=null;
+var GUIDE="<h1>Teachers Guide · Christmas special<\/h1>\n<p class=\"meta\">Aula extra de Natal · A0/A1 · 60 min · última semana de aulas<\/p>\n<div class=\"toc\"><a href=\"#obj\">Objetivo<\/a> · <a href=\"#roteiro\">Roteiro<\/a> · <a href=\"#warm\">Warm-up<\/a> · <a href=\"#vocab\">Vocabulário<\/a> · <a href=\"#read\">Reading<\/a> · <a href=\"#speak\">Speaking e jogos<\/a> · <a href=\"#card\">Christmas card<\/a> · <a href=\"#drills\">Drills<\/a><\/div>\n\n<h2 id=\"obj\">🎯 Objetivo da aula<\/h2>\n<p>Aula leve e comunicativa de encerramento do ano. O aluno aprende vocabulário de Natal e conversa sobre como passa as festas, usando apenas estruturas que já conhece: verb to be, present simple (do / does), question words, like / love + -ing e want / need.<\/p>\n<div class=\"tip\">💡 O vocabulário novo é só de Natal. Se o aluno quiser dizer algo com uma estrutura que ainda não viu, aceite a ideia, dê a frase pronta e siga a conversa, sem transformar em aula de gramática.<\/div>\n\n<h2 id=\"roteiro\">🗺️ Roteiro rápido<\/h2>\n<table>\n<tr><th>Slide<\/th><th>Conteúdo<\/th><th>Tempo<\/th><\/tr>\n<tr><td>2<\/td><td>Warm-up<\/td><td>4 min<\/td><\/tr>\n<tr><td>3–4<\/td><td>Vocabulário<\/td><td>8 min<\/td><\/tr>\n<tr><td>5<\/td><td>What is it?<\/td><td>5 min<\/td><\/tr>\n<tr><td>6–8<\/td><td>Reading + true or false + and you?<\/td><td>10 min<\/td><\/tr>\n<tr><td>9<\/td><td>Christmas: this or that?<\/td><td>6 min<\/td><\/tr>\n<tr><td>10<\/td><td>My Christmas wish list<\/td><td>5 min<\/td><\/tr>\n<tr><td>—<\/td><td><b>Drills<\/b><\/td><td>5 min<\/td><\/tr>\n<tr><td>11<\/td><td>Spin the wheel<\/td><td>8 min<\/td><\/tr>\n<tr><td>12<\/td><td>Christmas quiz<\/td><td>5 min<\/td><\/tr>\n<tr><td>13–14<\/td><td>Christmas card + encerramento<\/td><td>4 min<\/td><\/tr>\n<\/table>\n\n<h2 id=\"warm\">💬 Slide 2 · Warm-up<\/h2>\n<p>Comece com o clima de fim de ano: conte rapidamente como você passa o Natal (“I spend Christmas with my family in…”) e faça as quatro perguntas. Respostas curtas estão ótimas para A0/A1; ajude completando a frase quando precisar (“I spend Christmas with… my family”).<\/p>\n\n<h2 id=\"vocab\">🎄 Slides 3–4 · Vocabulário<\/h2>\n<p>Apresente as palavras com o 🔊 e peça para o aluno repetir. Depois faça perguntas rápidas para ele já usar as palavras: <i>Do you have a Christmas tree? Do you like panettone? Do you play Secret Santa? Do you like fireworks?<\/i><\/p>\n<div class=\"tip\">💡 Chame atenção para <b>Christmas Eve<\/b> (dia 24) e <b>Christmas Day<\/b> (dia 25): no Brasil a ceia é na véspera, nos Estados Unidos o grande almoço/jantar é no dia 25. Isso prepara o reading.<\/div>\n\n<h2>🔎 Slide 5 · What is it?<\/h2>\n<p>O aluno lê a descrição e diz a palavra. Revele uma resposta por vez. Para alunos A0, você pode ler a descrição em voz alta e ele só responde.<\/p>\n<div class=\"tip\"><b>Answer key:<\/b> 1 Santa Claus · 2 a snowman · 3 a Christmas tree · 4 turkey · 5 panettone · 6 a star · 7 Christmas Eve · 8 a reindeer · 9 Secret Santa · 10 fireworks<\/div>\n\n<h2 id=\"read\">📖 Slides 6–8 · Christmas around the world<\/h2>\n<p><b>Slide 6:<\/b> leia os dois textos (ou use o 🔊) e peça para o aluno ler em voz alta depois. Pergunte: <i>Is Christmas hot or cold in Brazil? And in the USA?<\/i><\/p>\n<p><b>Slide 7 · True or false:<\/b> o aluno responde e, quando for falso, corrige a frase (“No, it is in the summer!”).<\/p>\n<div class=\"tip\"><b>Answer key:<\/b> 1 False (it is in the summer) · 2 True · 3 False (it is cold) · 4 True · 5 True · 6 False (they drink hot chocolate)<\/div>\n<p><b>Slide 8 · And you?<\/b> Conversa comparando com a realidade do aluno. Responda também, para virar conversa de verdade.<\/p>\n\n<h2 id=\"speak\">🎁 Slides 9–12 · Speaking e jogos<\/h2>\n<p><b>Slide 9 · Christmas: this or that?<\/b> O aluno escolhe uma das opções e explica com as frases dos destaques (<i>I like turkey because it is delicious. / I love Christmas songs!<\/i>). Depois devolva a pergunta: ele pergunta para você (<i>And you? Turkey or ham?<\/i>). Funciona igual em aula individual ou em grupo.<\/p>\n<div class=\"tip\">💡 Para A0, aceite só a escolha (“Turkey!”) e ajude a montar a frase completa. Para A1, peça sempre o “because…”.<\/div>\n<p><b>Slide 10 · My Christmas wish list:<\/b> leia os exemplos e peça para o aluno falar a lista dele (I want… / I need… / I don’t want…). Pergunte o porquê quando ele conseguir (“Why?”).<\/p>\n\n<h2 id=\"drills\">🗣️ Drills<\/h2>\n<ol class=\"small\">\n<li>Eu gosto do Natal \\ do Ano Novo \\ das férias<\/li>\n<li>Eu passo o Natal com a minha família \\ com os meus amigos \\ com o meu marido<\/li>\n<li>Nós comemos peru na ceia de Natal \\ tender \\ panetone<\/li>\n<li>Você tem uma árvore de Natal? \\ enfeites \\ pisca-pisca<\/li>\n<li>Eu quero um presente \\ uma bolsa nova \\ um celular novo<\/li>\n<li>Eu preciso comprar presentes \\ enfeites \\ um panetone<\/li>\n<li>Você brinca de amigo secreto? \\ sua família \\ seus amigos<\/li>\n<li>Onde você passa o Réveillon? \\ o Natal \\ as férias<\/li>\n<\/ol>\n\n<p><b>Slide 11 · Spin the wheel:<\/b> gire a roleta; o aluno responde à pergunta sorteada e depois faz a mesma pergunta para você (ou para um colega). Use “Outra pergunta” se a pergunta não fizer sentido para ele.<\/p>\n<p><b>Slide 12 · Christmas quiz:<\/b> escolha o número de times (1 a 6) e se quer jogar com power-ups. Para aula individual, jogue com 1 time e veja quantos pontos o aluno faz. Use <b>Mostrar resposta<\/b> depois que ele tentar.<\/p>\n\n<h2 id=\"card\">💌 Slides 13–14 · Christmas card e encerramento<\/h2>\n<p>Mostre o cartão-modelo e as frases úteis. O aluno escreve um cartão curto (para você, para um colega ou para alguém da família) e lê em voz alta. Pode ser escrito no chat da aula.<\/p>\n<p>No último slide, agradeça pelo ano, deseje boas festas e combine o retorno das aulas em 2027.<\/p>\n";
+var GCSS='body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:18px 22px 60px;background:#fffdf5;color:#333;line-height:1.55;font-size:15px;max-width:820px}h1{font-size:21px;margin:0 0 6px}h2{scroll-margin-top:56px;font-size:18px;margin:28px 0 8px;padding:8px 12px;background:#FFD97D;border-radius:10px}.meta{color:#666}.toc{position:sticky;top:0;background:#fffdf5ee;padding:8px 0;border-bottom:1px solid #eee;font-size:13px}.toc a{color:#2a8fb8;text-decoration:none;font-weight:bold}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid #ddd;padding:6px 9px;text-align:left}th{background:#A8E6CF}.tip{background:#eef9ff;border-left:4px solid #5BC4E8;padding:8px 12px;border-radius:6px}code{background:#eee;padding:1px 5px;border-radius:4px}ol.small{font-size:13.5px}li{margin:4px 0}@media print{.toc{display:none}}';
+function guideDoc(){ return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Teachers Guide · Christmas special</title><style>'+GCSS+'</style></head><body>'+GUIDE+'</body></html>'; }
+
+document.getElementById('noteBtn').addEventListener('click',function(){
+  if(nw&&!nw.closed){ window.focus(); return; }
+  var left=Math.max(0,(screen.availWidth||screen.width)-500), top=40;
+  try{ nw=window.open('','guiaProfessora','width=480,height=720,left='+left+',top='+top+',resizable=yes,scrollbars=yes'); }catch(e){ nw=null; }
+  if(!nw){ alert("Seu navegador bloqueou a nova aba do Teacher's Guide. Permita pop-ups para este site (icone de bloqueio na barra de endereco) e clique de novo."); return; }
+  try{ nw.document.write(guideDoc()); nw.document.close(); }catch(e){ try{nw.close();}catch(_){} nw=null; alert("Nao foi possivel abrir o Teacher's Guide. Tente novamente."); return; }
+  window.focus(); });
+</script>
+</body>
+</html>
