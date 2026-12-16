@@ -93,6 +93,9 @@
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
     .modal-error { background: #FBEDEA; color: #B05A4A; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; margin-bottom: 10px; display: none; }
     .modal-hint { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+    .cadence-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .cadence-btn { border: 1.5px solid var(--sand); background: var(--cream); color: var(--brown); border-radius: 20px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    .cadence-btn:hover { background: var(--sand); }
     .modal-section-title { font-family: 'Fraunces', serif; font-size: 14.5px; color: var(--text); margin: 18px 0 10px; padding-top: 12px; border-top: 1px solid var(--sand); }
     .modal-section-title:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
     .modal-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -841,6 +844,13 @@
       <div class="modal-row">
         <label class="modal-label">Data e hora</label>
         <input type="datetime-local" class="modal-input" id="agendaTaskDue" />
+        <div class="cadence-row">
+          <button type="button" class="cadence-btn" title="Primeiro contato em 1 hora" onclick="setQuickDue('agendaTaskDue', 1)">1h</button>
+          <button type="button" class="cadence-btn" title="Follow-up em 24 horas" onclick="setQuickDue('agendaTaskDue', 24)">24h</button>
+          <button type="button" class="cadence-btn" title="Follow-up em 3 dias" onclick="setQuickDue('agendaTaskDue', 24*3)">3 dias</button>
+          <button type="button" class="cadence-btn" title="Follow-up em 7 dias" onclick="setQuickDue('agendaTaskDue', 24*7)">7 dias</button>
+          <button type="button" class="cadence-btn" title="Reavaliação em 15 dias" onclick="setQuickDue('agendaTaskDue', 24*15)">15 dias</button>
+        </div>
       </div>
     </div>
     <div class="modal-row"><label class="modal-label">Descrição</label><textarea class="modal-textarea" id="agendaTaskDesc" rows="2"></textarea></div>
@@ -881,6 +891,13 @@
         <div class="modal-row">
           <label class="modal-label">Data e hora</label>
           <input type="datetime-local" class="modal-input" id="agendaCompleteNextDue" />
+          <div class="cadence-row">
+            <button type="button" class="cadence-btn" title="Primeiro contato em 1 hora" onclick="setQuickDue('agendaCompleteNextDue', 1)">1h</button>
+            <button type="button" class="cadence-btn" title="Follow-up em 24 horas" onclick="setQuickDue('agendaCompleteNextDue', 24)">24h</button>
+            <button type="button" class="cadence-btn" title="Follow-up em 3 dias" onclick="setQuickDue('agendaCompleteNextDue', 24*3)">3 dias</button>
+            <button type="button" class="cadence-btn" title="Follow-up em 7 dias" onclick="setQuickDue('agendaCompleteNextDue', 24*7)">7 dias</button>
+            <button type="button" class="cadence-btn" title="Reavaliação em 15 dias" onclick="setQuickDue('agendaCompleteNextDue', 24*15)">15 dias</button>
+          </div>
         </div>
       </div>
       <div class="modal-row"><label class="modal-label">Descrição</label><input type="text" class="modal-input" id="agendaCompleteNextDesc" /></div>
@@ -1262,6 +1279,10 @@
     const d = new Date(iso);
     const pad = n => String(n).padStart(2, '0');
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function setQuickDue(inputId, hoursFromNow) {
+    document.getElementById(inputId).value = toLocalDatetimeValue(new Date(Date.now() + hoursFromNow * 3600000).toISOString());
   }
 
   function closeLeadDetail() {
