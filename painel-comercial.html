@@ -204,6 +204,22 @@
     .goal-status-concluida { background: var(--sand); color: var(--brown); }
     .goal-status-cancelada { background: #F1F1F1; color: #8A8A8A; }
     .goal-period { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
+    /* Indicações / campanhas */
+    .referral-status { font-size: 10.5px; font-weight: 700; border-radius: 99px; padding: 3px 9px; white-space: nowrap; }
+    .referral-status-registrada { background: #EAF2FB; color: #2E6DA4; }
+    .referral-status-em_atendimento { background: #F3EDF7; color: #6B4C93; }
+    .referral-status-matricula_pendente { background: #FFF0EE; color: #C0392B; }
+    .referral-status-aguardando_pagamento { background: #FFF8E5; color: #A9740C; }
+    .referral-status-aguardando_liberacao { background: #FFF8E5; color: #A9740C; }
+    .referral-status-aprovado { background: #E8F2F5; color: #2E7D8C; }
+    .referral-status-programado { background: #EDE7FB; color: #56468A; }
+    .referral-status-aplicado { background: #E8F5F0; color: #1E7A5C; }
+    .referral-status-cancelado { background: #F1F1F1; color: #8A8A8A; }
+    .campaign-status { font-size: 10.5px; font-weight: 700; border-radius: 99px; padding: 3px 9px; white-space: nowrap; }
+    .campaign-status-ativa { background: #E8F5F0; color: #1E7A5C; }
+    .campaign-status-pausada { background: #FFF8E5; color: #A9740C; }
+    .campaign-status-encerrada { background: #F1F1F1; color: #8A8A8A; }
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#56468A" />
@@ -377,12 +393,26 @@
     <!-- CAMPANHAS -->
     <div class="com-panel" id="panel-campanhas">
       <div class="card">
-        <div class="construction-box">
-          <div class="emoji">🎁</div>
-          <h3>Campanhas e indicações</h3>
-          <p>O programa "Indique e Ganhe" já está cadastrado no banco de dados, mas a tela de acompanhamento e cálculo dos descontos chega na próxima atualização.</p>
+        <div class="card-title"><span>Indique e Ganhe</span></div>
+        <div class="modal-hint" style="margin-bottom:14px;">Quem indica ganha 50% de desconto na própria parcela, limitado a R$ 200 por indicação convertida. Cada indicação é aplicada numa parcela futura diferente.</div>
+        <div class="stat-grid" id="referralStatsGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Indicações</span>
+          <button class="btn-secondary" onclick="openReferralModal()">+ Nova indicação</button>
         </div>
       </div>
+      <div id="referralsList"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Campanhas</span>
+          <button class="btn-secondary" onclick="openCampaignModal()">+ Nova campanha</button>
+        </div>
+      </div>
+      <div id="campaignsList"></div>
     </div>
 
     <!-- METAS -->
@@ -801,6 +831,100 @@
     <div class="modal-actions">
       <button class="btn-secondary" onclick="closeModal('modalGoal')">Cancelar</button>
       <button class="btn-primary" onclick="saveGoal()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Nova/editar indicação -->
+<div class="modal-overlay" id="modalReferral">
+  <div class="modal-box">
+    <div class="modal-title" id="referralModalTitle">Nova indicação</div>
+    <input type="hidden" id="referralId" />
+    <div class="modal-error" id="referralError"></div>
+    <div class="modal-row"><label class="modal-label">Aluno responsável pela indicação</label><input type="text" class="modal-input" id="referralReferrerName" placeholder="Nome do aluno" /></div>
+    <div class="modal-row">
+      <label class="modal-label">Lead indicado</label>
+      <select class="modal-select" id="referralLead"></select>
+    </div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Data da indicação</label><input type="date" class="modal-input" id="referralDate" /></div>
+      <div class="modal-row"><label class="modal-label">Status</label>
+        <select class="modal-select" id="referralStatus">
+          <option value="registrada">Indicação registrada</option>
+          <option value="em_atendimento">Em atendimento</option>
+          <option value="matricula_pendente">Matrícula pendente</option>
+          <option value="aguardando_pagamento">Aguardando confirmação de pagamento</option>
+          <option value="aguardando_liberacao">Aguardando liberação</option>
+          <option value="aprovado">Benefício aprovado</option>
+          <option value="programado">Benefício programado</option>
+          <option value="aplicado">Benefício aplicado</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Data de formalização do contrato</label><input type="date" class="modal-input" id="referralContractDate" /></div>
+      <div class="modal-row"><label class="modal-label">Data de elegibilidade do benefício</label><input type="date" class="modal-input" id="referralEligibilityDate" /></div>
+    </div>
+    <div class="modal-row">
+      <label class="modal-label" style="display:flex; align-items:center; gap:8px; text-transform:none; font-size:13px;">
+        <input type="checkbox" id="referralFirstPayment" style="width:auto;" />
+        Primeira parcela do aluno indicado confirmada
+      </label>
+    </div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Valor da parcela do indicador (R$)</label><input type="number" step="0.01" class="modal-input" id="referralInstallmentValue" oninput="updateReferralDiscountPreview()" /></div>
+      <div class="modal-row"><label class="modal-label">Desconto calculado</label><input type="text" class="modal-input" id="referralDiscountPreview" readonly style="background:var(--cream); font-weight:600;" /></div>
+    </div>
+    <div class="modal-row"><label class="modal-label">Parcela prevista para aplicação (ex: Fevereiro/2027)</label><input type="text" class="modal-input" id="referralScheduledInstallment" /></div>
+    <div class="modal-row"><label class="modal-label">Data de aplicação</label><input type="date" class="modal-input" id="referralAppliedDate" /></div>
+    <div class="modal-row"><label class="modal-label">Observações</label><textarea class="modal-textarea" id="referralNotes" rows="2"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('modalReferral')">Cancelar</button>
+      <button class="btn-primary" onclick="saveReferral()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Nova/editar campanha -->
+<div class="modal-overlay" id="modalCampaign">
+  <div class="modal-box">
+    <div class="modal-title" id="campaignModalTitle">Nova campanha</div>
+    <input type="hidden" id="campaignId" />
+    <div class="modal-error" id="campaignError"></div>
+    <div class="modal-row"><label class="modal-label">Nome da campanha</label><input type="text" class="modal-input" id="campaignName" /></div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Tipo</label>
+        <select class="modal-select" id="campaignType">
+          <option value="indicacao">Indicação</option>
+          <option value="sazonal">Campanha sazonal</option>
+          <option value="recuperacao">Recuperação de leads</option>
+          <option value="comunidade">Comunidade</option>
+          <option value="instagram">Instagram</option>
+          <option value="outros">Outros</option>
+        </select>
+      </div>
+      <div class="modal-row"><label class="modal-label">Status</label>
+        <select class="modal-select" id="campaignStatus">
+          <option value="ativa">Ativa</option>
+          <option value="pausada">Pausada</option>
+          <option value="encerrada">Encerrada</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Data de início</label><input type="date" class="modal-input" id="campaignStart" /></div>
+      <div class="modal-row"><label class="modal-label">Data de encerramento (opcional)</label><input type="date" class="modal-input" id="campaignEnd" /></div>
+    </div>
+    <div class="modal-row"><label class="modal-label">Objetivo</label><input type="text" class="modal-input" id="campaignObjective" /></div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Meta de matrículas (opcional)</label><input type="number" step="1" class="modal-input" id="campaignGoalEnrollments" /></div>
+      <div class="modal-row"><label class="modal-label">Investimento (R$)</label><input type="number" step="0.01" class="modal-input" id="campaignInvestment" /></div>
+    </div>
+    <div class="modal-row"><label class="modal-label">Regulamento</label><textarea class="modal-textarea" id="campaignRegulation" rows="3"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('modalCampaign')">Cancelar</button>
+      <button class="btn-primary" onclick="saveCampaign()">Salvar</button>
     </div>
   </div>
 </div>
@@ -1805,6 +1929,243 @@
     document.getElementById('vgGoalContent').innerHTML = renderGoalCard(active[0], true);
   }
 
+  // ---- Campanhas e indicações ----
+  const REFERRAL_STATUS_LABELS = { registrada: 'Indicação registrada', em_atendimento: 'Em atendimento', matricula_pendente: 'Matrícula pendente', aguardando_pagamento: 'Aguardando pagamento', aguardando_liberacao: 'Aguardando liberação', aprovado: 'Benefício aprovado', programado: 'Benefício programado', aplicado: 'Benefício aplicado', cancelado: 'Cancelado' };
+  const CAMPAIGN_TYPE_LABELS = { indicacao: 'Indicação', sazonal: 'Campanha sazonal', recuperacao: 'Recuperação de leads', comunidade: 'Comunidade', instagram: 'Instagram', outros: 'Outros' };
+  const CAMPAIGN_STATUS_LABELS = { ativa: 'Ativa', pausada: 'Pausada', encerrada: 'Encerrada' };
+
+  let referralsCache = [];
+  let campaignsCache = [];
+
+  function referralDiscount(installmentValue) {
+    const v = Number(installmentValue) || 0;
+    return Math.min(v * 0.5, 200);
+  }
+
+  function updateReferralDiscountPreview() {
+    const v = parseFloat(document.getElementById('referralInstallmentValue').value) || 0;
+    document.getElementById('referralDiscountPreview').value = v > 0 ? formatBRL(referralDiscount(v)) : '';
+  }
+
+  async function loadReferrals() {
+    const { data, error } = await sb.from('lead_referrals').select('*, leads(id,nome,telefone,funnel_stage,valor_total_contratado)').order('referral_date', { ascending: false });
+    if (error) { console.warn('Erro ao carregar indicações:', error); return; }
+    referralsCache = data || [];
+    renderReferrals();
+    renderReferralStats();
+  }
+
+  async function loadCampaigns() {
+    const { data, error } = await sb.from('campaigns').select('*').order('start_date', { ascending: false });
+    if (error) { console.warn('Erro ao carregar campanhas:', error); return; }
+    campaignsCache = data || [];
+    renderCampaigns();
+  }
+
+  function renderReferralStats() {
+    const el = document.getElementById('referralStatsGrid');
+    if (!el) return;
+    const total = referralsCache.length;
+    const emAtendimento = referralsCache.filter(r => ['em_atendimento', 'matricula_pendente', 'aguardando_pagamento', 'aguardando_liberacao'].includes(r.status)).length;
+    const convertidas = referralsCache.filter(r => r.leads && r.leads.funnel_stage === 'convertido').length;
+    const taxaConv = total > 0 ? (convertidas / total * 100).toFixed(1).replace('.', ',') + '%' : '—';
+    const alunosIndicadores = new Set(referralsCache.map(r => r.referrer_name).filter(Boolean)).size;
+    const valorOriginado = referralsCache.filter(r => r.leads && r.leads.funnel_stage === 'convertido' && r.leads.valor_total_contratado).reduce((a, r) => a + r.leads.valor_total_contratado, 0);
+    const descontosPendentes = referralsCache.filter(r => !['aplicado', 'cancelado'].includes(r.status)).reduce((a, r) => a + (Number(r.discount_value) || 0), 0);
+    const descontosAprovados = referralsCache.filter(r => ['aprovado', 'programado'].includes(r.status)).reduce((a, r) => a + (Number(r.discount_value) || 0), 0);
+    const aplicadosList = referralsCache.filter(r => r.status === 'aplicado');
+    const descontosAplicados = aplicadosList.reduce((a, r) => a + (Number(r.discount_value) || 0), 0);
+    const custoMedio = aplicadosList.length > 0 ? formatBRL(descontosAplicados / aplicadosList.length) : 'Indisponível';
+    const totalMatriculas = leadsCache.filter(l => l.funnel_stage === 'convertido').length;
+    const participacao = totalMatriculas > 0 ? (convertidas / totalMatriculas * 100).toFixed(1).replace('.', ',') + '%' : '—';
+    el.innerHTML = `
+      <div class="stat-card"><div class="stat-label">Indicações recebidas</div><div class="stat-value">${total}</div></div>
+      <div class="stat-card"><div class="stat-label">Em atendimento</div><div class="stat-value">${emAtendimento}</div></div>
+      <div class="stat-card"><div class="stat-label">Convertidas</div><div class="stat-value positive">${convertidas}</div></div>
+      <div class="stat-card"><div class="stat-label">Taxa de conversão</div><div class="stat-value">${taxaConv}</div></div>
+      <div class="stat-card"><div class="stat-label">Alunos que indicaram</div><div class="stat-value">${alunosIndicadores}</div></div>
+      <div class="stat-card"><div class="stat-label">Contratos originados</div><div class="stat-value positive">${formatBRL(valorOriginado)}</div></div>
+      <div class="stat-card"><div class="stat-label">Descontos pendentes</div><div class="stat-value">${formatBRL(descontosPendentes)}</div></div>
+      <div class="stat-card"><div class="stat-label">Descontos aprovados</div><div class="stat-value">${formatBRL(descontosAprovados)}</div></div>
+      <div class="stat-card"><div class="stat-label">Descontos aplicados</div><div class="stat-value negative">${formatBRL(descontosAplicados)}</div></div>
+      <div class="stat-card"><div class="stat-label">Custo médio por indicação aplicada</div><div class="stat-value">${custoMedio}</div></div>
+      <div class="stat-card"><div class="stat-label">Participação nas matrículas</div><div class="stat-value">${participacao}</div></div>
+    `;
+  }
+
+  function renderReferrals() {
+    const el = document.getElementById('referralsList');
+    if (!el) return;
+    if (referralsCache.length === 0) { el.innerHTML = '<div class="card"><div class="empty-msg">Nenhuma indicação registrada ainda.</div></div>'; return; }
+    el.innerHTML = `<div class="report-list">${referralsCache.map(r => {
+      const leadName = r.leads ? r.leads.nome : 'Lead removido';
+      return `
+      <div class="report-row" onclick="openReferralModal('${r.id}')">
+        <div class="report-row-info">
+          <div class="report-row-student">${escapeHtml(r.referrer_name || 'Sem nome')} <span style="color:var(--muted); font-weight:400;">indicou</span> ${escapeHtml(leadName)}</div>
+          <div class="report-row-title">${formatDateBR2(r.referral_date)}${r.discount_value ? ' · Desconto: ' + formatBRL(r.discount_value) : ''}${r.scheduled_installment_label ? ' · Parcela: ' + escapeHtml(r.scheduled_installment_label) : ''}</div>
+        </div>
+        <span class="referral-status referral-status-${r.status}">${REFERRAL_STATUS_LABELS[r.status] || r.status}</span>
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  function renderCampaigns() {
+    const el = document.getElementById('campaignsList');
+    if (!el) return;
+    if (campaignsCache.length === 0) { el.innerHTML = '<div class="card"><div class="empty-msg">Nenhuma campanha cadastrada ainda.</div></div>'; return; }
+    el.innerHTML = `<div class="report-list">${campaignsCache.map(c => `
+      <div class="report-row" onclick="openCampaignModal('${c.id}')">
+        <div class="report-row-info">
+          <div class="report-row-student">${escapeHtml(c.name)}</div>
+          <div class="report-row-title">${CAMPAIGN_TYPE_LABELS[c.type] || c.type} · desde ${formatDateBR2(c.start_date)}${c.end_date ? ' até ' + formatDateBR2(c.end_date) : ''}</div>
+        </div>
+        <span class="campaign-status campaign-status-${c.status}">${CAMPAIGN_STATUS_LABELS[c.status] || c.status}</span>
+      </div>`).join('')}</div>`;
+  }
+
+  function populateReferralLeadSelect(selectedId) {
+    const sel = document.getElementById('referralLead');
+    sel.innerHTML = leadsCache.map(l => `<option value="${l.id}">${escapeHtml(l.nome || 'Sem nome')}</option>`).join('');
+    if (selectedId) sel.value = selectedId;
+  }
+
+  function openReferralModal(id) {
+    document.getElementById('referralError').style.display = 'none';
+    document.getElementById('referralId').value = id || '';
+    document.getElementById('referralModalTitle').textContent = id ? 'Editar indicação' : 'Nova indicação';
+    const r = id ? referralsCache.find(x => x.id === id) : null;
+    populateReferralLeadSelect(r ? r.lead_id : null);
+    if (r) {
+      document.getElementById('referralReferrerName').value = r.referrer_name || '';
+      document.getElementById('referralDate').value = r.referral_date || '';
+      document.getElementById('referralStatus').value = r.status || 'registrada';
+      document.getElementById('referralContractDate').value = r.contract_date || '';
+      document.getElementById('referralEligibilityDate').value = r.eligibility_date || '';
+      document.getElementById('referralFirstPayment').checked = !!r.first_payment_confirmed;
+      document.getElementById('referralInstallmentValue').value = r.referrer_installment_value || '';
+      document.getElementById('referralScheduledInstallment').value = r.scheduled_installment_label || '';
+      document.getElementById('referralAppliedDate').value = r.applied_date || '';
+      document.getElementById('referralNotes').value = r.notes || '';
+    } else {
+      document.getElementById('referralReferrerName').value = '';
+      document.getElementById('referralDate').value = todayISO();
+      document.getElementById('referralStatus').value = 'registrada';
+      document.getElementById('referralContractDate').value = '';
+      document.getElementById('referralEligibilityDate').value = '';
+      document.getElementById('referralFirstPayment').checked = false;
+      document.getElementById('referralInstallmentValue').value = '';
+      document.getElementById('referralScheduledInstallment').value = '';
+      document.getElementById('referralAppliedDate').value = '';
+      document.getElementById('referralNotes').value = '';
+    }
+    updateReferralDiscountPreview();
+    document.getElementById('modalReferral').classList.add('open');
+  }
+
+  async function saveReferral() {
+    const errEl = document.getElementById('referralError');
+    const id = document.getElementById('referralId').value;
+    const referrerName = document.getElementById('referralReferrerName').value.trim();
+    const leadId = document.getElementById('referralLead').value;
+    if (!referrerName || !leadId) { errEl.textContent = 'Informe o aluno indicador e o lead indicado.'; errEl.style.display = 'block'; return; }
+
+    const dupLead = referralsCache.find(r => r.id !== id && r.lead_id === leadId && r.status !== 'cancelado');
+    if (dupLead) { errEl.textContent = 'Esse lead já tem uma indicação registrada (' + (REFERRAL_STATUS_LABELS[dupLead.status] || dupLead.status) + '). Cancele a outra antes de criar uma nova pra ele.'; errEl.style.display = 'block'; return; }
+
+    const scheduledLabel = document.getElementById('referralScheduledInstallment').value.trim();
+    if (scheduledLabel) {
+      const dupInstallment = referralsCache.find(r => r.id !== id && r.referrer_name === referrerName && r.status !== 'cancelado' && (r.scheduled_installment_label || '').toLowerCase() === scheduledLabel.toLowerCase());
+      if (dupInstallment) { errEl.textContent = 'Esse aluno já tem outra indicação programada pra aplicar desconto na mesma parcela (' + scheduledLabel + '). Use uma parcela futura diferente.'; errEl.style.display = 'block'; return; }
+    }
+
+    const installmentValue = parseFloat(document.getElementById('referralInstallmentValue').value) || null;
+    const payload = {
+      referrer_name: referrerName,
+      lead_id: leadId,
+      referral_date: document.getElementById('referralDate').value || todayISO(),
+      status: document.getElementById('referralStatus').value,
+      contract_date: document.getElementById('referralContractDate').value || null,
+      eligibility_date: document.getElementById('referralEligibilityDate').value || null,
+      first_payment_confirmed: document.getElementById('referralFirstPayment').checked,
+      referrer_installment_value: installmentValue,
+      discount_value: installmentValue ? referralDiscount(installmentValue) : null,
+      scheduled_installment_label: scheduledLabel || null,
+      applied_date: document.getElementById('referralAppliedDate').value || null,
+      notes: document.getElementById('referralNotes').value.trim() || null
+    };
+    if (id) {
+      const { error } = await sb.from('lead_referrals').update(payload).eq('id', id);
+      if (error) { errEl.textContent = 'Erro: ' + error.message; errEl.style.display = 'block'; return; }
+      Object.assign(referralsCache.find(r => r.id === id), payload);
+    } else {
+      const { data, error } = await sb.from('lead_referrals').insert(payload).select('*, leads(id,nome,telefone,funnel_stage,valor_total_contratado)');
+      if (error) { errEl.textContent = 'Erro: ' + error.message; errEl.style.display = 'block'; return; }
+      if (data && data[0]) referralsCache.unshift(data[0]);
+    }
+    closeModal('modalReferral');
+    renderReferrals();
+    renderReferralStats();
+  }
+
+  function openCampaignModal(id) {
+    document.getElementById('campaignError').style.display = 'none';
+    document.getElementById('campaignId').value = id || '';
+    document.getElementById('campaignModalTitle').textContent = id ? 'Editar campanha' : 'Nova campanha';
+    const c = id ? campaignsCache.find(x => x.id === id) : null;
+    if (c) {
+      document.getElementById('campaignName').value = c.name || '';
+      document.getElementById('campaignType').value = c.type || 'outros';
+      document.getElementById('campaignStatus').value = c.status || 'ativa';
+      document.getElementById('campaignStart').value = c.start_date || '';
+      document.getElementById('campaignEnd').value = c.end_date || '';
+      document.getElementById('campaignObjective').value = c.objective || '';
+      document.getElementById('campaignGoalEnrollments').value = c.goal_enrollments || '';
+      document.getElementById('campaignInvestment').value = c.investment || '';
+      document.getElementById('campaignRegulation').value = c.regulation || '';
+    } else {
+      document.getElementById('campaignName').value = '';
+      document.getElementById('campaignType').value = 'outros';
+      document.getElementById('campaignStatus').value = 'ativa';
+      document.getElementById('campaignStart').value = todayISO();
+      document.getElementById('campaignEnd').value = '';
+      document.getElementById('campaignObjective').value = '';
+      document.getElementById('campaignGoalEnrollments').value = '';
+      document.getElementById('campaignInvestment').value = '';
+      document.getElementById('campaignRegulation').value = '';
+    }
+    document.getElementById('modalCampaign').classList.add('open');
+  }
+
+  async function saveCampaign() {
+    const errEl = document.getElementById('campaignError');
+    const id = document.getElementById('campaignId').value;
+    const name = document.getElementById('campaignName').value.trim();
+    if (!name) { errEl.textContent = 'Informe o nome da campanha.'; errEl.style.display = 'block'; return; }
+    const payload = {
+      name,
+      type: document.getElementById('campaignType').value,
+      status: document.getElementById('campaignStatus').value,
+      start_date: document.getElementById('campaignStart').value || todayISO(),
+      end_date: document.getElementById('campaignEnd').value || null,
+      objective: document.getElementById('campaignObjective').value.trim() || null,
+      goal_enrollments: parseInt(document.getElementById('campaignGoalEnrollments').value, 10) || null,
+      investment: parseFloat(document.getElementById('campaignInvestment').value) || null,
+      regulation: document.getElementById('campaignRegulation').value.trim() || null
+    };
+    if (id) {
+      const { error } = await sb.from('campaigns').update(payload).eq('id', id);
+      if (error) { errEl.textContent = 'Erro: ' + error.message; errEl.style.display = 'block'; return; }
+      Object.assign(campaignsCache.find(c => c.id === id), payload);
+    } else {
+      const { data, error } = await sb.from('campaigns').insert(payload).select();
+      if (error) { errEl.textContent = 'Erro: ' + error.message; errEl.style.display = 'block'; return; }
+      if (data && data[0]) campaignsCache.unshift(data[0]);
+    }
+    closeModal('modalCampaign');
+    renderCampaigns();
+  }
+
   // ---- Init ----
   async function init(profile) {
     document.getElementById('welcomeTitle').textContent = 'Olá, ' + (profile.full_name || 'Comercial') + '!';
@@ -1814,6 +2175,8 @@
     await loadLeads();
     await loadTasks();
     await loadGoals();
+    await loadReferrals();
+    await loadCampaigns();
     await loadVisaoGeral();
   }
 
