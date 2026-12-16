@@ -160,6 +160,28 @@
     .construction-box .emoji { font-size: 32px; margin-bottom: 10px; }
     .construction-box h3 { font-family: 'Fraunces', serif; font-weight: 500; color: var(--text); margin-bottom: 6px; font-size: 17px; }
     .construction-box p { font-size: 13px; max-width: 420px; margin: 0 auto; line-height: 1.5; }
+
+    /* Kanban */
+    .kanban-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    .kanban-toolbar .modal-select { width: auto; min-width: 140px; }
+    .kanban-board { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; align-items: flex-start; }
+    .kanban-col { flex: 0 0 240px; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px; min-height: 80px; }
+    .kanban-col.drag-over { outline: 2px dashed var(--brown-light); outline-offset: -4px; }
+    .kanban-col-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 6px; }
+    .kanban-col-title { font-family: 'Fraunces', serif; font-size: 13.5px; color: var(--text); }
+    .kanban-col-count { font-size: 11px; color: var(--muted); background: var(--cream); border-radius: 99px; padding: 2px 8px; flex-shrink: 0; }
+    .kanban-col-value { font-size: 10.5px; color: var(--muted); margin-bottom: 8px; }
+    .kanban-card { background: var(--cream); border-radius: 10px; padding: 10px; margin-bottom: 8px; cursor: grab; font-size: 12.5px; }
+    .kanban-card:last-child { margin-bottom: 0; }
+    .kanban-card.dragging { opacity: 0.4; }
+    .kanban-card-name { font-weight: 600; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+    .kanban-card-name span.n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .kanban-card-line { color: var(--muted); font-size: 11.5px; margin-bottom: 2px; }
+    .kanban-card-line.late { color: #C0392B; font-weight: 600; }
+    .kanban-card-actions { display: flex; gap: 6px; margin-top: 6px; align-items: center; }
+    .kanban-card-actions select { font-size: 11px; padding: 3px 4px; border-radius: 6px; border: 1px solid var(--sand); flex: 1; }
+    .kanban-card-actions .wa-btn { padding: 3px 8px; font-size: 11px; }
+    .kanban-empty { font-size: 11.5px; color: var(--muted); text-align: center; padding: 10px 0; }
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#56468A" />
@@ -285,12 +307,37 @@
     <!-- FUNIL -->
     <div class="com-panel" id="panel-funil">
       <div class="card">
-        <div class="construction-box">
-          <div class="emoji">🧭</div>
-          <h3>Funil de vendas (Kanban)</h3>
-          <p>A visualização em colunas por etapa comercial, com arrastar-e-soltar, chega na próxima atualização. Por enquanto, use a aba <b>Leads</b> e filtre por etapa.</p>
+        <div class="card-title">
+          <span>Funil de vendas</span>
+          <div class="filter-tabs" style="margin-bottom:0;">
+            <button class="lead-tab active" data-view="ativo" onclick="setKanbanView(this)">Funil ativo</button>
+            <button class="lead-tab" data-view="nutricao_perdido" onclick="setKanbanView(this)">Nutrição e perdidos</button>
+          </div>
+        </div>
+        <div class="kanban-toolbar">
+          <select class="modal-select" id="kanbanFilterPriority" onchange="renderKanban()">
+            <option value="todos">Todas as prioridades</option>
+            <option value="alta">Alta</option>
+            <option value="media">Média</option>
+            <option value="baixa">Baixa</option>
+            <option value="nao_classificada">Não classificada</option>
+          </select>
+          <select class="modal-select" id="kanbanFilterModelo" onchange="renderKanban()">
+            <option value="todos">Todas as modalidades</option>
+            <option value="Individual">Individual</option>
+            <option value="Turma">Turma</option>
+            <option value="Em dupla">Em dupla</option>
+          </select>
+          <select class="modal-select" id="kanbanFilterOrigem" onchange="renderKanban()">
+            <option value="todos">Todas as origens</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Indicação de aluno">Indicação de aluno</option>
+            <option value="Comunidade do WhatsApp">Comunidade do WhatsApp</option>
+            <option value="Outros">Outros</option>
+          </select>
         </div>
       </div>
+      <div class="kanban-board" id="kanbanBoard"></div>
     </div>
 
     <!-- AGENDA -->
@@ -723,6 +770,7 @@
     if (error) { console.warn('Erro ao carregar leads:', error); return; }
     leadsCache = data || [];
     renderLeads();
+    renderKanban();
   }
 
   function renderLeads() {
@@ -993,6 +1041,118 @@
     renderLeadContacts();
   }
 
+  // ---- Funil de vendas (Kanban) ----
+  let kanbanView = 'ativo';
+  const KANBAN_ATIVO = ['novo_lead', 'pendente_classificacao', 'em_qualificacao', 'qualificado', 'proposta_enviada', 'em_negociacao', 'matricula_pendente', 'convertido'];
+  const KANBAN_NUTRICAO_PERDIDO = ['em_nutricao', 'perdido'];
+
+  function setKanbanView(btn) {
+    document.querySelectorAll('#panel-funil .lead-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    kanbanView = btn.dataset.view;
+    renderKanban();
+  }
+
+  function kanbanFilteredLeads() {
+    const priority = document.getElementById('kanbanFilterPriority').value;
+    const modelo = document.getElementById('kanbanFilterModelo').value;
+    const origem = document.getElementById('kanbanFilterOrigem').value;
+    return leadsCache.filter(l => {
+      if (priority !== 'todos' && (l.priority || 'nao_classificada') !== priority) return false;
+      if (modelo !== 'todos' && l.modelo !== modelo) return false;
+      if (origem !== 'todos' && l.como_conheceu !== origem) return false;
+      return true;
+    });
+  }
+
+  function renderKanban() {
+    const board = document.getElementById('kanbanBoard');
+    if (!board) return;
+    const stages = kanbanView === 'ativo' ? KANBAN_ATIVO : KANBAN_NUTRICAO_PERDIDO;
+    const leads = kanbanFilteredLeads();
+    const now = new Date();
+    board.innerHTML = stages.map(stage => {
+      const colLeads = leads.filter(l => (l.funnel_stage || 'novo_lead') === stage);
+      const openValue = ['proposta_enviada', 'em_negociacao', 'matricula_pendente'].includes(stage)
+        ? colLeads.reduce((a, l) => a + (Number(l.valor_parcela_proposta) || 0), 0) : 0;
+      const cardsHtml = colLeads.length === 0 ? '<div class="kanban-empty">Nenhum lead</div>' : colLeads.map(l => {
+        const late = l.data_proximo_contato && new Date(l.data_proximo_contato) < now;
+        const nextLine = l.data_proximo_contato ? `<div class="kanban-card-line${late ? ' late' : ''}">${late ? '⚠️ ' : ''}Próximo: ${new Date(l.data_proximo_contato).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</div>` : '';
+        return `
+        <div class="kanban-card" draggable="true" data-lead-id="${l.id}" ondragstart="kanbanDragStart(event)" ondragend="kanbanDragEnd(event)">
+          <div class="kanban-card-name"><span class="n" title="${escapeHtml(l.nome || '')}">${escapeHtml(l.nome || 'Sem nome')}</span><span class="priority-pill priority-${l.priority || 'nao_classificada'}">${PRIORITY_LABELS[l.priority || 'nao_classificada']}</span></div>
+          <div class="kanban-card-line">${escapeHtml(l.modelo || '—')}${l.como_conheceu ? ' · ' + escapeHtml(l.como_conheceu) : ''}</div>
+          ${l.valor_parcela_proposta ? `<div class="kanban-card-line">${formatBRL(l.valor_parcela_proposta)}/mês</div>` : ''}
+          <div class="kanban-card-line">${l.data_ultimo_contato ? 'Último: ' + new Date(l.data_ultimo_contato + 'T00:00:00').toLocaleDateString('pt-BR') : 'Sem contato ainda'}</div>
+          ${nextLine}
+          <div class="kanban-card-actions">
+            <select onchange="changeLeadFunnelStage('${l.id}', this.value)" onclick="event.stopPropagation()">
+              ${FUNNEL_ORDER.map(s => `<option value="${s}" ${s === stage ? 'selected' : ''}>${FUNNEL_LABELS[s]}</option>`).join('')}
+            </select>
+            <a class="wa-btn" href="${waLink(l.telefone, '')}" target="_blank" onclick="event.stopPropagation()">💬</a>
+            <button class="btn-icon" title="Abrir cadastro" onclick="openLeadDetail('${l.id}')">🔍</button>
+          </div>
+        </div>`;
+      }).join('');
+      return `
+      <div class="kanban-col" data-stage="${stage}" ondragover="kanbanDragOver(event)" ondragleave="kanbanDragLeave(event)" ondrop="kanbanDrop(event)">
+        <div class="kanban-col-head">
+          <span class="kanban-col-title">${FUNNEL_LABELS[stage]}</span>
+          <span class="kanban-col-count">${colLeads.length}</span>
+        </div>
+        ${openValue > 0 ? `<div class="kanban-col-value">Propostas em aberto: ${formatBRL(openValue)}/mês</div>` : ''}
+        ${cardsHtml}
+      </div>`;
+    }).join('');
+  }
+
+  let kanbanDraggedId = null;
+  function kanbanDragStart(e) {
+    kanbanDraggedId = e.currentTarget.dataset.leadId;
+    e.currentTarget.classList.add('dragging');
+  }
+  function kanbanDragEnd(e) {
+    e.currentTarget.classList.remove('dragging');
+  }
+  function kanbanDragOver(e) {
+    e.preventDefault();
+    e.currentTarget.classList.add('drag-over');
+  }
+  function kanbanDragLeave(e) {
+    e.currentTarget.classList.remove('drag-over');
+  }
+  function kanbanDrop(e) {
+    e.preventDefault();
+    e.currentTarget.classList.remove('drag-over');
+    const stage = e.currentTarget.dataset.stage;
+    if (kanbanDraggedId) changeLeadFunnelStage(kanbanDraggedId, stage);
+    kanbanDraggedId = null;
+  }
+
+  async function changeLeadFunnelStage(leadId, newStage) {
+    const lead = leadsCache.find(l => l.id === leadId);
+    if (!lead) return;
+    const oldStage = lead.funnel_stage || 'novo_lead';
+    if (oldStage === newStage) return;
+    if (newStage === 'convertido') {
+      currentLeadId = leadId;
+      openConvertLead();
+      renderKanban();
+      return;
+    }
+    const { error } = await sb.from('leads').update({ funnel_stage: newStage }).eq('id', leadId);
+    if (error) { alert('Erro ao mover o lead: ' + error.message); renderKanban(); return; }
+    lead.funnel_stage = newStage;
+    await sb.from('lead_contacts').insert({
+      lead_id: leadId,
+      contact_date: todayISO(),
+      note: '[Mudança de etapa] ' + FUNNEL_LABELS[oldStage] + ' → ' + FUNNEL_LABELS[newStage]
+    });
+    renderKanban();
+    renderLeads();
+    loadVisaoGeral();
+  }
+
   // ---- Conversão / matrícula ----
   function openConvertLead() {
     const lead = leadsCache.find(l => l.id === currentLeadId);
@@ -1036,6 +1196,7 @@
     document.getElementById('leadDetailMatriculaBtn').style.display = 'none';
     closeModal('modalConvertLead');
     renderLeads();
+    renderKanban();
     loadVisaoGeral();
   }
 
