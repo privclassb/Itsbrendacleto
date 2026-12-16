@@ -301,3 +301,10 @@ select 'Indique e Ganhe', 'indicacao', '2026-12-16', null,
 where not exists (
   select 1 from campaigns where name = 'Indique e Ganhe' and start_date = '2026-12-16'
 );
+
+-- ───────────────────────── 7. Cancelamento de tarefas da agenda ─────────────────────────
+-- Cancelar uma tarefa não é a mesma coisa que concluí-la: fica registrada
+-- (histórico preservado), só não entra mais nas contagens de pendentes.
+
+alter table commercial_tasks
+  add column if not exists cancelled boolean not null default false;
