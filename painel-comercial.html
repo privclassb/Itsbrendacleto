@@ -182,6 +182,20 @@
     .kanban-card-actions select { font-size: 11px; padding: 3px 4px; border-radius: 6px; border: 1px solid var(--sand); flex: 1; }
     .kanban-card-actions .wa-btn { padding: 3px 8px; font-size: 11px; }
     .kanban-empty { font-size: 11.5px; color: var(--muted); text-align: center; padding: 10px 0; }
+
+    /* Agenda */
+    .agenda-bucket { margin-bottom: 18px; }
+    .agenda-bucket-title { font-family: 'Fraunces', serif; font-size: 15px; color: var(--text); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .agenda-bucket-title .count { font-size: 11px; font-weight: 600; color: var(--muted); background: var(--cream); border-radius: 99px; padding: 2px 9px; }
+    .agenda-bucket.late .agenda-bucket-title { color: #C0392B; }
+    .agenda-task { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; margin-bottom: 8px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .agenda-task-info { flex: 1; min-width: 180px; }
+    .agenda-task-lead { font-weight: 600; color: var(--text); font-size: 14px; cursor: pointer; }
+    .agenda-task-lead:hover { text-decoration: underline; }
+    .agenda-task-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .agenda-task-desc { font-size: 12.5px; color: var(--text); margin-top: 4px; }
+    .agenda-task-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .agenda-task.completed { opacity: 0.65; }
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#56468A" />
@@ -343,12 +357,13 @@
     <!-- AGENDA -->
     <div class="com-panel" id="panel-agenda">
       <div class="card">
-        <div class="construction-box">
-          <div class="emoji">🗓️</div>
-          <h3>Agenda comercial</h3>
-          <p>A agenda de follow-up (atrasados, hoje, amanhã, próximos 7 dias) chega na próxima atualização. Por enquanto, registre a data do próximo contato direto no cadastro do lead.</p>
+        <div class="card-title">
+          <span>Agenda comercial</span>
+          <button class="btn-secondary" onclick="openAgendaTask()">+ Nova tarefa</button>
         </div>
+        <div class="modal-hint">Follow-ups de cada lead, organizados por data. Concluir uma tarefa deixa agendar a próxima ação na hora.</div>
       </div>
+      <div id="agendaBuckets"></div>
     </div>
 
     <!-- CAMPANHAS -->
@@ -569,6 +584,7 @@
     <div id="leadContactsList" style="max-height:220px; overflow-y:auto; margin-bottom:8px;"></div>
 
     <div class="modal-actions">
+      <button class="btn-secondary" onclick="openAgendaTask(currentLeadId)">🗓️ Agendar follow-up</button>
       <button class="btn-primary" id="leadDetailMatriculaBtn" style="background:#1E7A5C;" onclick="openConvertLead()">🎓 Registrar matrícula</button>
       <button class="btn-secondary" style="color:#C0392B; border-color:#F3C9C2;" onclick="deleteLead()">Excluir lead</button>
       <button class="btn-secondary" onclick="closeLeadDetail()">Fechar</button>
@@ -664,6 +680,85 @@
     <div class="modal-actions">
       <button class="btn-secondary" onclick="closeAddLead()">Cancelar</button>
       <button class="btn-primary" onclick="createLead()">Cadastrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Nova tarefa / reagendar (Agenda comercial) -->
+<div class="modal-overlay" id="modalAgendaTask">
+  <div class="modal-box">
+    <div class="modal-title" id="agendaTaskTitle">Nova tarefa</div>
+    <input type="hidden" id="agendaTaskId" />
+    <div class="modal-error" id="agendaTaskError"></div>
+    <div class="modal-row">
+      <label class="modal-label">Lead</label>
+      <select class="modal-select" id="agendaTaskLead"></select>
+    </div>
+    <div class="modal-grid-2">
+      <div class="modal-row">
+        <label class="modal-label">Tipo de tarefa</label>
+        <select class="modal-select" id="agendaTaskType">
+          <option value="primeiro_contato">Primeiro contato</option>
+          <option value="follow_up" selected>Follow-up</option>
+          <option value="qualificacao">Qualificação</option>
+          <option value="envio_proposta">Envio de proposta</option>
+          <option value="negociacao">Negociação</option>
+          <option value="nivelamento">Nivelamento</option>
+          <option value="reativacao">Reativação</option>
+          <option value="fechamento">Fechamento</option>
+          <option value="outros">Outros</option>
+        </select>
+      </div>
+      <div class="modal-row">
+        <label class="modal-label">Data e hora</label>
+        <input type="datetime-local" class="modal-input" id="agendaTaskDue" />
+      </div>
+    </div>
+    <div class="modal-row"><label class="modal-label">Descrição</label><textarea class="modal-textarea" id="agendaTaskDesc" rows="2"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('modalAgendaTask')">Cancelar</button>
+      <button class="btn-primary" onclick="saveAgendaTask()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Concluir follow-up -->
+<div class="modal-overlay" id="modalAgendaComplete">
+  <div class="modal-box">
+    <div class="modal-title">Concluir follow-up</div>
+    <input type="hidden" id="agendaCompleteId" />
+    <div class="modal-row"><label class="modal-label">Resultado do contato</label><textarea class="modal-textarea" id="agendaCompleteResult" rows="2" placeholder="O que aconteceu nesse contato?"></textarea></div>
+    <div class="modal-row">
+      <label class="modal-label" style="display:flex; align-items:center; gap:8px; text-transform:none; font-size:13px;">
+        <input type="checkbox" id="agendaCompleteScheduleNext" onchange="document.getElementById('agendaCompleteNextRow').style.display = this.checked ? 'block' : 'none';" style="width:auto;" />
+        Agendar a próxima ação agora
+      </label>
+    </div>
+    <div id="agendaCompleteNextRow" style="display:none;">
+      <div class="modal-grid-2">
+        <div class="modal-row">
+          <label class="modal-label">Tipo</label>
+          <select class="modal-select" id="agendaCompleteNextType">
+            <option value="follow_up" selected>Follow-up</option>
+            <option value="qualificacao">Qualificação</option>
+            <option value="envio_proposta">Envio de proposta</option>
+            <option value="negociacao">Negociação</option>
+            <option value="nivelamento">Nivelamento</option>
+            <option value="reativacao">Reativação</option>
+            <option value="fechamento">Fechamento</option>
+            <option value="outros">Outros</option>
+          </select>
+        </div>
+        <div class="modal-row">
+          <label class="modal-label">Data e hora</label>
+          <input type="datetime-local" class="modal-input" id="agendaCompleteNextDue" />
+        </div>
+      </div>
+      <div class="modal-row"><label class="modal-label">Descrição</label><input type="text" class="modal-input" id="agendaCompleteNextDesc" /></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('modalAgendaComplete')">Cancelar</button>
+      <button class="btn-primary" onclick="saveAgendaComplete()">Concluir</button>
     </div>
   </div>
 </div>
@@ -1153,6 +1248,215 @@
     loadVisaoGeral();
   }
 
+  // ---- Agenda comercial (follow-ups) ----
+  let tasksCache = [];
+  const BUCKET_LABELS = { atrasados: 'Atrasados', hoje: 'Hoje', amanha: 'Amanhã', semana: 'Próximos 7 dias', futuras: 'Futuras', concluidas: 'Concluídas' };
+  const BUCKET_ORDER = ['atrasados', 'hoje', 'amanha', 'semana', 'futuras', 'concluidas'];
+
+  async function loadTasks() {
+    const { data, error } = await sb.from('commercial_tasks').select('*, leads(id,nome,telefone)').order('due_at', { ascending: true });
+    if (error) { console.warn('Erro ao carregar agenda comercial:', error); return; }
+    tasksCache = data || [];
+    renderAgenda();
+  }
+
+  function bucketFor(task) {
+    if (task.completed) return 'concluidas';
+    const due = new Date(task.due_at);
+    const now = new Date();
+    if (due < now) return 'atrasados';
+    const dueDay = new Date(due.getFullYear(), due.getMonth(), due.getDate());
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffDays = Math.round((dueDay - today) / 86400000);
+    if (diffDays === 0) return 'hoje';
+    if (diffDays === 1) return 'amanha';
+    if (diffDays >= 2 && diffDays <= 7) return 'semana';
+    return 'futuras';
+  }
+
+  function renderAgenda() {
+    const el = document.getElementById('agendaBuckets');
+    if (!el) return;
+    const active = tasksCache.filter(t => !t.cancelled);
+    if (active.length === 0) { el.innerHTML = '<div class="card"><div class="empty-msg">Nenhuma tarefa agendada ainda.</div></div>'; return; }
+    const buckets = {};
+    BUCKET_ORDER.forEach(b => buckets[b] = []);
+    active.forEach(t => buckets[bucketFor(t)].push(t));
+    buckets.concluidas.sort((a, b) => new Date(b.completed_at || b.due_at) - new Date(a.completed_at || a.due_at));
+    buckets.concluidas = buckets.concluidas.slice(0, 20);
+    BUCKET_ORDER.forEach(b => { if (b !== 'concluidas') buckets[b].sort((a, b2) => new Date(a.due_at) - new Date(b2.due_at)); });
+    el.innerHTML = BUCKET_ORDER.filter(b => buckets[b].length > 0).map(b => `
+      <div class="agenda-bucket${b === 'atrasados' ? ' late' : ''}">
+        <div class="agenda-bucket-title">${BUCKET_LABELS[b]} <span class="count">${buckets[b].length}</span></div>
+        ${buckets[b].map(renderAgendaTaskRow).join('')}
+      </div>
+    `).join('');
+  }
+
+  function renderAgendaTaskRow(t) {
+    const leadName = t.leads ? t.leads.nome : 'Lead removido';
+    const leadPhone = t.leads ? t.leads.telefone : '';
+    const dueLabel = new Date(t.due_at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const typeLabel = CONTACT_TYPE_LABELS[t.task_type] || t.task_type;
+    const actions = t.completed ? '' : `
+      <button class="btn-secondary" onclick="openAgendaComplete('${t.id}')">✓ Concluir</button>
+      <button class="btn-secondary" onclick="rescheduleTask('${t.id}')">🗓️ Reagendar</button>
+      <button class="btn-icon" title="Cancelar" onclick="cancelAgendaTask('${t.id}')">✕</button>
+    `;
+    return `
+    <div class="agenda-task${t.completed ? ' completed' : ''}">
+      <div class="agenda-task-info">
+        <div class="agenda-task-lead" onclick="${t.lead_id ? `openLeadDetailFromAgenda('${t.lead_id}')` : ''}">${escapeHtml(leadName)}</div>
+        <div class="agenda-task-meta">${escapeHtml(typeLabel)} · ${dueLabel}${t.completed && t.result ? ' · Resultado: ' + escapeHtml(t.result) : ''}</div>
+        ${t.description ? `<div class="agenda-task-desc">${escapeHtml(t.description)}</div>` : ''}
+      </div>
+      <div class="agenda-task-actions">
+        ${leadPhone ? `<a class="wa-btn" href="${waLink(leadPhone, '')}" target="_blank">💬</a>` : ''}
+        ${actions}
+      </div>
+    </div>`;
+  }
+
+  function openLeadDetailFromAgenda(leadId) {
+    showComTab('leads');
+    openLeadDetail(leadId);
+  }
+
+  function populateAgendaLeadSelect(selectedId) {
+    const sel = document.getElementById('agendaTaskLead');
+    sel.innerHTML = leadsCache.map(l => `<option value="${l.id}">${escapeHtml(l.nome || 'Sem nome')}</option>`).join('');
+    if (selectedId) sel.value = selectedId;
+  }
+
+  function openAgendaTask(leadId, taskId) {
+    document.getElementById('agendaTaskError').style.display = 'none';
+    document.getElementById('agendaTaskId').value = taskId || '';
+    document.getElementById('agendaTaskTitle').textContent = taskId ? 'Reagendar tarefa' : 'Nova tarefa';
+    if (taskId) {
+      const t = tasksCache.find(x => x.id === taskId);
+      populateAgendaLeadSelect(t ? t.lead_id : leadId);
+      if (t) {
+        document.getElementById('agendaTaskType').value = t.task_type;
+        document.getElementById('agendaTaskDue').value = toLocalDatetimeValue(t.due_at);
+        document.getElementById('agendaTaskDesc').value = t.description || '';
+      }
+    } else {
+      populateAgendaLeadSelect(leadId);
+      document.getElementById('agendaTaskType').value = 'follow_up';
+      const d = new Date(Date.now() + 86400000); d.setHours(10, 0, 0, 0);
+      document.getElementById('agendaTaskDue').value = toLocalDatetimeValue(d.toISOString());
+      document.getElementById('agendaTaskDesc').value = '';
+    }
+    document.getElementById('modalAgendaTask').classList.add('open');
+  }
+
+  function rescheduleTask(taskId) {
+    openAgendaTask(null, taskId);
+  }
+
+  async function syncLeadNextContact(leadId) {
+    if (!leadId) return;
+    const upcoming = tasksCache.filter(t => t.lead_id === leadId && !t.completed && !t.cancelled).sort((a, b) => new Date(a.due_at) - new Date(b.due_at));
+    const next = upcoming[0];
+    const payload = {
+      data_proximo_contato: next ? next.due_at : null,
+      proxima_acao: next ? ((CONTACT_TYPE_LABELS[next.task_type] || next.task_type) + (next.description ? ': ' + next.description : '')) : null
+    };
+    await sb.from('leads').update(payload).eq('id', leadId);
+    const lead = leadsCache.find(l => l.id === leadId);
+    if (lead) Object.assign(lead, payload);
+  }
+
+  async function saveAgendaTask() {
+    const errEl = document.getElementById('agendaTaskError');
+    const id = document.getElementById('agendaTaskId').value;
+    const leadId = document.getElementById('agendaTaskLead').value;
+    const dueVal = document.getElementById('agendaTaskDue').value;
+    if (!leadId || !dueVal) { errEl.textContent = 'Escolha o lead e a data.'; errEl.style.display = 'block'; return; }
+    const payload = {
+      lead_id: leadId,
+      task_type: document.getElementById('agendaTaskType').value,
+      due_at: new Date(dueVal).toISOString(),
+      description: document.getElementById('agendaTaskDesc').value.trim() || null
+    };
+    if (id) {
+      const { error } = await sb.from('commercial_tasks').update(payload).eq('id', id);
+      if (error) { errEl.textContent = 'Erro: ' + error.message; errEl.style.display = 'block'; return; }
+      Object.assign(tasksCache.find(t => t.id === id), payload);
+    } else {
+      const { data, error } = await sb.from('commercial_tasks').insert(payload).select('*, leads(id,nome,telefone)');
+      if (error) { errEl.textContent = 'Erro: ' + error.message; errEl.style.display = 'block'; return; }
+      if (data && data[0]) tasksCache.unshift(data[0]);
+    }
+    closeModal('modalAgendaTask');
+    await syncLeadNextContact(leadId);
+    renderAgenda();
+    renderLeads();
+    renderKanban();
+    loadVisaoGeral();
+  }
+
+  function openAgendaComplete(taskId) {
+    document.getElementById('agendaCompleteId').value = taskId;
+    document.getElementById('agendaCompleteResult').value = '';
+    document.getElementById('agendaCompleteScheduleNext').checked = false;
+    document.getElementById('agendaCompleteNextRow').style.display = 'none';
+    document.getElementById('agendaCompleteNextType').value = 'follow_up';
+    const d = new Date(Date.now() + 86400000); d.setHours(10, 0, 0, 0);
+    document.getElementById('agendaCompleteNextDue').value = toLocalDatetimeValue(d.toISOString());
+    document.getElementById('agendaCompleteNextDesc').value = '';
+    document.getElementById('modalAgendaComplete').classList.add('open');
+  }
+
+  async function saveAgendaComplete() {
+    const id = document.getElementById('agendaCompleteId').value;
+    const task = tasksCache.find(t => t.id === id);
+    if (!task) return;
+    const result = document.getElementById('agendaCompleteResult').value.trim();
+    const payload = { completed: true, completed_at: new Date().toISOString(), result: result || null };
+    const { error } = await sb.from('commercial_tasks').update(payload).eq('id', id);
+    if (error) { alert('Erro ao concluir: ' + error.message); return; }
+    Object.assign(task, payload);
+    if (task.lead_id) {
+      await sb.from('lead_contacts').insert({ lead_id: task.lead_id, contact_date: todayISO(), note: '[' + (CONTACT_TYPE_LABELS[task.task_type] || task.task_type) + '] ' + (result || '(sem resumo)') });
+      if (currentLeadId === task.lead_id) loadLeadContacts(task.lead_id);
+      await sb.from('leads').update({ data_ultimo_contato: todayISO() }).eq('id', task.lead_id);
+      const lead = leadsCache.find(l => l.id === task.lead_id);
+      if (lead) lead.data_ultimo_contato = todayISO();
+    }
+    if (document.getElementById('agendaCompleteScheduleNext').checked) {
+      const dueVal = document.getElementById('agendaCompleteNextDue').value;
+      if (dueVal && task.lead_id) {
+        const newPayload = {
+          lead_id: task.lead_id,
+          task_type: document.getElementById('agendaCompleteNextType').value,
+          due_at: new Date(dueVal).toISOString(),
+          description: document.getElementById('agendaCompleteNextDesc').value.trim() || null
+        };
+        const { data } = await sb.from('commercial_tasks').insert(newPayload).select('*, leads(id,nome,telefone)');
+        if (data && data[0]) tasksCache.unshift(data[0]);
+      }
+    }
+    closeModal('modalAgendaComplete');
+    await syncLeadNextContact(task.lead_id);
+    renderAgenda();
+    renderLeads();
+    renderKanban();
+    loadVisaoGeral();
+  }
+
+  async function cancelAgendaTask(taskId) {
+    if (!confirm('Cancelar essa tarefa? Ela continua no histórico, só sai da agenda ativa.')) return;
+    const task = tasksCache.find(t => t.id === taskId);
+    const { error } = await sb.from('commercial_tasks').update({ cancelled: true }).eq('id', taskId);
+    if (error) { alert('Erro: ' + error.message); return; }
+    if (task) task.cancelled = true;
+    if (task && task.lead_id) await syncLeadNextContact(task.lead_id);
+    renderAgenda();
+    renderLeads();
+    renderKanban();
+  }
+
   // ---- Conversão / matrícula ----
   function openConvertLead() {
     const lead = leadsCache.find(l => l.id === currentLeadId);
@@ -1311,9 +1615,22 @@
     document.getElementById('vgTicketMedio').textContent = ticketMedio;
     document.getElementById('vgValorMensal').textContent = valorMensal;
     document.getElementById('vgValorTotal').textContent = valorTotal;
-    document.getElementById('vgTempoAtendimento').textContent = 'Indisponível';
-    document.getElementById('vgFollowupsAtrasados').textContent = '—';
-    document.getElementById('vgFollowupsHoje').textContent = '—';
+    const pendingTasks = tasksCache.filter(t => !t.completed && !t.cancelled);
+    document.getElementById('vgFollowupsAtrasados').textContent = pendingTasks.filter(t => bucketFor(t) === 'atrasados').length;
+    document.getElementById('vgFollowupsHoje').textContent = pendingTasks.filter(t => bucketFor(t) === 'hoje').length;
+
+    const firstContactDurations = [];
+    leadsCache.forEach(l => {
+      if (!l.submitted_at) return;
+      const leadTasks = tasksCache.filter(t => t.lead_id === l.id && t.completed && t.completed_at).sort((a, b) => new Date(a.completed_at) - new Date(b.completed_at));
+      if (leadTasks.length) {
+        const diffH = (new Date(leadTasks[0].completed_at) - new Date(l.submitted_at)) / 3600000;
+        if (diffH >= 0) firstContactDurations.push(diffH);
+      }
+    });
+    document.getElementById('vgTempoAtendimento').textContent = firstContactDurations.length
+      ? (firstContactDurations.reduce((a, b) => a + b, 0) / firstContactDurations.length).toFixed(1) + 'h'
+      : 'Indisponível';
 
     await loadGoalProgress();
   }
@@ -1349,6 +1666,7 @@
     document.getElementById('loadingCard').style.display = 'none';
     document.getElementById('mainContent').style.display = 'block';
     await loadLeads();
+    await loadTasks();
     await loadVisaoGeral();
   }
 
