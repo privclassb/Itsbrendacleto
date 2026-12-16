@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão Comercial | itsbrendacleto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --cream: #FAF8F5; --sand: #E9E5EF; --brown: #56468A; --brown-light: #7A6BAE; --mint: #3C8580; --rose: #B9707A; --gold: #C99A3E; --text: #24213A; --muted: #6A6680; --white: #FFFFFF; --radius: 16px; --shadow: 0 2px 16px rgba(36,33,58,0.08); }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); min-height: 100vh; }
+
+    header { background: var(--brown); padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .header-brand { font-family: 'Fraunces', serif; font-size: 20px; color: var(--white); }
+    .header-tag { background: rgba(255,255,255,0.15); border-radius: 6px; padding: 3px 8px; font-size: 11px; color: rgba(255,255,255,0.8); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .btn-logout { background: none; border: 1.5px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 5px 12px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: rgba(255,255,255,0.8); cursor: pointer; }
+    .btn-logout:hover { border-color: white; color: white; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-back { background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 6px 14px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; color: var(--white); text-decoration: none; transition: all 0.2s; }
+    .btn-back:hover { background: rgba(255,255,255,0.25); }
+
+    .welcome-strip { background: var(--white); border-bottom: 1px solid var(--sand); padding: 20px 20px 0; }
+    .welcome-strip h1 { font-family: 'Fraunces', serif; font-size: 24px; color: var(--text); font-weight: 400; margin-bottom: 2px; }
+    .welcome-strip p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+    .menu-toggle-btn { display: none; background: none; border: 1.5px solid rgba(255,255,255,0.3); border-radius: 8px; color: var(--white); font-size: 16px; padding: 5px 10px; cursor: pointer; }
+
+    .app-layout { display: flex; align-items: flex-start; }
+
+    .sidebar { width: 230px; flex-shrink: 0; background: var(--white); border-right: 1px solid var(--sand); min-height: calc(100vh - 61px); position: sticky; top: 61px; padding: 18px 12px; align-self: stretch; }
+    .sidebar-top { display: none; }
+    .sidebar-brand { font-weight: 700; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    .sidebar-close-btn { background: none; border: none; font-size: 16px; color: var(--muted); cursor: pointer; }
+    .sidebar-backdrop { display: none; }
+
+    .content-area { flex: 1; min-width: 0; }
+
+    .panel-nav { display: flex; flex-direction: column; gap: 3px; }
+    .nav-btn { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; border: none; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.2s; text-decoration: none; }
+    .nav-icon { font-size: 15px; width: 18px; text-align: center; flex-shrink: 0; }
+    .nav-btn.active { background: var(--brown); color: var(--white); }
+    .nav-btn:hover:not(.active) { background: var(--sand); color: var(--text); }
+
+    @media (max-width: 900px) {
+      .menu-toggle-btn { display: inline-flex; align-items: center; }
+      .sidebar { position: fixed; top: 0; left: 0; height: 100vh; min-height: 100vh; width: 260px; box-shadow: var(--shadow); z-index: 100; transform: translateX(-100%); transition: transform 0.25s ease; overflow-y: auto; }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-top { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 16px; margin-bottom: 6px; border-bottom: 1px solid var(--sand); }
+      .sidebar-backdrop.open { display: block; position: fixed; inset: 0; background: rgba(44,31,26,0.4); z-index: 99; }
+    }
+
+    main { max-width: 1000px; margin: 0 auto; padding: 20px 20px 60px; }
+    .com-panel { display: none; }
+    .com-panel.active { display: block; }
+
+    .card { background: var(--white); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 20px; }
+    .card-title { font-family: 'Fraunces', serif; font-size: 17px; color: var(--text); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .pending-box { background: #FBF3E3; border: 1.5px dashed var(--gold); border-radius: 10px; padding: 14px 16px; font-size: 12.5px; color: var(--brown); line-height: 1.55; margin-bottom: 20px; }
+    .pending-box b { display: block; font-size: 13px; margin-bottom: 4px; color: var(--text); }
+
+    .loading-box { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 13px; }
+    .empty-msg { text-align: center; padding: 20px; color: var(--muted); font-size: 13px; }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    .stat-card { background: var(--cream); border-radius: 12px; padding: 14px 16px; }
+    .stat-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+    .stat-value { font-family: 'Fraunces', serif; font-size: 19px; color: var(--text); }
+    .stat-value.positive { color: #2E6B4B; }
+    .stat-value.negative { color: #B05A4A; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .btn-primary { background: var(--brown); color: var(--white); border: none; border-radius: 8px; padding: 9px 16px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-primary:hover { background: var(--brown-light); }
+    .btn-secondary { background: none; border: 1.5px solid var(--sand); color: var(--muted); border-radius: 8px; padding: 9px 16px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+    .row-actions { display: flex; gap: 4px; }
+    .btn-icon { background: none; border: none; cursor: pointer; font-size: 14px; color: var(--muted); padding: 4px 6px; border-radius: 6px; }
+    .btn-icon:hover { color: var(--brown); background: var(--cream); }
+
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(44,31,26,0.5); z-index: 50; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: var(--white); border-radius: var(--radius); padding: 22px; max-width: 420px; width: 100%; max-height: 90vh; overflow-y: auto; }
+    .modal-box.wide { max-width: 620px; }
+    .modal-title { font-family: 'Fraunces', serif; font-size: 18px; color: var(--text); margin-bottom: 14px; }
+    .modal-row { margin-bottom: 12px; }
+    .modal-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); margin-bottom: 5px; display: block; }
+    .modal-input, .modal-select, .modal-textarea { width: 100%; border: 1.5px solid var(--sand); border-radius: 8px; padding: 9px 11px; font-family: 'DM Sans', sans-serif; font-size: 13.5px; outline: none; background: var(--white); }
+    .modal-textarea { resize: vertical; font-family: inherit; }
+    .modal-input:focus, .modal-select:focus, .modal-textarea:focus { border-color: var(--mint); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .modal-error { background: #FBEDEA; color: #B05A4A; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; margin-bottom: 10px; display: none; }
+    .modal-hint { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+    .modal-section-title { font-family: 'Fraunces', serif; font-size: 14.5px; color: var(--text); margin: 18px 0 10px; padding-top: 12px; border-top: 1px solid var(--sand); }
+    .modal-section-title:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+    .modal-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .modal-grid-2 { grid-template-columns: 1fr; } }
+
+    /* Leads */
+    .filter-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .lead-tab { padding: 7px 16px; border-radius: 99px; border: 1.5px solid var(--sand); background: var(--white); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+    .lead-tab.active { background: var(--brown); border-color: var(--brown); color: var(--white); }
+    .lead-tab:hover:not(.active) { border-color: var(--brown-light); color: var(--text); }
+    .folder-search { width: 100%; padding: 10px 14px; border: 1.5px solid var(--sand); border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text); background: var(--cream); outline: none; margin-bottom: 12px; }
+    .folder-search:focus { border-color: var(--mint); }
+    .report-list { background: var(--white); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow); }
+    .report-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--sand); cursor: pointer; }
+    .report-row:last-child { border-bottom: none; }
+    .report-row-info { flex: 1; min-width: 0; }
+    .report-row-student { font-size: 14px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .report-row-title { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .report-badges { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+    .report-status { font-size: 11px; font-weight: 600; border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
+    .lead-status-novo { background: #EAF2FB; color: #2E6DA4; }
+    .lead-status-aguardando_resposta { background: #FFF8E5; color: #A9740C; }
+    .lead-status-respondeu { background: #E8F2F5; color: #2E7D8C; }
+    .lead-status-parou_de_responder { background: #FBEFEA; color: #B5502E; }
+    .lead-status-nao_deseja_contato { background: #F1F1F1; color: #8A8A8A; }
+    .funnel-novo_lead { background: #EAF2FB; color: #2E6DA4; }
+    .funnel-pendente_classificacao { background: #F1F1F1; color: #8A8A8A; }
+    .funnel-em_qualificacao { background: #F3EDF7; color: #6B4C93; }
+    .funnel-qualificado { background: #EDE7FB; color: #56468A; }
+    .funnel-proposta_enviada { background: #FFF8E5; color: #A9740C; }
+    .funnel-em_negociacao { background: #FDF0FA; color: #9C2E86; }
+    .funnel-matricula_pendente { background: #FFF0EE; color: #C0392B; }
+    .funnel-convertido { background: #E8F5F0; color: #1E7A5C; }
+    .funnel-em_nutricao { background: #E7F1EF; color: #3C8580; }
+    .funnel-perdido { background: #F1F1F1; color: #8A8A8A; }
+    .priority-pill { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; border-radius: 99px; padding: 2px 8px; white-space: nowrap; }
+    .priority-alta { background: #FFF0EE; color: #C0392B; }
+    .priority-media { background: #FFF8E5; color: #A9740C; }
+    .priority-baixa { background: var(--sand); color: var(--muted); }
+    .priority-nao_classificada { background: var(--cream); color: var(--muted); border: 1px dashed var(--sand); }
+    .report-modal-box { max-width: 640px; }
+    .fin-report-header { text-align: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1.5px solid var(--sand); }
+    .fin-report-company { font-size: 13px; font-weight: 700; color: var(--brown); letter-spacing: 1px; }
+    .fin-report-period { font-size: 13px; color: var(--text); margin-top: 8px; }
+    .fin-report-summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+    .fin-report-summary-card { background: var(--cream); border-radius: 10px; padding: 12px; text-align: center; }
+    .fin-report-summary-value { font-family: 'Fraunces', serif; font-size: 18px; color: var(--brown); display: block; }
+    .fin-report-summary-label { font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+    .fin-report-section-title { font-family: 'Fraunces', serif; font-size: 16px; color: var(--text); font-weight: 400; margin: 18px 0 10px; }
+    .fin-report-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .fin-report-table th, .fin-report-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--sand); }
+    .fin-report-table th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.4px; }
+    @media print {
+      body.printing-leads-report > *:not(#modalLeadsReport) { display: none !important; }
+      body.printing-leads-report #modalLeadsReport { position: static; background: none; display: block; padding: 0; }
+      body.printing-leads-report #modalLeadsReport .report-modal-box { max-width: 100%; box-shadow: none; padding: 0; }
+      body.printing-leads-report .no-print { display: none !important; }
+      body.printing-leads-report #leadsReportMonthLabel { display: block !important; }
+    }
+
+    .wa-btn { display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .wa-btn:hover { opacity: .9; }
+
+    .construction-box { text-align: center; padding: 50px 20px; color: var(--muted); }
+    .construction-box .emoji { font-size: 32px; margin-bottom: 10px; }
+    .construction-box h3 { font-family: 'Fraunces', serif; font-weight: 500; color: var(--text); margin-bottom: 6px; font-size: 17px; }
+    .construction-box p { font-size: 13px; max-width: 420px; margin: 0 auto; line-height: 1.5; }
+  </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#56468A" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="itsbrendacleto" />
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').then(function (reg) {
+          setInterval(function () { reg.update(); }, 60000);
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') reg.update();
+          });
+        }).catch(function () {});
+      });
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        window.location.reload();
+      });
+    }
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <button class="menu-toggle-btn" id="menuToggleBtn" onclick="toggleSidebar()" aria-label="Abrir menu">☰</button>
+    <div class="header-brand">itsbrendacleto</div>
+    <div class="header-tag">Gestão Comercial</div>
+  </div>
+  <div class="header-actions">
+    <a href="painel-professora.html" class="btn-back" id="backBtn" style="display:none;">← Voltar</a>
+    <button class="btn-logout" id="logoutBtn">Sair</button>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
+
+<div class="app-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <span class="sidebar-brand">Menu</span>
+      <button class="sidebar-close-btn" onclick="closeSidebar()" aria-label="Fechar menu">✕</button>
+    </div>
+    <div class="panel-nav">
+      <button class="nav-btn active" data-tab="visao" onclick="showComTab('visao')"><span class="nav-icon">📈</span>Visão geral</button>
+      <button class="nav-btn" data-tab="leads" onclick="showComTab('leads')"><span class="nav-icon">📩</span>Leads</button>
+      <button class="nav-btn" data-tab="funil" onclick="showComTab('funil')"><span class="nav-icon">🧭</span>Funil de vendas</button>
+      <button class="nav-btn" data-tab="agenda" onclick="showComTab('agenda')"><span class="nav-icon">🗓️</span>Agenda comercial</button>
+      <button class="nav-btn" data-tab="campanhas" onclick="showComTab('campanhas')"><span class="nav-icon">🎁</span>Campanhas e indicações</button>
+      <button class="nav-btn" data-tab="metas" onclick="showComTab('metas')"><span class="nav-icon">🎯</span>Metas comerciais</button>
+      <button class="nav-btn" data-tab="relatorios" onclick="showComTab('relatorios')"><span class="nav-icon">📊</span>Relatórios</button>
+      <a class="nav-btn" href="painel-financeiro.html"><span class="nav-icon">💰</span>Gestão Financeira</a>
+    </div>
+  </aside>
+
+  <div class="content-area">
+
+    <div class="welcome-strip">
+      <h1 id="welcomeTitle">Olá!</h1>
+      <p>Gestão comercial da escola — leads, funil de vendas e acompanhamento de matrículas.</p>
+    </div>
+
+    <main>
+      <div class="card" id="loadingCard"><div class="loading-box">Carregando...</div></div>
+
+      <div id="mainContent" style="display:none;">
+
+    <!-- VISÃO GERAL -->
+    <div class="com-panel active" id="panel-visao">
+      <div class="card">
+        <div class="card-title">Indicadores</div>
+        <div class="stat-grid" id="vgStatsGrid">
+          <div class="stat-card"><div class="stat-label">Total de leads</div><div class="stat-value" id="vgTotalLeads">—</div></div>
+          <div class="stat-card"><div class="stat-label">Novos aguardando atendimento</div><div class="stat-value" id="vgNovos">—</div></div>
+          <div class="stat-card"><div class="stat-label">Leads que responderam</div><div class="stat-value" id="vgResponderam">—</div></div>
+          <div class="stat-card"><div class="stat-label">Leads qualificados</div><div class="stat-value" id="vgQualificados">—</div></div>
+          <div class="stat-card"><div class="stat-label">Propostas enviadas</div><div class="stat-value" id="vgPropostasEnviadas">—</div></div>
+          <div class="stat-card"><div class="stat-label">Propostas em aberto</div><div class="stat-value" id="vgPropostasAbertas">—</div></div>
+          <div class="stat-card"><div class="stat-label">Matrículas realizadas</div><div class="stat-value positive" id="vgMatriculas">—</div></div>
+          <div class="stat-card"><div class="stat-label">Taxa de resposta</div><div class="stat-value" id="vgTaxaResposta">—</div></div>
+          <div class="stat-card"><div class="stat-label">Taxa de conversão (coorte)</div><div class="stat-value" id="vgTaxaConversao">—</div></div>
+          <div class="stat-card"><div class="stat-label">Ticket médio da parcela</div><div class="stat-value" id="vgTicketMedio">—</div></div>
+          <div class="stat-card"><div class="stat-label">Valor mensal contratado</div><div class="stat-value" id="vgValorMensal">—</div></div>
+          <div class="stat-card"><div class="stat-label">Valor total contratado</div><div class="stat-value" id="vgValorTotal">—</div></div>
+          <div class="stat-card"><div class="stat-label">Follow-ups atrasados</div><div class="stat-value negative" id="vgFollowupsAtrasados">—</div></div>
+          <div class="stat-card"><div class="stat-label">Follow-ups hoje</div><div class="stat-value" id="vgFollowupsHoje">—</div></div>
+          <div class="stat-card"><div class="stat-label">Tempo médio até 1º atendimento</div><div class="stat-value" id="vgTempoAtendimento">—</div></div>
+        </div>
+        <div class="modal-hint" style="margin-top:14px;">Os indicadores consideram todos os leads cadastrados até agora. Filtros por período e origem chegam numa próxima atualização.</div>
+      </div>
+
+      <div class="card" id="vgGoalCard" style="display:none;">
+        <div class="card-title">Meta em andamento</div>
+        <div id="vgGoalContent"></div>
+      </div>
+    </div>
+
+    <!-- LEADS -->
+    <div class="com-panel" id="panel-leads">
+      <div class="card">
+        <div class="card-title">
+          <span>Leads</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-secondary" onclick="openAddLead()">+ Adicionar lead</button>
+            <button class="btn-secondary" onclick="openLeadsReport()">📊 Relatório mensal</button>
+          </div>
+        </div>
+        <div class="modal-hint" style="margin-bottom:16px;">Cadastro completo de qualificação e acompanhamento comercial. Novos leads do formulário de captação entram aqui automaticamente.</div>
+        <input type="text" class="folder-search" id="leadSearch" placeholder="Buscar por nome ou telefone..." oninput="renderLeads()" />
+        <div class="filter-tabs" id="leadFunnelTabs"></div>
+        <div class="filter-tabs" id="leadStatusTabs" style="margin-top:-8px;"></div>
+      </div>
+      <div class="report-list">
+        <div id="leadsList"><div class="empty-msg">Carregando...</div></div>
+      </div>
+    </div>
+
+    <!-- FUNIL -->
+    <div class="com-panel" id="panel-funil">
+      <div class="card">
+        <div class="construction-box">
+          <div class="emoji">🧭</div>
+          <h3>Funil de vendas (Kanban)</h3>
+          <p>A visualização em colunas por etapa comercial, com arrastar-e-soltar, chega na próxima atualização. Por enquanto, use a aba <b>Leads</b> e filtre por etapa.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENDA -->
+    <div class="com-panel" id="panel-agenda">
+      <div class="card">
+        <div class="construction-box">
+          <div class="emoji">🗓️</div>
+          <h3>Agenda comercial</h3>
+          <p>A agenda de follow-up (atrasados, hoje, amanhã, próximos 7 dias) chega na próxima atualização. Por enquanto, registre a data do próximo contato direto no cadastro do lead.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPANHAS -->
+    <div class="com-panel" id="panel-campanhas">
+      <div class="card">
+        <div class="construction-box">
+          <div class="emoji">🎁</div>
+          <h3>Campanhas e indicações</h3>
+          <p>O programa "Indique e Ganhe" já está cadastrado no banco de dados, mas a tela de acompanhamento e cálculo dos descontos chega na próxima atualização.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- METAS -->
+    <div class="com-panel" id="panel-metas">
+      <div class="card">
+        <div class="construction-box">
+          <div class="emoji">🎯</div>
+          <h3>Metas comerciais</h3>
+          <p>A meta "Operação 20 Matrículas" (16/12/2026 a 31/01/2027) já está cadastrada — o progresso dela aparece na Visão geral. A tela completa de gestão de metas chega na próxima atualização.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELATÓRIOS -->
+    <div class="com-panel" id="panel-relatorios">
+      <div class="card">
+        <div class="construction-box">
+          <div class="emoji">📊</div>
+          <h3>Relatórios</h3>
+          <p>O relatório mensal de leads já está disponível na aba <b>Leads</b> (botão "Relatório mensal"). Os relatórios comerciais completos chegam na próxima atualização.</p>
+        </div>
+      </div>
+    </div>
+
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<!-- Modal: Detalhe do lead -->
+<div class="modal-overlay" id="modalLeadDetail">
+  <div class="modal-box wide">
+    <div class="modal-title" id="leadDetailName"></div>
+    <div class="modal-hint" id="leadDetailMeta" style="margin-bottom:14px;"></div>
+
+    <div class="modal-section-title">Status</div>
+    <div class="modal-grid-2">
+      <div class="modal-row">
+        <label class="modal-label">Status de comunicação</label>
+        <select class="modal-select" id="leadDetailStatus" onchange="updateLeadStatus()">
+          <option value="novo">Novo</option>
+          <option value="aguardando_resposta">Aguardando resposta</option>
+          <option value="respondeu">Respondeu</option>
+          <option value="parou_de_responder">Parou de responder</option>
+          <option value="nao_deseja_contato">Não deseja receber novos contatos</option>
+        </select>
+      </div>
+      <div class="modal-row">
+        <label class="modal-label">Etapa comercial</label>
+        <select class="modal-select" id="leadDetailFunnel" onchange="updateLeadFunnel()">
+          <option value="novo_lead">Novo lead</option>
+          <option value="pendente_classificacao">Pendente de classificação</option>
+          <option value="em_qualificacao">Em qualificação</option>
+          <option value="qualificado">Qualificado</option>
+          <option value="proposta_enviada">Proposta enviada</option>
+          <option value="em_negociacao">Em negociação</option>
+          <option value="matricula_pendente">Matrícula pendente</option>
+          <option value="convertido">Convertido</option>
+          <option value="em_nutricao">Em nutrição</option>
+          <option value="perdido">Perdido</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-grid-2">
+      <div class="modal-row">
+        <label class="modal-label">Prioridade comercial</label>
+        <select class="modal-select" id="leadDetailPriority" onchange="updateLeadField('priority', this.value)">
+          <option value="nao_classificada">Não classificada</option>
+          <option value="alta">Alta</option>
+          <option value="media">Média</option>
+          <option value="baixa">Baixa</option>
+        </select>
+      </div>
+      <div class="modal-row" id="leadDetailMotivoPerdaRow" style="display:none;">
+        <label class="modal-label">Motivo da perda</label>
+        <select class="modal-select" id="leadDetailMotivoPerda" onchange="updateLeadField('motivo_perda', this.value)">
+          <option value="">— selecione —</option>
+          <option value="Investimento incompatível">Investimento incompatível</option>
+          <option value="Falta de disponibilidade de horário">Falta de disponibilidade de horário</option>
+          <option value="Escolheu outra escola">Escolheu outra escola</option>
+          <option value="Adiou o início das aulas">Adiou o início das aulas</option>
+          <option value="Modalidade indisponível">Modalidade indisponível</option>
+          <option value="Expectativas incompatíveis">Expectativas incompatíveis</option>
+          <option value="Não possui mais interesse">Não possui mais interesse</option>
+          <option value="Não respondeu após as tentativas de contato">Não respondeu após as tentativas de contato</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="modal-section-title">Contato</div>
+    <div style="display:flex; gap:10px; align-items:center; margin-bottom:12px; flex-wrap:wrap;">
+      <a class="wa-btn" id="leadDetailWaBtn" href="#" target="_blank">💬 Abrir WhatsApp</a>
+      <select class="modal-select" id="leadDetailWaTemplate" style="max-width:220px;" onchange="fillWaTemplate()">
+        <option value="">Modelo de mensagem...</option>
+        <option value="primeiro">Primeiro atendimento</option>
+        <option value="recuperacao">Recuperação de leads antigos</option>
+        <option value="followup">Follow-up</option>
+        <option value="proposta">Apresentação de proposta</option>
+        <option value="comunidade">Convite para a comunidade</option>
+        <option value="matricula">Confirmação de matrícula</option>
+        <option value="indicacao">Campanha de indicação</option>
+      </select>
+    </div>
+    <textarea class="modal-textarea" id="leadDetailWaText" rows="3" style="margin-bottom:8px;" placeholder="Escolha um modelo acima ou escreva sua própria mensagem"></textarea>
+    <button class="btn-secondary" style="margin-bottom:16px;" onclick="copyWaText()">📋 Copiar mensagem</button>
+
+    <div class="modal-section-title">Dados pessoais e captação</div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Nome</label><input type="text" class="modal-input" id="leadDetailNome" onblur="updateLeadField('nome', this.value.trim())" /></div>
+      <div class="modal-row"><label class="modal-label">Telefone</label><input type="text" class="modal-input" id="leadDetailTelefone" onblur="updateLeadField('telefone', this.value.trim())" /></div>
+    </div>
+    <div class="modal-grid-2">
+      <div class="modal-row">
+        <label class="modal-label">Como conheceu nosso trabalho?</label>
+        <select class="modal-select" id="leadDetailComoConheceu" onchange="onComoConheceuChange()">
+          <option value="">— não informado —</option>
+          <option value="Instagram">Instagram</option>
+          <option value="Indicação de aluno">Indicação de aluno</option>
+          <option value="Comunidade do WhatsApp">Comunidade do WhatsApp</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
+      <div class="modal-row" id="leadDetailIndicadoPorRow" style="display:none;">
+        <label class="modal-label">Quem indicou?</label>
+        <input type="text" class="modal-input" id="leadDetailIndicadoPor" onblur="updateLeadField('indicado_por', this.value.trim())" placeholder="Nome do aluno" />
+      </div>
+    </div>
+    <div class="modal-row">
+      <label class="modal-label">Quando pretende começar?</label>
+      <select class="modal-select" id="leadDetailPrevisao" onchange="updateLeadField('previsao_inicio', this.value)">
+        <option value="">— não informado —</option>
+        <option value="Imediatamente">Imediatamente</option>
+        <option value="Nos próximos 30 dias">Nos próximos 30 dias</option>
+        <option value="Nos próximos meses">Nos próximos meses</option>
+        <option value="Estou apenas pesquisando">Estou apenas pesquisando</option>
+      </select>
+    </div>
+
+    <div class="modal-section-title">Qualificação</div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Objetivo com o inglês</label><input type="text" class="modal-input" id="leadDetailObjetivo" onblur="updateLeadField('objetivo', this.value.trim())" /></div>
+      <div class="modal-row"><label class="modal-label">Experiência anterior</label><input type="text" class="modal-input" id="leadDetailExperiencia" onblur="updateLeadField('experiencia', this.value.trim())" /></div>
+    </div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Modalidade desejada</label>
+        <select class="modal-select" id="leadDetailModelo" onchange="updateLeadField('modelo', this.value)">
+          <option value="Individual">Individual</option>
+          <option value="Turma">Turma</option>
+          <option value="Em dupla">Em dupla</option>
+        </select>
+      </div>
+      <div class="modal-row"><label class="modal-label">Disponibilidade de horários</label><input type="text" class="modal-input" id="leadDetailHorario" onblur="updateLeadField('horario_preferido', this.value.trim())" /></div>
+    </div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Nível de inglês</label><input type="text" class="modal-input" id="leadDetailNivel" onblur="updateLeadField('nivel_ingles', this.value.trim())" placeholder="Ex: A0, falso iniciante..." /></div>
+      <div class="modal-row"><label class="modal-label">Principais dificuldades</label><input type="text" class="modal-input" id="leadDetailDificuldades" onblur="updateLeadField('dificuldades', this.value.trim())" /></div>
+    </div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Necessidades específicas</label><input type="text" class="modal-input" id="leadDetailNecessidades" onblur="updateLeadField('necessidades_especificas', this.value.trim())" /></div>
+      <div class="modal-row"><label class="modal-label">Objeções apresentadas</label><input type="text" class="modal-input" id="leadDetailObjecoes" onblur="updateLeadField('objecoes', this.value.trim())" /></div>
+    </div>
+
+    <div class="modal-section-title">Proposta e negociação</div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Modalidade oferecida</label><input type="text" class="modal-input" id="leadDetailModalidadeOferecida" onblur="updateLeadField('modalidade_oferecida', this.value.trim())" /></div>
+      <div class="modal-row"><label class="modal-label">Data de envio da proposta</label><input type="date" class="modal-input" id="leadDetailDataProposta" onchange="updateLeadField('data_envio_proposta', this.value || null)" /></div>
+    </div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Valor da parcela proposta (R$)</label><input type="number" step="0.01" class="modal-input" id="leadDetailValorParcela" onblur="updateLeadField('valor_parcela_proposta', parseFloat(this.value)||null)" /></div>
+      <div class="modal-row"><label class="modal-label">Qtd. de parcelas</label><input type="number" step="1" class="modal-input" id="leadDetailQtdParcelas" onblur="updateLeadField('qtd_parcelas', parseInt(this.value,10)||null)" /></div>
+    </div>
+    <div class="modal-row"><label class="modal-label">Valor total do contrato proposto (R$)</label><input type="number" step="0.01" class="modal-input" id="leadDetailValorTotal" onblur="updateLeadField('valor_total_proposto', parseFloat(this.value)||null)" /></div>
+
+    <div class="modal-section-title">Acompanhamento</div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Data do último contato</label><input type="date" class="modal-input" id="leadDetailUltimoContato" onchange="updateLeadField('data_ultimo_contato', this.value || null)" /></div>
+      <div class="modal-row"><label class="modal-label">Próximo contato (data e hora)</label><input type="datetime-local" class="modal-input" id="leadDetailProximoContato" onchange="updateLeadField('data_proximo_contato', this.value ? new Date(this.value).toISOString() : null)" /></div>
+    </div>
+    <div class="modal-row"><label class="modal-label">Próxima ação</label><input type="text" class="modal-input" id="leadDetailProximaAcao" onblur="updateLeadField('proxima_acao', this.value.trim())" /></div>
+
+    <div class="modal-row">
+      <label class="modal-label">Anotação geral</label>
+      <textarea class="modal-textarea" id="leadDetailNotes" rows="2" onblur="saveLeadNotes()"></textarea>
+    </div>
+
+    <div class="modal-section-title">Histórico de atendimento</div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Data</label><input type="date" class="modal-input" id="leadContactDate" /></div>
+      <div class="modal-row"><label class="modal-label">Tipo de interação</label>
+        <select class="modal-select" id="leadContactType">
+          <option value="primeiro_contato">Primeiro contato</option>
+          <option value="follow_up">Follow-up</option>
+          <option value="qualificacao">Qualificação</option>
+          <option value="envio_proposta">Envio de proposta</option>
+          <option value="negociacao">Negociação</option>
+          <option value="nivelamento">Nivelamento</option>
+          <option value="reativacao">Reativação</option>
+          <option value="fechamento">Fechamento</option>
+          <option value="outros">Outros</option>
+        </select>
+      </div>
+    </div>
+    <textarea class="modal-textarea" id="leadContactNote" rows="3" placeholder="Resumo da conversa e resultado do contato" style="margin-bottom:6px;"></textarea>
+    <button class="btn-primary" style="margin-bottom:12px;" onclick="addLeadContact()">+ Adicionar contato</button>
+    <div id="leadContactsList" style="max-height:220px; overflow-y:auto; margin-bottom:8px;"></div>
+
+    <div class="modal-actions">
+      <button class="btn-primary" id="leadDetailMatriculaBtn" style="background:#1E7A5C;" onclick="openConvertLead()">🎓 Registrar matrícula</button>
+      <button class="btn-secondary" style="color:#C0392B; border-color:#F3C9C2;" onclick="deleteLead()">Excluir lead</button>
+      <button class="btn-secondary" onclick="closeLeadDetail()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Registrar matrícula (conversão) -->
+<div class="modal-overlay" id="modalConvertLead">
+  <div class="modal-box">
+    <div class="modal-title">Registrar matrícula</div>
+    <div class="modal-hint" style="margin-bottom:14px;">Confirme as informações comerciais da matrícula. Isso marca o lead como convertido e atualiza o funil e as metas.</div>
+    <div class="modal-error" id="convertLeadError"></div>
+    <div class="modal-row"><label class="modal-label">Modalidade contratada</label><input type="text" class="modal-input" id="convModalidade" /></div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Valor da parcela (R$)</label><input type="number" step="0.01" class="modal-input" id="convValorParcela" /></div>
+      <div class="modal-row"><label class="modal-label">Qtd. de parcelas</label><input type="number" step="1" class="modal-input" id="convQtdParcelas" /></div>
+    </div>
+    <div class="modal-row"><label class="modal-label">Valor total do contrato (R$)</label><input type="number" step="0.01" class="modal-input" id="convValorTotal" /></div>
+    <div class="modal-grid-2">
+      <div class="modal-row"><label class="modal-label">Data de formalização</label><input type="date" class="modal-input" id="convDataFormalizacao" /></div>
+      <div class="modal-row"><label class="modal-label">Data do 1º pagamento</label><input type="date" class="modal-input" id="convDataPrimeiroPagamento" /></div>
+    </div>
+    <div class="modal-row"><label class="modal-label">Data da matrícula efetivada</label><input type="date" class="modal-input" id="convDataMatricula" /></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeConvertLead()">Cancelar</button>
+      <button class="btn-primary" style="background:#1E7A5C;" onclick="saveConvertLead()">Confirmar matrícula</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Relatório mensal de leads -->
+<div class="modal-overlay" id="modalLeadsReport">
+  <div class="modal-box report-modal-box">
+    <div class="fin-report-header">
+      <div class="fin-report-company">PRIV CLASS B</div>
+      <div class="modal-title" style="margin-top:10px;">Relatório de leads</div>
+    </div>
+
+    <div class="modal-row no-print">
+      <label class="modal-label">Escolha o mês</label>
+      <select class="modal-select" id="leadsReportMonth" onchange="renderLeadsReportMonth()"></select>
+    </div>
+    <div class="fin-report-period" id="leadsReportMonthLabel" style="display:none;"></div>
+
+    <div class="fin-report-summary" id="leadsReportSummary"></div>
+
+    <div class="fin-report-section-title">Por etapa comercial</div>
+    <div style="overflow-x:auto;">
+      <table class="fin-report-table" id="leadsReportStatusTable"></table>
+    </div>
+
+    <div class="fin-report-section-title">Leads do mês</div>
+    <div style="overflow-x:auto;">
+      <table class="fin-report-table" id="leadsReportDetailTable"></table>
+    </div>
+
+    <div class="modal-actions no-print">
+      <button class="btn-secondary" onclick="closeLeadsReport()">Fechar</button>
+      <button class="btn-primary" style="background:#56468A;" onclick="downloadLeadsReportCSV()">⬇️ Baixar CSV</button>
+      <button class="btn-primary" onclick="printLeadsReport()">🖨️ Imprimir / Salvar PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Adicionar lead manualmente -->
+<div class="modal-overlay" id="modalAddLead">
+  <div class="modal-box">
+    <div class="modal-title">Adicionar lead</div>
+    <div class="modal-hint" style="margin-bottom:14px;">Cadastre um lead que entrou em contato diretamente pelo WhatsApp ou por outro canal.</div>
+    <div class="modal-error" id="addLeadError"></div>
+    <div class="modal-row"><label class="modal-label">Nome</label><input type="text" class="modal-input" id="addLeadNome" placeholder="Nome do lead" /></div>
+    <div class="modal-row"><label class="modal-label">Telefone</label><input type="text" class="modal-input" id="addLeadTelefone" placeholder="Ex: 21999998888" /></div>
+    <div class="modal-row"><label class="modal-label">Como conheceu nosso trabalho?</label>
+      <select class="modal-select" id="addLeadComoConheceu">
+        <option value="">— não informado —</option>
+        <option value="Instagram">Instagram</option>
+        <option value="Indicação de aluno">Indicação de aluno</option>
+        <option value="Comunidade do WhatsApp">Comunidade do WhatsApp</option>
+        <option value="Outros">Outros</option>
+      </select>
+    </div>
+    <div class="modal-row"><label class="modal-label">Objetivo</label><input type="text" class="modal-input" id="addLeadObjetivo" placeholder="Ex: Ser fluente" /></div>
+    <div class="modal-row"><label class="modal-label">Modelo desejado</label>
+      <select class="modal-select" id="addLeadModelo">
+        <option value="Individual">Individual</option>
+        <option value="Turma">Turma</option>
+        <option value="Em dupla">Em dupla</option>
+      </select>
+    </div>
+    <div class="modal-row"><label class="modal-label">Disponibilidade</label><input type="text" class="modal-input" id="addLeadHorario" placeholder="Ex: Terças e quintas à tarde" /></div>
+    <div class="modal-row"><label class="modal-label">Anotações</label><textarea class="modal-textarea" id="addLeadNotes" rows="2" placeholder="Opcional"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeAddLead()">Cancelar</button>
+      <button class="btn-primary" onclick="createLead()">Cadastrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://vbqumpzlxseakvmyvkem.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_NjK_Rdqnl1ZCRd9LlUG-fA_OvdYsKvj';
+  const { createClient } = supabase;
+  const sb = createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: {
+      persistSession: true,
+      storage: window.localStorage,
+      autoRefreshToken: true,
+      detectSessionInUrl: false,
+      lock: async (_name, _acquireTimeout, fn) => fn(),
+    }
+  });
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str || '';
+    return div.innerHTML;
+  }
+  function todayISO() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function formatBRL(v) {
+    const n = Number(v) || 0;
+    return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+  function monthKeyLabel(key) {
+    const [y, m] = key.split('-');
+    const label = new Date(Number(y), Number(m) - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+    return label.charAt(0).toUpperCase() + label.slice(1);
+  }
+  function csvField(value) {
+    const s = String(value == null ? '' : value).replace(/"/g, '""');
+    return '"' + s + '"';
+  }
+
+  function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sidebarBackdrop').classList.add('open');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarBackdrop').classList.remove('open');
+  }
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.contains('open') ? closeSidebar() : openSidebar();
+  }
+  function showComTab(tab) {
+    document.querySelectorAll('.com-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    closeSidebar();
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  const FUNNEL_LABELS = { novo_lead: 'Novo lead', pendente_classificacao: 'Pendente de classificação', em_qualificacao: 'Em qualificação', qualificado: 'Qualificado', proposta_enviada: 'Proposta enviada', em_negociacao: 'Em negociação', matricula_pendente: 'Matrícula pendente', convertido: 'Convertido', em_nutricao: 'Em nutrição', perdido: 'Perdido' };
+  const FUNNEL_ORDER = ['novo_lead', 'pendente_classificacao', 'em_qualificacao', 'qualificado', 'proposta_enviada', 'em_negociacao', 'matricula_pendente', 'convertido', 'em_nutricao', 'perdido'];
+  const COMM_STATUS_LABELS = { novo: 'Novo', aguardando_resposta: 'Aguardando resposta', respondeu: 'Respondeu', parou_de_responder: 'Parou de responder', nao_deseja_contato: 'Não deseja contato', convertido: 'Convertido (legado)', descartado: 'Descartado (legado)' };
+  const PRIORITY_LABELS = { alta: 'Alta', media: 'Média', baixa: 'Baixa', nao_classificada: 'Não classificada' };
+
+  const WA_TEMPLATES = {
+    primeiro: 'Oi, {{nome}}! Tudo bem? Aqui é da Brenda Cleto English School 😊 Vi que você se interessou em aprender inglês com a gente. Posso te contar um pouco mais sobre como funcionam as aulas?',
+    recuperacao: 'Oi, {{nome}}! Tudo bem? Faz um tempinho que a gente conversou por aqui sobre as aulas de inglês. Ainda está na sua lista de planos pra esse ano? Fico à disposição pra retomar a conversa quando quiser :)',
+    followup: 'Oi, {{nome}}! Passando aqui pra saber se você conseguiu pensar sobre as aulas de inglês. Posso te ajudar com alguma dúvida?',
+    proposta: 'Oi, {{nome}}! Preparei uma proposta pra você com base no que conversamos. Posso te enviar os detalhes por aqui mesmo?',
+    comunidade: 'Oi, {{nome}}! Temos uma comunidade no WhatsApp com dicas de inglês, conteúdos e novidades da escola. Quer fazer parte? É gratuito :)',
+    matricula: 'Oi, {{nome}}! Que alegria ter você com a gente! Sua matrícula está confirmada 🎉 Em breve te passo os próximos passos pra começar.',
+    indicacao: 'Oi, {{nome}}! Você sabia que temos um programa de indicação? Quem indica um amigo pra fazer aulas com a gente ganha desconto na própria mensalidade quando a indicação se matricula. Quer saber mais?'
+  };
+
+  // ---- Leads ----
+  let leadsCache = [];
+  let currentLeadId = null;
+  let currentLeadFunnelFilter = 'todos';
+  let currentLeadStatusFilter = 'todos';
+  let leadContactsCache = [];
+
+  document.getElementById('leadFunnelTabs').innerHTML = '<button class="lead-tab active" data-funnel="todos" onclick="setLeadFunnelFilter(this)">Todas as etapas</button>' +
+    FUNNEL_ORDER.map(f => `<button class="lead-tab" data-funnel="${f}" onclick="setLeadFunnelFilter(this)">${FUNNEL_LABELS[f]}</button>`).join('');
+  document.getElementById('leadStatusTabs').innerHTML = '<button class="lead-tab active" data-status="todos" onclick="setLeadStatusFilter(this)">Todos os status</button>' +
+    Object.keys(COMM_STATUS_LABELS).filter(s => s !== 'convertido' && s !== 'descartado').map(s => `<button class="lead-tab" data-status="${s}" onclick="setLeadStatusFilter(this)">${COMM_STATUS_LABELS[s]}</button>`).join('');
+
+  function setLeadFunnelFilter(btn) {
+    document.querySelectorAll('#leadFunnelTabs .lead-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    currentLeadFunnelFilter = btn.dataset.funnel;
+    renderLeads();
+  }
+  function setLeadStatusFilter(btn) {
+    document.querySelectorAll('#leadStatusTabs .lead-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    currentLeadStatusFilter = btn.dataset.status;
+    renderLeads();
+  }
+
+  async function loadLeads() {
+    const { data, error } = await sb.from('leads').select('*').order('submitted_at', { ascending: false });
+    if (error) { console.warn('Erro ao carregar leads:', error); return; }
+    leadsCache = data || [];
+    renderLeads();
+  }
+
+  function renderLeads() {
+    const searchEl = document.getElementById('leadSearch');
+    const search = searchEl ? searchEl.value.toLowerCase().trim() : '';
+    let filtered = leadsCache;
+    if (currentLeadFunnelFilter !== 'todos') filtered = filtered.filter(l => (l.funnel_stage || 'novo_lead') === currentLeadFunnelFilter);
+    if (currentLeadStatusFilter !== 'todos') filtered = filtered.filter(l => (l.status || 'novo') === currentLeadStatusFilter);
+    if (search) {
+      filtered = filtered.filter(l => (l.nome || '').toLowerCase().includes(search) || (l.telefone || '').toLowerCase().includes(search));
+    }
+    const listEl = document.getElementById('leadsList');
+    if (!listEl) return;
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="empty-msg">Nenhum lead encontrado.</div>';
+      return;
+    }
+    listEl.innerHTML = filtered.map(l => {
+      const dateLabel = l.submitted_at ? new Date(l.submitted_at).toLocaleDateString('pt-BR') : '—';
+      const status = l.status || 'novo';
+      const funnel = l.funnel_stage || 'novo_lead';
+      const priority = l.priority || 'nao_classificada';
+      const unreadDot = !l.viewed ? '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#C0392B;"></span>' : '';
+      return `
+      <div class="report-row" onclick="openLeadDetail('${l.id}')">
+        <div class="report-row-info">
+          <div class="report-row-student">${unreadDot}${escapeHtml(l.nome || 'Sem nome')}<span class="priority-pill priority-${priority}">${PRIORITY_LABELS[priority]}</span></div>
+          <div class="report-row-title">${dateLabel} · ${escapeHtml(l.modelo || '—')} · ${escapeHtml(l.telefone || 'sem telefone')}${l.valor_parcela_proposta ? ' · ' + formatBRL(l.valor_parcela_proposta) : ''}</div>
+        </div>
+        <div class="report-badges">
+          <span class="report-status funnel-${funnel}">${escapeHtml(FUNNEL_LABELS[funnel] || funnel)}</span>
+          <span class="report-status lead-status-${status}">${escapeHtml(COMM_STATUS_LABELS[status] || status)}</span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function waLink(phone, text) {
+    const digits = (phone || '').replace(/\D/g, '');
+    const full = digits ? (digits.startsWith('55') ? digits : '55' + digits) : '';
+    if (!full) return '#';
+    return 'https://wa.me/' + full + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+
+  function fillWaTemplate() {
+    const key = document.getElementById('leadDetailWaTemplate').value;
+    if (!key) return;
+    const lead = leadsCache.find(l => l.id === currentLeadId);
+    const nome = (lead && lead.nome) ? lead.nome.split(' ')[0] : '';
+    document.getElementById('leadDetailWaText').value = (WA_TEMPLATES[key] || '').split('{{nome}}').join(nome);
+    updateWaButton();
+  }
+
+  function updateWaButton() {
+    const lead = leadsCache.find(l => l.id === currentLeadId);
+    const text = document.getElementById('leadDetailWaText').value;
+    document.getElementById('leadDetailWaBtn').href = waLink(lead ? lead.telefone : '', text);
+  }
+
+  async function copyWaText() {
+    const text = document.getElementById('leadDetailWaText').value;
+    try { await navigator.clipboard.writeText(text); alert('Mensagem copiada!'); }
+    catch (e) { alert('Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.'); }
+  }
+
+  function onComoConheceuChange() {
+    const val = document.getElementById('leadDetailComoConheceu').value;
+    document.getElementById('leadDetailIndicadoPorRow').style.display = (val === 'Indicação de aluno') ? 'block' : 'none';
+    updateLeadField('como_conheceu', val || null);
+  }
+
+  async function openLeadDetail(id) {
+    const lead = leadsCache.find(l => l.id === id);
+    if (!lead) return;
+    currentLeadId = id;
+    document.getElementById('leadDetailName').textContent = lead.nome || 'Sem nome';
+    const dateLabel = lead.submitted_at ? new Date(lead.submitted_at).toLocaleString('pt-BR') : '—';
+    document.getElementById('leadDetailMeta').textContent = 'Preenchido em ' + dateLabel + (lead.responsavel_atendimento ? '' : '');
+
+    document.getElementById('leadDetailStatus').value = lead.status || 'novo';
+    document.getElementById('leadDetailFunnel').value = lead.funnel_stage || 'novo_lead';
+    document.getElementById('leadDetailPriority').value = lead.priority || 'nao_classificada';
+    document.getElementById('leadDetailMotivoPerdaRow').style.display = (lead.funnel_stage === 'perdido') ? 'block' : 'none';
+    document.getElementById('leadDetailMotivoPerda').value = lead.motivo_perda || '';
+
+    document.getElementById('leadDetailWaTemplate').value = '';
+    document.getElementById('leadDetailWaText').value = '';
+    updateWaButton();
+
+    document.getElementById('leadDetailNome').value = lead.nome || '';
+    document.getElementById('leadDetailTelefone').value = lead.telefone || '';
+    document.getElementById('leadDetailComoConheceu').value = lead.como_conheceu || '';
+    document.getElementById('leadDetailIndicadoPorRow').style.display = (lead.como_conheceu === 'Indicação de aluno') ? 'block' : 'none';
+    document.getElementById('leadDetailIndicadoPor').value = lead.indicado_por || '';
+    document.getElementById('leadDetailPrevisao').value = lead.previsao_inicio || '';
+
+    document.getElementById('leadDetailObjetivo').value = lead.objetivo || '';
+    document.getElementById('leadDetailExperiencia').value = lead.experiencia || '';
+    document.getElementById('leadDetailModelo').value = lead.modelo || 'Individual';
+    document.getElementById('leadDetailHorario').value = lead.horario_preferido || '';
+    document.getElementById('leadDetailNivel').value = lead.nivel_ingles || '';
+    document.getElementById('leadDetailDificuldades').value = lead.dificuldades || '';
+    document.getElementById('leadDetailNecessidades').value = lead.necessidades_especificas || '';
+    document.getElementById('leadDetailObjecoes').value = lead.objecoes || '';
+
+    document.getElementById('leadDetailModalidadeOferecida').value = lead.modalidade_oferecida || '';
+    document.getElementById('leadDetailDataProposta').value = lead.data_envio_proposta || '';
+    document.getElementById('leadDetailValorParcela').value = lead.valor_parcela_proposta || '';
+    document.getElementById('leadDetailQtdParcelas').value = lead.qtd_parcelas || '';
+    document.getElementById('leadDetailValorTotal').value = lead.valor_total_proposto || '';
+
+    document.getElementById('leadDetailUltimoContato').value = lead.data_ultimo_contato || '';
+    document.getElementById('leadDetailProximoContato').value = lead.data_proximo_contato ? toLocalDatetimeValue(lead.data_proximo_contato) : '';
+    document.getElementById('leadDetailProximaAcao').value = lead.proxima_acao || '';
+    document.getElementById('leadDetailNotes').value = lead.notes || '';
+
+    document.getElementById('leadContactDate').value = todayISO();
+    document.getElementById('leadContactNote').value = '';
+
+    document.getElementById('leadDetailMatriculaBtn').style.display = (lead.funnel_stage === 'convertido') ? 'none' : 'inline-flex';
+
+    document.getElementById('modalLeadDetail').classList.add('open');
+    loadLeadContacts(id);
+
+    if (!lead.viewed) {
+      lead.viewed = true;
+      await sb.from('leads').update({ viewed: true }).eq('id', id);
+      renderLeads();
+    }
+  }
+
+  function toLocalDatetimeValue(iso) {
+    const d = new Date(iso);
+    const pad = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function closeLeadDetail() {
+    document.getElementById('modalLeadDetail').classList.remove('open');
+    currentLeadId = null;
+  }
+
+  async function updateLeadField(field, value) {
+    if (!currentLeadId) return;
+    const lead = leadsCache.find(l => l.id === currentLeadId);
+    if (lead) lead[field] = value;
+    const payload = {}; payload[field] = value;
+    const { error } = await sb.from('leads').update(payload).eq('id', currentLeadId);
+    if (error) { console.warn('Erro ao salvar ' + field + ':', error.message); return; }
+    if (field === 'telefone') updateWaButton();
+    renderLeads();
+  }
+
+  async function updateLeadStatus() {
+    await updateLeadField('status', document.getElementById('leadDetailStatus').value);
+  }
+
+  async function updateLeadFunnel() {
+    const val = document.getElementById('leadDetailFunnel').value;
+    document.getElementById('leadDetailMotivoPerdaRow').style.display = (val === 'perdido') ? 'block' : 'none';
+    document.getElementById('leadDetailMatriculaBtn').style.display = (val === 'convertido') ? 'none' : 'inline-flex';
+    if (val === 'convertido') {
+      openConvertLead();
+      return;
+    }
+    await updateLeadField('funnel_stage', val);
+  }
+
+  async function saveLeadNotes() {
+    await updateLeadField('notes', document.getElementById('leadDetailNotes').value);
+  }
+
+  async function deleteLead() {
+    if (!currentLeadId) return;
+    if (!confirm('Excluir esse lead? Essa ação não pode ser desfeita.')) return;
+    const { error } = await sb.from('leads').delete().eq('id', currentLeadId);
+    if (error) { alert('Erro ao excluir: ' + error.message); return; }
+    leadsCache = leadsCache.filter(l => l.id !== currentLeadId);
+    closeLeadDetail();
+    renderLeads();
+  }
+
+  function openAddLead() {
+    document.getElementById('addLeadNome').value = '';
+    document.getElementById('addLeadTelefone').value = '';
+    document.getElementById('addLeadComoConheceu').value = '';
+    document.getElementById('addLeadObjetivo').value = '';
+    document.getElementById('addLeadModelo').value = 'Individual';
+    document.getElementById('addLeadHorario').value = '';
+    document.getElementById('addLeadNotes').value = '';
+    document.getElementById('addLeadError').style.display = 'none';
+    document.getElementById('modalAddLead').classList.add('open');
+  }
+  function closeAddLead() {
+    document.getElementById('modalAddLead').classList.remove('open');
+  }
+
+  async function createLead() {
+    const errEl = document.getElementById('addLeadError');
+    const nome = document.getElementById('addLeadNome').value.trim();
+    if (!nome) { errEl.textContent = 'Preenche pelo menos o nome.'; errEl.style.display = 'block'; return; }
+    const payload = {
+      nome: nome,
+      telefone: document.getElementById('addLeadTelefone').value.trim(),
+      como_conheceu: document.getElementById('addLeadComoConheceu').value || null,
+      objetivo: document.getElementById('addLeadObjetivo').value.trim(),
+      modelo: document.getElementById('addLeadModelo').value,
+      horario_preferido: document.getElementById('addLeadHorario').value.trim(),
+      notes: document.getElementById('addLeadNotes').value.trim(),
+      status: 'novo',
+      funnel_stage: 'novo_lead',
+      viewed: true,
+      source: 'manual'
+    };
+    const { data, error } = await sb.from('leads').insert(payload).select();
+    if (error) { errEl.textContent = 'Erro ao cadastrar: ' + error.message; errEl.style.display = 'block'; return; }
+    if (data && data[0]) leadsCache.unshift(data[0]);
+    closeAddLead();
+    renderLeads();
+  }
+
+  async function loadLeadContacts(leadId) {
+    const { data, error } = await sb.from('lead_contacts').select('*').eq('lead_id', leadId)
+      .order('contact_date', { ascending: false }).order('created_at', { ascending: false });
+    if (error) { console.warn('Erro ao carregar contatos:', error); leadContactsCache = []; }
+    else { leadContactsCache = data || []; }
+    renderLeadContacts();
+  }
+
+  const CONTACT_TYPE_LABELS = { primeiro_contato: 'Primeiro contato', follow_up: 'Follow-up', qualificacao: 'Qualificação', envio_proposta: 'Envio de proposta', negociacao: 'Negociação', nivelamento: 'Nivelamento', reativacao: 'Reativação', fechamento: 'Fechamento', outros: 'Outros' };
+
+  function renderLeadContacts() {
+    const el = document.getElementById('leadContactsList');
+    if (!el) return;
+    if (leadContactsCache.length === 0) { el.innerHTML = '<div class="modal-hint">Nenhum contato registrado ainda.</div>'; return; }
+    el.innerHTML = leadContactsCache.map(c => {
+      const dateLabel = c.contact_date ? new Date(c.contact_date + 'T00:00:00').toLocaleDateString('pt-BR') : '—';
+      const typeTag = c.note && c.note.indexOf('[') === 0 ? '' : '';
+      return `
+      <div style="padding:8px 0; border-bottom:1px solid var(--sand); font-size:13px;">
+        <div style="margin-bottom:4px;"><strong>${dateLabel}</strong></div>
+        <div style="white-space:pre-wrap; margin-bottom:6px;">${escapeHtml(c.note)}</div>
+        <button style="background:none; border:none; color:#C0392B; cursor:pointer; font-size:12px; padding:0;" onclick="deleteLeadContact('${c.id}')">excluir</button>
+      </div>`;
+    }).join('');
+  }
+
+  async function addLeadContact() {
+    if (!currentLeadId) return;
+    const dateEl = document.getElementById('leadContactDate');
+    const typeEl = document.getElementById('leadContactType');
+    const noteEl = document.getElementById('leadContactNote');
+    const note = noteEl.value.trim();
+    if (!note) return;
+    const contact_date = dateEl.value || todayISO();
+    const fullNote = '[' + (CONTACT_TYPE_LABELS[typeEl.value] || typeEl.value) + '] ' + note;
+    const { data, error } = await sb.from('lead_contacts').insert({ lead_id: currentLeadId, contact_date, note: fullNote }).select();
+    if (error) { alert('Erro ao salvar contato: ' + error.message); return; }
+    if (data && data[0]) leadContactsCache.unshift(data[0]);
+    noteEl.value = '';
+    renderLeadContacts();
+    await updateLeadField('data_ultimo_contato', contact_date);
+  }
+
+  async function deleteLeadContact(id) {
+    await sb.from('lead_contacts').delete().eq('id', id);
+    leadContactsCache = leadContactsCache.filter(c => c.id !== id);
+    renderLeadContacts();
+  }
+
+  // ---- Conversão / matrícula ----
+  function openConvertLead() {
+    const lead = leadsCache.find(l => l.id === currentLeadId);
+    if (!lead) return;
+    document.getElementById('convertLeadError').style.display = 'none';
+    document.getElementById('convModalidade').value = lead.modalidade_oferecida || lead.modelo || '';
+    document.getElementById('convValorParcela').value = lead.valor_parcela_proposta || '';
+    document.getElementById('convQtdParcelas').value = lead.qtd_parcelas || '';
+    document.getElementById('convValorTotal').value = lead.valor_total_proposto || '';
+    document.getElementById('convDataFormalizacao').value = todayISO();
+    document.getElementById('convDataPrimeiroPagamento').value = '';
+    document.getElementById('convDataMatricula').value = todayISO();
+    document.getElementById('modalConvertLead').classList.add('open');
+  }
+  function closeConvertLead() {
+    document.getElementById('modalConvertLead').classList.remove('open');
+    // se o select de etapa ainda estava em "convertido" sem confirmar, volta pro valor salvo
+    const lead = leadsCache.find(l => l.id === currentLeadId);
+    if (lead) document.getElementById('leadDetailFunnel').value = lead.funnel_stage || 'novo_lead';
+  }
+  async function saveConvertLead() {
+    const errEl = document.getElementById('convertLeadError');
+    const dataMatricula = document.getElementById('convDataMatricula').value;
+    if (!dataMatricula) { errEl.textContent = 'Informe a data da matrícula efetivada.'; errEl.style.display = 'block'; return; }
+    const payload = {
+      funnel_stage: 'convertido',
+      modalidade_contratada: document.getElementById('convModalidade').value.trim() || null,
+      valor_parcela_contratada: parseFloat(document.getElementById('convValorParcela').value) || null,
+      qtd_parcelas_contratada: parseInt(document.getElementById('convQtdParcelas').value, 10) || null,
+      valor_total_contratado: parseFloat(document.getElementById('convValorTotal').value) || null,
+      data_formalizacao: document.getElementById('convDataFormalizacao').value || null,
+      data_primeiro_pagamento: document.getElementById('convDataPrimeiroPagamento').value || null,
+      data_matricula_efetivada: dataMatricula,
+      data_conversao: dataMatricula
+    };
+    const { error } = await sb.from('leads').update(payload).eq('id', currentLeadId);
+    if (error) { errEl.textContent = 'Erro ao registrar matrícula: ' + error.message; errEl.style.display = 'block'; return; }
+    const lead = leadsCache.find(l => l.id === currentLeadId);
+    if (lead) Object.assign(lead, payload);
+    document.getElementById('leadDetailFunnel').value = 'convertido';
+    document.getElementById('leadDetailMatriculaBtn').style.display = 'none';
+    closeModal('modalConvertLead');
+    renderLeads();
+    loadVisaoGeral();
+  }
+
+  // ---- Relatório mensal de leads ----
+  function leadsMonthlyBreakdown() {
+    const byMonth = {};
+    leadsCache.forEach(l => {
+      if (!l.submitted_at) return;
+      const d = new Date(l.submitted_at);
+      const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      if (!byMonth[key]) byMonth[key] = true;
+    });
+    return byMonth;
+  }
+  function leadsForMonth(key) {
+    return leadsCache.filter(l => {
+      if (!l.submitted_at) return false;
+      const d = new Date(l.submitted_at);
+      return (d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')) === key;
+    });
+  }
+  function openLeadsReport() {
+    const byMonth = leadsMonthlyBreakdown();
+    const keys = Object.keys(byMonth).sort().reverse();
+    const sel = document.getElementById('leadsReportMonth');
+    if (keys.length === 0) { sel.innerHTML = '<option value="">Nenhum lead registrado ainda</option>'; }
+    else { sel.innerHTML = keys.map(k => `<option value="${k}">${monthKeyLabel(k)}</option>`).join(''); sel.value = keys[0]; }
+    renderLeadsReportMonth();
+    document.getElementById('modalLeadsReport').classList.add('open');
+  }
+  function renderLeadsReportMonth() {
+    const key = document.getElementById('leadsReportMonth').value;
+    const summaryEl = document.getElementById('leadsReportSummary');
+    const statusTableEl = document.getElementById('leadsReportStatusTable');
+    const detailTableEl = document.getElementById('leadsReportDetailTable');
+    const monthLabelEl = document.getElementById('leadsReportMonthLabel');
+    if (!key) { summaryEl.innerHTML = ''; statusTableEl.innerHTML = '<tr><td>Nenhum lead registrado ainda.</td></tr>'; detailTableEl.innerHTML = ''; monthLabelEl.textContent = ''; return; }
+    monthLabelEl.textContent = monthKeyLabel(key);
+    const monthLeads = leadsForMonth(key);
+    const entraram = monthLeads.length;
+    const responderam = monthLeads.filter(l => ['respondeu', 'convertido'].includes(l.status) || ['qualificado', 'proposta_enviada', 'em_negociacao', 'matricula_pendente', 'convertido'].includes(l.funnel_stage)).length;
+    const convertidos = monthLeads.filter(l => l.funnel_stage === 'convertido').length;
+    const rate = entraram > 0 ? ((convertidos / entraram) * 100).toFixed(1).replace('.', ',') + '%' : '—';
+    summaryEl.innerHTML = `
+      <div class="fin-report-summary-card"><span class="fin-report-summary-value">${entraram}</span><div class="fin-report-summary-label">Entraram</div></div>
+      <div class="fin-report-summary-card"><span class="fin-report-summary-value">${responderam}</span><div class="fin-report-summary-label">Responderam</div></div>
+      <div class="fin-report-summary-card"><span class="fin-report-summary-value">${convertidos}</span><div class="fin-report-summary-label">Convertidos</div></div>
+      <div class="fin-report-summary-card"><span class="fin-report-summary-value">${rate}</span><div class="fin-report-summary-label">Taxa de conversão</div></div>
+    `;
+    const counts = {};
+    monthLeads.forEach(l => { const s = l.funnel_stage || 'novo_lead'; counts[s] = (counts[s] || 0) + 1; });
+    let statusHtml = '<tr><th>Etapa</th><th>Quantidade</th></tr>';
+    FUNNEL_ORDER.forEach(s => { if (counts[s]) statusHtml += `<tr><td>${FUNNEL_LABELS[s]}</td><td>${counts[s]}</td></tr>`; });
+    statusTableEl.innerHTML = statusHtml || '<tr><td>Nenhum lead nesse mês.</td></tr>';
+    const sorted = monthLeads.slice().sort((a, b) => (a.submitted_at || '').localeCompare(b.submitted_at || ''));
+    let detailHtml = '<tr><th>Data</th><th>Nome</th><th>Etapa</th><th>Telefone</th></tr>';
+    sorted.forEach(l => {
+      const dateLabel = l.submitted_at ? new Date(l.submitted_at).toLocaleDateString('pt-BR') : '—';
+      detailHtml += `<tr><td>${dateLabel}</td><td>${escapeHtml(l.nome || 'Sem nome')}</td><td>${FUNNEL_LABELS[l.funnel_stage] || 'Novo lead'}</td><td>${escapeHtml(l.telefone || '—')}</td></tr>`;
+    });
+    detailTableEl.innerHTML = detailHtml;
+  }
+  function closeLeadsReport() { document.getElementById('modalLeadsReport').classList.remove('open'); }
+  function printLeadsReport() {
+    document.body.classList.add('printing-leads-report');
+    window.print();
+    setTimeout(() => document.body.classList.remove('printing-leads-report'), 300);
+  }
+  function downloadLeadsReportCSV() {
+    const key = document.getElementById('leadsReportMonth').value;
+    if (!key) return;
+    const monthLeads = leadsForMonth(key).slice().sort((a, b) => (a.submitted_at || '').localeCompare(b.submitted_at || ''));
+    const rows = [['Data', 'Nome', 'Etapa', 'Telefone', 'Objetivo']];
+    monthLeads.forEach(l => rows.push([
+      l.submitted_at ? new Date(l.submitted_at).toLocaleDateString('pt-BR') : '',
+      l.nome || '', FUNNEL_LABELS[l.funnel_stage] || 'Novo lead', l.telefone || '', l.objetivo || ''
+    ]));
+    const csv = rows.map(r => r.map(csvField).join(',')).join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'leads-' + key + '.csv'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // ---- Visão geral ----
+  async function loadVisaoGeral() {
+    const total = leadsCache.length;
+    const novos = leadsCache.filter(l => (l.status || 'novo') === 'novo').length;
+    const responderam = leadsCache.filter(l => l.status === 'respondeu' || l.funnel_stage === 'convertido').length;
+    const qualificados = leadsCache.filter(l => ['qualificado', 'proposta_enviada', 'em_negociacao', 'matricula_pendente', 'convertido'].includes(l.funnel_stage)).length;
+    const propostasEnviadas = leadsCache.filter(l => !!l.data_envio_proposta).length;
+    const propostasAbertas = leadsCache.filter(l => ['proposta_enviada', 'em_negociacao', 'matricula_pendente'].includes(l.funnel_stage)).length;
+    const matriculas = leadsCache.filter(l => l.funnel_stage === 'convertido');
+    const contatados = leadsCache.filter(l => (l.status || 'novo') !== 'novo').length;
+    const taxaResposta = contatados > 0 ? ((leadsCache.filter(l => l.status === 'respondeu' || l.funnel_stage === 'convertido').length / contatados) * 100).toFixed(1).replace('.', ',') + '%' : '—';
+    const taxaConversao = total > 0 ? ((matriculas.length / total) * 100).toFixed(1).replace('.', ',') + '%' : '—';
+    const parcelasValidas = matriculas.filter(l => l.valor_parcela_contratada).map(l => l.valor_parcela_contratada);
+    const ticketMedio = parcelasValidas.length > 0 ? formatBRL(parcelasValidas.reduce((a, b) => a + b, 0) / parcelasValidas.length) : 'Indisponível';
+    const valorMensal = formatBRL(parcelasValidas.reduce((a, b) => a + b, 0));
+    const valorTotal = formatBRL(matriculas.filter(l => l.valor_total_contratado).reduce((a, b) => a + (b.valor_total_contratado || 0), 0));
+
+    document.getElementById('vgTotalLeads').textContent = total;
+    document.getElementById('vgNovos').textContent = novos;
+    document.getElementById('vgResponderam').textContent = responderam;
+    document.getElementById('vgQualificados').textContent = qualificados;
+    document.getElementById('vgPropostasEnviadas').textContent = propostasEnviadas;
+    document.getElementById('vgPropostasAbertas').textContent = propostasAbertas;
+    document.getElementById('vgMatriculas').textContent = matriculas.length;
+    document.getElementById('vgTaxaResposta').textContent = taxaResposta;
+    document.getElementById('vgTaxaConversao').textContent = taxaConversao;
+    document.getElementById('vgTicketMedio').textContent = ticketMedio;
+    document.getElementById('vgValorMensal').textContent = valorMensal;
+    document.getElementById('vgValorTotal').textContent = valorTotal;
+    document.getElementById('vgTempoAtendimento').textContent = 'Indisponível';
+    document.getElementById('vgFollowupsAtrasados').textContent = '—';
+    document.getElementById('vgFollowupsHoje').textContent = '—';
+
+    await loadGoalProgress();
+  }
+
+  async function loadGoalProgress() {
+    const { data, error } = await sb.from('commercial_goals').select('*').eq('status', 'ativa').order('start_date', { ascending: false }).limit(1);
+    if (error || !data || !data[0]) { document.getElementById('vgGoalCard').style.display = 'none'; return; }
+    const goal = data[0];
+    const matriculasNoPeriodo = leadsCache.filter(l => l.funnel_stage === 'convertido' && l.data_conversao && l.data_conversao >= goal.start_date && l.data_conversao <= goal.end_date).length;
+    const restantes = Math.max(0, goal.target_enrollments - matriculasNoPeriodo);
+    const pct = goal.target_enrollments > 0 ? Math.min(100, (matriculasNoPeriodo / goal.target_enrollments) * 100) : 0;
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const fim = new Date(goal.end_date + 'T00:00:00');
+    const diasRestantes = Math.max(0, Math.round((fim - hoje) / 86400000));
+    const receitaMensal = leadsCache.filter(l => l.funnel_stage === 'convertido' && l.data_conversao && l.data_conversao >= goal.start_date && l.data_conversao <= goal.end_date && l.valor_parcela_contratada)
+      .reduce((a, l) => a + l.valor_parcela_contratada, 0);
+    document.getElementById('vgGoalCard').style.display = 'block';
+    document.getElementById('vgGoalContent').innerHTML = `
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-label">${escapeHtml(goal.name)}</div><div class="stat-value">${matriculasNoPeriodo} / ${goal.target_enrollments}</div><div class="stat-sub">${pct.toFixed(0)}% atingido</div></div>
+        <div class="stat-card"><div class="stat-label">Matrículas restantes</div><div class="stat-value">${restantes}</div></div>
+        <div class="stat-card"><div class="stat-label">Dias restantes</div><div class="stat-value">${diasRestantes}</div></div>
+        <div class="stat-card"><div class="stat-label">Receita mensal contratada no período</div><div class="stat-value positive">${formatBRL(receitaMensal)}</div></div>
+      </div>
+      <div class="progress-track" style="background:var(--sand); border-radius:99px; height:14px; overflow:hidden; margin-top:14px;"><div style="height:100%; width:${pct}%; background:linear-gradient(90deg, var(--mint), var(--brown-light)); border-radius:99px;"></div></div>
+    `;
+  }
+
+  // ---- Init ----
+  async function init(profile) {
+    document.getElementById('welcomeTitle').textContent = 'Olá, ' + (profile.full_name || 'Comercial') + '!';
+    if (profile.role === 'professora') document.getElementById('backBtn').style.display = 'inline-flex';
+    document.getElementById('loadingCard').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+    await loadLeads();
+    await loadVisaoGeral();
+  }
+
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await sb.auth.signOut();
+    window.location.href = 'index.html';
+  });
+
+  (async () => {
+    for (let i = 0; i < 5; i++) {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        const { data: profile } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+        const isBrenda = profile && profile.role === 'professora' && (profile.full_name || '').toLowerCase().includes('brenda');
+        if (!profile || !(profile.role === 'administrativo' || isBrenda)) {
+          window.location.href = 'index.html';
+          return;
+        }
+        await init(profile);
+        return;
+      }
+      await new Promise(r => setTimeout(r, 400 * (i + 1)));
+    }
+    window.location.href = 'index.html';
+  })();
+</script>
+</body>
+</html>
