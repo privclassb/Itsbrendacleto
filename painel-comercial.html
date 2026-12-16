@@ -151,6 +151,11 @@
       body.printing-leads-report #modalLeadsReport .report-modal-box { max-width: 100%; box-shadow: none; padding: 0; }
       body.printing-leads-report .no-print { display: none !important; }
       body.printing-leads-report #leadsReportMonthLabel { display: block !important; }
+      body.printing-comercial-report > *:not(header):not(.app-layout) { display: none !important; }
+      body.printing-comercial-report .sidebar, body.printing-comercial-report .welcome-strip, body.printing-comercial-report #loadingCard { display: none !important; }
+      body.printing-comercial-report .com-panel:not(#panel-relatorios) { display: none !important; }
+      body.printing-comercial-report #panel-relatorios .no-print { display: none !important; }
+      body.printing-comercial-report #relPeriodLabel { display: block !important; }
     }
 
     .wa-btn { display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
@@ -498,13 +503,29 @@
 
     <!-- RELATÓRIOS -->
     <div class="com-panel" id="panel-relatorios">
-      <div class="card">
-        <div class="construction-box">
-          <div class="emoji">📊</div>
-          <h3>Relatórios</h3>
-          <p>O relatório mensal de leads já está disponível na aba <b>Leads</b> (botão "Relatório mensal"). Os relatórios comerciais completos chegam na próxima atualização.</p>
+      <div class="card no-print">
+        <div class="card-title">
+          <span>Relatório comercial</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-secondary" onclick="downloadComercialReportCSV()">⬇️ Baixar CSV</button>
+            <button class="btn-primary" onclick="printComercialReport()">🖨️ Imprimir / Salvar PDF</button>
+          </div>
         </div>
+        <div class="kanban-toolbar">
+          <select class="modal-select" id="relPeriod" onchange="onRelPeriodChange()">
+            <option value="mes_atual">Mês atual</option>
+            <option value="mes_anterior">Mês anterior</option>
+            <option value="ano_atual">Ano atual</option>
+            <option value="all">Todo o período</option>
+            <option value="custom">Período personalizado</option>
+          </select>
+          <input type="date" class="modal-input" id="relCustomStart" style="display:none; width:auto;" onchange="renderComercialReport()" />
+          <input type="date" class="modal-input" id="relCustomEnd" style="display:none; width:auto;" onchange="renderComercialReport()" />
+        </div>
+        <div class="modal-hint">O relatório mensal de leads (com histórico mês a mês) continua disponível na aba <b>Leads</b>, no botão "Relatório mensal".</div>
       </div>
+
+      <div id="relComercialContent"></div>
     </div>
 
       </div>
@@ -1486,6 +1507,7 @@
     renderKanban();
     renderLeads();
     loadVisaoGeral();
+    renderComercialReport();
   }
 
   // ---- Agenda comercial (follow-ups) ----
@@ -1634,6 +1656,7 @@
     renderLeads();
     renderKanban();
     loadVisaoGeral();
+    renderComercialReport();
   }
 
   function openAgendaComplete(taskId) {
@@ -1683,6 +1706,7 @@
     renderLeads();
     renderKanban();
     loadVisaoGeral();
+    renderComercialReport();
   }
 
   async function cancelAgendaTask(taskId) {
@@ -1742,6 +1766,7 @@
     renderLeads();
     renderKanban();
     loadVisaoGeral();
+    renderComercialReport();
   }
 
   // ---- Relatório mensal de leads ----
@@ -2169,6 +2194,7 @@
     closeModal('modalGoal');
     renderMetas();
     loadVisaoGeral();
+    renderComercialReport();
   }
 
   function loadGoalProgress() {
@@ -2355,6 +2381,7 @@
     closeModal('modalReferral');
     renderReferrals();
     renderReferralStats();
+    renderComercialReport();
   }
 
   function openCampaignModal(id) {
@@ -2413,6 +2440,164 @@
     }
     closeModal('modalCampaign');
     renderCampaigns();
+    renderComercialReport();
+  }
+
+  // ---- Relatório comercial (seção 20) ----
+  function relPeriodRange() {
+    const period = document.getElementById('relPeriod').value;
+    const now = new Date();
+    if (period === 'mes_atual') return { start: new Date(now.getFullYear(), now.getMonth(), 1), end: now, label: monthKeyLabel(now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0')) };
+    if (period === 'mes_anterior') {
+      const s = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      return { start: s, end: new Date(now.getFullYear(), now.getMonth(), 0, 23, 59, 59), label: monthKeyLabel(s.getFullYear() + '-' + String(s.getMonth() + 1).padStart(2, '0')) };
+    }
+    if (period === 'ano_atual') return { start: new Date(now.getFullYear(), 0, 1), end: now, label: String(now.getFullYear()) };
+    if (period === 'custom') {
+      const s = document.getElementById('relCustomStart').value, e = document.getElementById('relCustomEnd').value;
+      if (!s || !e) return { start: null, end: null, label: 'Período incompleto' };
+      return { start: new Date(s + 'T00:00:00'), end: new Date(e + 'T23:59:59'), label: formatDateBR2(s) + ' a ' + formatDateBR2(e) };
+    }
+    return { start: null, end: null, label: 'Todo o período' };
+  }
+
+  function onRelPeriodChange() {
+    const isCustom = document.getElementById('relPeriod').value === 'custom';
+    document.getElementById('relCustomStart').style.display = isCustom ? 'inline-block' : 'none';
+    document.getElementById('relCustomEnd').style.display = isCustom ? 'inline-block' : 'none';
+    renderComercialReport();
+  }
+
+  function inRange(dateStr, range) {
+    if (!range.start) return true;
+    if (!dateStr) return false;
+    const d = new Date(dateStr);
+    return d >= range.start && d <= range.end;
+  }
+
+  function renderComercialReport() {
+    const range = relPeriodRange();
+    const leadsNoPeriodo = leadsCache.filter(l => inRange(l.submitted_at, range));
+    const captados = leadsNoPeriodo.length;
+    const contatados = leadsNoPeriodo.filter(l => (l.status || 'novo') !== 'novo').length;
+    const responderam = leadsNoPeriodo.filter(l => l.status === 'respondeu' || l.funnel_stage === 'convertido').length;
+    const propostas = leadsNoPeriodo.filter(l => !!l.data_envio_proposta).length;
+    const convertidosDaCoorte = leadsNoPeriodo.filter(l => l.funnel_stage === 'convertido').length;
+    const taxaCoorte = captados > 0 ? (convertidosDaCoorte / captados * 100).toFixed(1).replace('.', ',') + '%' : '—';
+
+    const matriculasNoPeriodo = leadsCache.filter(l => l.funnel_stage === 'convertido' && inRange(l.data_conversao, range));
+    const parcelas = matriculasNoPeriodo.filter(l => l.valor_parcela_contratada).map(l => l.valor_parcela_contratada);
+    const ticketMedio = parcelas.length > 0 ? formatBRL(parcelas.reduce((a, b) => a + b, 0) / parcelas.length) : 'Indisponível';
+    const valorMensal = formatBRL(parcelas.reduce((a, b) => a + b, 0));
+    const valorTotal = formatBRL(matriculasNoPeriodo.filter(l => l.valor_total_contratado).reduce((a, b) => a + b.valor_total_contratado, 0));
+
+    const byDim = (getKey) => {
+      const counts = {};
+      matriculasNoPeriodo.forEach(l => { const k = getKey(l) || 'Não informado'; counts[k] = (counts[k] || 0) + 1; });
+      return Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(k => ({ k, v: counts[k] }));
+    };
+    const porOrigem = byDim(l => l.como_conheceu);
+    const porModalidade = byDim(l => l.modalidade_contratada || l.modelo);
+    const porCampanha = byDim(l => { const c = campaignsCache.find(c => c.id === l.campaign_id); return c ? c.name : null; });
+
+    const motivos = {};
+    leadsCache.filter(l => l.funnel_stage === 'perdido' && l.motivo_perda && inRange(l.submitted_at, range)).forEach(l => { motivos[l.motivo_perda] = (motivos[l.motivo_perda] || 0) + 1; });
+    const motivosRows = Object.keys(motivos).sort((a, b) => motivos[b] - motivos[a]);
+
+    const referralsNoPeriodo = referralsCache.filter(r => inRange(r.referral_date, range));
+    const referralsConvertidas = referralsNoPeriodo.filter(r => r.leads && r.leads.funnel_stage === 'convertido').length;
+    const descontoAplicado = referralsNoPeriodo.filter(r => r.status === 'aplicado').reduce((a, r) => a + (Number(r.discount_value) || 0), 0);
+
+    const pendingTasks = tasksCache.filter(t => !t.completed && !t.cancelled);
+    const followupsAtrasados = pendingTasks.filter(t => bucketFor(t) === 'atrasados').length;
+    const followupsFuturos = pendingTasks.length - followupsAtrasados;
+
+    const tableRows = (rows) => rows.length ? rows.map(r => `<tr><td>${escapeHtml(r.k)}</td><td class="num">${r.v}</td></tr>`).join('') : '<tr><td colspan="2">Sem dados no período.</td></tr>';
+
+    const goalsHtml = goalsCache.filter(g => g.status === 'ativa').map(g => renderGoalCard(g, true)).join('') || '<div class="chart-empty">Nenhuma meta ativa.</div>';
+
+    document.getElementById('relComercialContent').innerHTML = `
+      <div class="card">
+        <div class="fin-report-header">
+          <div class="fin-report-company">PRIV CLASS B</div>
+          <div class="modal-title" style="margin-top:10px;">Relatório comercial</div>
+          <div class="fin-report-period" id="relPeriodLabel" style="display:none;">${escapeHtml(range.label)}</div>
+        </div>
+        <div class="modal-hint no-print" style="margin-bottom:10px;">Período: ${escapeHtml(range.label)}</div>
+        <div class="fin-report-summary">
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${captados}</span><div class="fin-report-summary-label">Leads captados</div></div>
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${contatados}</span><div class="fin-report-summary-label">Leads contatados</div></div>
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${responderam}</span><div class="fin-report-summary-label">Responderam</div></div>
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${propostas}</span><div class="fin-report-summary-label">Propostas enviadas</div></div>
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${matriculasNoPeriodo.length}</span><div class="fin-report-summary-label">Matrículas efetivadas</div></div>
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${taxaCoorte}</span><div class="fin-report-summary-label">Conversão da coorte</div></div>
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${ticketMedio}</span><div class="fin-report-summary-label">Ticket médio</div></div>
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${valorMensal}</span><div class="fin-report-summary-label">Valor mensal contratado</div></div>
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${valorTotal}</span><div class="fin-report-summary-label">Valor total contratado</div></div>
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${followupsAtrasados}</span><div class="fin-report-summary-label">Follow-ups atrasados</div></div>
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${followupsFuturos}</span><div class="fin-report-summary-label">Follow-ups pendentes</div></div>
+        </div>
+        <div class="modal-hint">"Conversão da coorte" considera os leads captados no período que já converteram até hoje, independente de quando. As demais matrículas consideram a data de conversão dentro do período.</div>
+      </div>
+
+      <div class="card">
+        <div class="fin-report-section-title" style="margin-top:0;">Matrículas por origem</div>
+        <table class="fin-report-table"><tr><th>Origem</th><th>Matrículas</th></tr>${tableRows(porOrigem)}</table>
+        <div class="fin-report-section-title">Matrículas por modalidade</div>
+        <table class="fin-report-table"><tr><th>Modalidade</th><th>Matrículas</th></tr>${tableRows(porModalidade)}</table>
+        <div class="fin-report-section-title">Matrículas por campanha</div>
+        <table class="fin-report-table"><tr><th>Campanha</th><th>Matrículas</th></tr>${tableRows(porCampanha)}</table>
+      </div>
+
+      <div class="card">
+        <div class="fin-report-section-title" style="margin-top:0;">Motivos de perda</div>
+        <table class="fin-report-table"><tr><th>Motivo</th><th>Quantidade</th></tr>${tableRows(motivosRows.map(k => ({ k, v: motivos[k] })))}</table>
+      </div>
+
+      <div class="card">
+        <div class="fin-report-section-title" style="margin-top:0;">Desempenho das indicações</div>
+        <div class="fin-report-summary">
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${referralsNoPeriodo.length}</span><div class="fin-report-summary-label">Indicações no período</div></div>
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${referralsConvertidas}</span><div class="fin-report-summary-label">Convertidas</div></div>
+          <div class="fin-report-summary-card"><span class="fin-report-summary-value">${formatBRL(descontoAplicado)}</span><div class="fin-report-summary-label">Descontos aplicados</div></div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="fin-report-section-title" style="margin-top:0;">Progresso das metas</div>
+        ${goalsHtml}
+      </div>
+    `;
+  }
+
+  function downloadComercialReportCSV() {
+    const range = relPeriodRange();
+    const matriculasNoPeriodo = leadsCache.filter(l => l.funnel_stage === 'convertido' && inRange(l.data_conversao, range));
+    const rows = [['Data da matrícula', 'Nome', 'Origem', 'Modalidade', 'Campanha', 'Valor da parcela', 'Valor total']];
+    matriculasNoPeriodo.forEach(l => {
+      const c = campaignsCache.find(c => c.id === l.campaign_id);
+      rows.push([
+        l.data_conversao ? formatDateBR2(l.data_conversao) : '',
+        l.nome || '',
+        l.como_conheceu || '',
+        l.modalidade_contratada || l.modelo || '',
+        c ? c.name : '',
+        l.valor_parcela_contratada || '',
+        l.valor_total_contratado || ''
+      ]);
+    });
+    const csv = rows.map(r => r.map(csvField).join(',')).join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'relatorio-comercial.csv'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function printComercialReport() {
+    document.body.classList.add('printing-comercial-report');
+    window.print();
+    setTimeout(() => document.body.classList.remove('printing-comercial-report'), 300);
   }
 
   // ---- Init ----
@@ -2428,6 +2613,7 @@
     await loadCampaigns();
     populateVgCampaignFilter();
     await loadVisaoGeral();
+    renderComercialReport();
   }
 
   document.getElementById('logoutBtn').addEventListener('click', async () => {
