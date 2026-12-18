@@ -97,7 +97,7 @@ async function sendPush(externalIds, heading, content, url) {
     console.log('[DRY_RUN] enviaria push pra', externalIds, '->', heading, '|', content);
     return;
   }
-  const res = await fetch('https://onesignal.com/api/v1/notifications', {
+  const res = await fetch('https://api.onesignal.com/notifications', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -107,6 +107,12 @@ async function sendPush(externalIds, heading, content, url) {
   });
   const body = await res.text();
   if (!res.ok) throw new Error(`OneSignal -> ${res.status}: ${body}`);
+  // A resposta pode vir com status 200 mesmo quando o OneSignal não aceitou
+  // o destinatário (ex.: invalid_aliases) — sem isso, o robô registraria
+  // "enviado" pra uma notificação que nunca chegou em lugar nenhum.
+  let parsed;
+  try { parsed = JSON.parse(body); } catch (e) { parsed = null; }
+  if (parsed && parsed.errors) throw new Error(`OneSignal aceitou a requisição mas recusou o envio: ${body}`);
   console.log('push enviado pra', externalIds.length, 'destinatário(s):', heading, '| resposta OneSignal:', body);
 }
 
