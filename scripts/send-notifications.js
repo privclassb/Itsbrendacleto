@@ -87,8 +87,7 @@ async function sendPush(externalIds, heading, content, url) {
   if (!externalIds.length) return;
   const payload = {
     app_id: ONESIGNAL_APP_ID,
-    target_channel: 'push',
-    include_aliases: { external_id: externalIds },
+    include_external_user_ids: externalIds,
     headings: { en: heading },
     contents: { en: content },
     url: url || SITE_URL
