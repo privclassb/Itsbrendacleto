@@ -1,7 +1,7 @@
 // Robô de notificações push (OneSignal) do itsbrendacleto.
 // Roda periodicamente via GitHub Actions (.github/workflows/notifications.yml).
 //
-// 9 lembretes:
+// Lembretes:
 //   1. Aula em 1h (aluno)
 //   2. Prática — 3 dias sem atividade (aluno)
 //   3. Relatório de aula pendente (professora)
@@ -12,12 +12,15 @@
 //   8. Nova enquete publicada na Comunidade
 //   9. Aniversário de alguém da Comunidade (avisa todo mundo)
 //   10. Mensagem recebida no mural de aniversário (avisa o aniversariante)
+//   11. Lead novo no formulário "Quero ser aluno" (Douglas/administrativo + Brenda)
+//   12. Follow-ups comerciais atrasados, recapitulação 1x por dia (Douglas/administrativo + Brenda)
 
 const SUPABASE_URL = 'https://vbqumpzlxseakvmyvkem.supabase.co';
 const ONESIGNAL_APP_ID = '58dbb455-e1d0-4871-9919-bdf37b56aafe';
 const SITE_URL = 'https://privclassb.github.io/Itsbrendacleto/';
 const PROFESSORA_URL = SITE_URL + 'painel-professora.html';
 const COMUNIDADE_URL = SITE_URL + 'comunidade.html';
+const COMERCIAL_URL = SITE_URL + 'painel-comercial.html';
 
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const ONESIGNAL_REST_API_KEY = process.env.ONESIGNAL_REST_API_KEY;
@@ -424,7 +427,56 @@ async function birthdayMessageNotifications() {
   return messages.length;
 }
 
-// ─── Envio de teste avulso (não mexe em nenhum dos 9 lembretes reais) ───
+// ─── Time comercial (Douglas/administrativo + Brenda) ───────────────────
+async function commercialTeamIds() {
+  const people = await sb(`profiles?select=id,full_name,role&role=in.(administrativo,professora)`);
+  return people
+    .filter((p) => p.role === 'administrativo' || (p.full_name || '').toLowerCase().includes('brenda'))
+    .map((p) => p.id);
+}
+
+// ─── 11. Lead novo no formulário "Quero ser aluno" ───────────────────────
+async function newLeadPushNotifications() {
+  const leads = await sb(`leads?select=id,nome&push_notified_at=is.null&order=submitted_at.asc`);
+  if (!leads.length) return 0;
+  const targets = await commercialTeamIds();
+  if (targets.length) {
+    const msg = leads.length === 1
+      ? `${leads[0].nome || 'Alguém'} preencheu o formulário "Quero ser aluno". Responda rápido!`
+      : `${leads.length} novos leads preencheram o formulário "Quero ser aluno". Responda rápido!`;
+    await sendPush(targets, 'Novo lead! 📩', msg, COMERCIAL_URL);
+  }
+  if (!DRY_RUN) {
+    const ids = leads.map((l) => l.id).join(',');
+    await sb(`leads?id=in.(${ids})`, { method: 'PATCH', body: JSON.stringify({ push_notified_at: new Date().toISOString() }) });
+  }
+  return leads.length;
+}
+
+// ─── 12. Follow-ups comerciais atrasados — recapitulação 1x por dia ─────
+async function overdueFollowupsPushNotifications(now) {
+  const nowIsoThreshold = new Date().toISOString();
+  const tasks = await sb(`commercial_tasks?select=id&completed=eq.false&cancelled=eq.false&due_at=lt.${nowIsoThreshold}`);
+  if (!tasks.length) return 0;
+  const people = await sb(`profiles?select=id,full_name,role,last_overdue_followups_push_at&role=in.(administrativo,professora)`);
+  const targets = people.filter((p) => p.role === 'administrativo' || (p.full_name || '').toLowerCase().includes('brenda'));
+  const nowIso = new Date().toISOString();
+  let sent = 0;
+  for (const t of targets) {
+    if (t.last_overdue_followups_push_at && t.last_overdue_followups_push_at.slice(0, 10) === now.date) continue; // já avisado hoje
+    const msg = tasks.length === 1
+      ? 'Você tem 1 follow-up comercial atrasado na Agenda comercial.'
+      : `Você tem ${tasks.length} follow-ups comerciais atrasados na Agenda comercial.`;
+    await sendPush([t.id], 'Follow-ups atrasados 🗓️', msg, COMERCIAL_URL);
+    if (!DRY_RUN) {
+      await sb(`profiles?id=eq.${t.id}`, { method: 'PATCH', body: JSON.stringify({ last_overdue_followups_push_at: nowIso }) });
+    }
+    sent++;
+  }
+  return sent;
+}
+
+// ─── Envio de teste avulso (não mexe em nenhum dos lembretes reais) ───
 async function checkSubscription(externalId) {
   try {
     const res = await fetch(`https://api.onesignal.com/apps/${ONESIGNAL_APP_ID}/users/by/external_id/${externalId}`, {
@@ -505,6 +557,8 @@ async function main() {
   results.pollVoteNotifications = await pollVoteNotifications();
   results.communityBirthdayNotifications = await communityBirthdayNotifications(now);
   results.birthdayMessageNotifications = await birthdayMessageNotifications();
+  results.newLeadPushNotifications = await newLeadPushNotifications();
+  results.overdueFollowupsPushNotifications = await overdueFollowupsPushNotifications(now);
 
   console.log('Resumo:', JSON.stringify(results));
 }
