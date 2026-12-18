@@ -308,3 +308,23 @@ where not exists (
 
 alter table commercial_tasks
   add column if not exists cancelled boolean not null default false;
+
+-- ───────────────────────── 8. Notificação push de leads novos / follow-ups ─────────────────────────
+-- Suporte pro robô de notificações (scripts/send-notifications.js) avisar o
+-- time comercial (Douglas/administrativo e a Brenda) direto no celular —
+-- não só quando alguém abre a plataforma.
+--
+-- Importante: faz o backfill de leads.push_notified_at pros leads que já
+-- existem, senão o robô mandaria notificação retroativa de "lead novo" pra
+-- toda a base de leads antigos assim que essa coluna aparecer. Só leads
+-- cadastrados DEPOIS desta migração entram como "novos" pro robô.
+
+alter table leads
+  add column if not exists push_notified_at timestamptz;
+
+update leads
+  set push_notified_at = coalesce(push_notified_at, submitted_at, now())
+  where push_notified_at is null;
+
+alter table profiles
+  add column if not exists last_overdue_followups_push_at timestamptz;
