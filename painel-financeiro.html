@@ -123,6 +123,14 @@
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
     .modal-error { background: #FBEDEA; color: #B05A4A; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; margin-bottom: 10px; display: none; }
 
+    /* Aviso grande ao entrar (pendências comerciais) */
+    .login-notice-box { max-width: 420px; text-align: center; }
+    .login-notice-icon { font-size: 44px; margin-bottom: 10px; }
+    .login-notice-title { font-family: 'Fraunces', serif; font-size: 24px; color: var(--text); font-weight: 400; margin-bottom: 8px; }
+    .login-notice-sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .login-notice-line { background: var(--cream); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; font-size: 14.5px; color: var(--text); text-align: left; cursor: pointer; }
+    .login-notice-line strong { color: var(--brown); font-family: 'Fraunces', serif; font-size: 17px; }
+
     .reserve-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 
     .progress-block { margin-bottom: 18px; }
@@ -692,6 +700,19 @@
     <div class="modal-actions">
       <button class="btn-secondary" onclick="closeAddLead()">Cancelar</button>
       <button class="btn-primary" onclick="createLead()">Cadastrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Aviso ao entrar (pendências comerciais) -->
+<div class="modal-overlay" id="modalLoginNotice">
+  <div class="modal-box login-notice-box">
+    <div class="login-notice-icon">🔔</div>
+    <div class="login-notice-title">Antes de começar...</div>
+    <div class="login-notice-sub">Você tem algumas pendências pra colocar em dia:</div>
+    <div id="loginNoticeBody"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" style="flex:1;" onclick="closeLoginNotice()">Entendi, ver leads</button>
     </div>
   </div>
 </div>
@@ -1501,6 +1522,35 @@
     document.getElementById('vgRefAplicadosQtd').textContent = aplicados.length + ' indicação(ões)';
   }
 
+  // Aviso grande ao entrar na plataforma, uma vez por sessão, pro administrativo
+  // (Douglas) não perder leads novos nem follow-ups comerciais atrasados — mesma
+  // ideia do aviso que a professora já tem em painel-professora.html.
+  async function maybeShowLoginNoticeComercial() {
+    if (sessionStorage.getItem('__login_notice_comercial_shown')) return;
+    sessionStorage.setItem('__login_notice_comercial_shown', '1');
+
+    const newLeadsCount = leadsCache.filter(l => !l.viewed).length;
+    const { count } = await sb.from('commercial_tasks').select('id', { count: 'exact', head: true })
+      .eq('completed', false).eq('cancelled', false).lt('due_at', new Date().toISOString());
+    const overdueFollowupsCount = count || 0;
+
+    if (newLeadsCount === 0 && overdueFollowupsCount === 0) return;
+
+    const lines = [];
+    if (newLeadsCount > 0) {
+      lines.push(`<div class="login-notice-line" onclick="closeLoginNotice(); showFinTab('leads');">📩 <strong>${newLeadsCount}</strong> novo${newLeadsCount === 1 ? '' : 's'} lead${newLeadsCount === 1 ? '' : 's'} no formulário</div>`);
+    }
+    if (overdueFollowupsCount > 0) {
+      lines.push(`<div class="login-notice-line" onclick="window.location.href='painel-comercial.html';">🗓️ <strong>${overdueFollowupsCount}</strong> follow-up${overdueFollowupsCount === 1 ? '' : 's'} comercial${overdueFollowupsCount === 1 ? '' : 'is'} atrasado${overdueFollowupsCount === 1 ? '' : 's'}</div>`);
+    }
+    document.getElementById('loginNoticeBody').innerHTML = lines.join('');
+    document.getElementById('modalLoginNotice').classList.add('open');
+  }
+
+  function closeLoginNotice() {
+    document.getElementById('modalLoginNotice').classList.remove('open');
+  }
+
   function renderLeads() {
     const searchEl = document.getElementById('leadSearch');
     const search = searchEl ? searchEl.value.toLowerCase().trim() : '';
@@ -1865,6 +1915,10 @@
     document.getElementById('mainContent').style.display = 'block';
 
     await Promise.all([loadEntradas(), loadSaidas(), loadReserva(), loadMetas(), loadLeads(), loadReferralDiscounts()]);
+
+    if (profile.role === 'administrativo') {
+      maybeShowLoginNoticeComercial();
+    }
   }
 
   document.getElementById('logoutBtn').addEventListener('click', async () => {
