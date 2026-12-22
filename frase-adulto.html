@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frase do Dia | itsbrendacleto</title>
+  <title>Frase do Dia | Brenda Cleto English School</title>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -52,7 +52,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="itsbrendacleto" />
+  <meta name="apple-mobile-web-app-title" content="Brenda Cleto" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
@@ -532,7 +532,7 @@
       // Marca no topo — deixa claro de onde vem essa frase
       ctx.fillStyle = '#56468A';
       ctx.font = '400 62px "Fraunces", Georgia, serif';
-      ctx.fillText('itsbrendacleto', W / 2, 170);
+      ctx.fillText('Brenda Cleto English School', W / 2, 170);
 
       ctx.fillStyle = '#6A6680';
       ctx.font = '500 27px "DM Sans", sans-serif';
@@ -567,7 +567,7 @@
 
       ctx.fillStyle = '#6A6680';
       ctx.font = '500 28px "DM Sans", sans-serif';
-      ctx.fillText('com a itsbrendacleto', W / 2, H - 95);
+      ctx.fillText('com a Brenda Cleto English School', W / 2, H - 95);
 
       canvas.toBlob(async (blob) => {
         if (!blob) { alert('Não foi possível gerar a imagem.'); return; }
@@ -575,7 +575,7 @@
         let shared = false;
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
-            await navigator.share({ files: [file], title: 'Frase do dia', text: 'Frase do dia — itsbrendacleto' });
+            await navigator.share({ files: [file], title: 'Frase do dia', text: 'Frase do dia — Brenda Cleto English School' });
             shared = true;
           } catch (e) { /* usuário cancelou o compartilhamento */ shared = true; }
         }

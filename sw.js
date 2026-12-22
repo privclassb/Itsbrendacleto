@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ibc-static-v1';
+const CACHE_NAME = 'ibc-static-v2';
 const STATIC_ASSETS = [
   'manifest.json',
   'icons/icon-192.png',

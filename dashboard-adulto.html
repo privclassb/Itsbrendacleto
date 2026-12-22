@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minha Área | itsbrendacleto</title>
+  <title>Minha Área | Brenda Cleto English School</title>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -25,7 +25,7 @@
 
     header {
       background: var(--brown);
-      padding: 16px 28px;
+      padding: 8px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -34,7 +34,17 @@
       z-index: 10;
     }
     .header-brand { font-family: 'Fraunces', serif; font-size: 20px; color: var(--white); }
-    .header-right { display: flex; align-items: center; gap: 14px; }
+    .header-logo { display: block; height: 48px; width: auto; }
+    .header-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .header-right .streak-pill { white-space: nowrap; }
+    @media (max-width: 430px) {
+      header { padding: 8px 14px; gap: 8px; }
+      .header-right { gap: 8px; }
+    }
+    @media (max-width: 350px) {
+      .header-logo { height: 38px; }
+      .header-right .streak-pill { padding: 5px 7px; font-size: 12px; }
+    }
     .streak-pill {
       background: rgba(255,255,255,0.15);
       border-radius: 20px;
@@ -207,7 +217,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="itsbrendacleto" />
+  <meta name="apple-mobile-web-app-title" content="Brenda Cleto" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
@@ -233,8 +243,8 @@
 <body>
 
 <header>
-  <a href="home-adulto.html" style="background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);border-radius:8px;padding:5px 12px;font-family:DM Sans,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);text-decoration:none;">← Voltar</a>
-  <div class="header-brand">itsbrendacleto</div>
+  <a href="home-adulto.html" style="background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);border-radius:8px;padding:5px 12px;font-family:DM Sans,sans-serif;font-size:13px;color:rgba(255,255,255,0.8);text-decoration:none;white-space:nowrap;flex-shrink:0;">← Voltar</a>
+  <div class="header-brand"><img class="header-logo" src="assets/logo/logo-branca.png" alt="Brenda Cleto English School" /></div>
   <div class="header-right">
     <div class="streak-pill"><span id="streakCount">0</span> dias</div>
     <button class="btn-logout" id="logoutBtn">Sair</button>

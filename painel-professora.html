@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel da Professora | itsbrendacleto</title>
+  <title>Painel da Professora | Brenda Cleto English School</title>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer onerror="window.__oneSignalScriptFailed = true;" onload="window.__oneSignalScriptFailed = false;"></script>
@@ -33,7 +33,7 @@
 
     header {
       background: var(--brown);
-      padding: 16px 28px;
+      padding: 8px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -53,6 +53,7 @@
       font-size: 20px;
       color: var(--white);
     }
+    .header-logo { display: block; height: 48px; width: auto; }
 
     .header-tag {
       background: rgba(255,255,255,0.15);
@@ -845,7 +846,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="itsbrendacleto" />
+  <meta name="apple-mobile-web-app-title" content="Brenda Cleto" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
@@ -884,7 +885,7 @@
 <header>
   <div class="header-left">
     <button class="menu-toggle-btn" id="menuToggleBtn" onclick="toggleSidebar()" aria-label="Abrir menu">☰</button>
-    <div class="header-brand">itsbrendacleto</div>
+    <div class="header-brand"><img class="header-logo" src="assets/logo/logo-branca.png" alt="Brenda Cleto English School" /></div>
     <div class="header-tag">Professora</div>
   </div>
   <button class="btn-logout" id="logoutBtn">Sair</button>
