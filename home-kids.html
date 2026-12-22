@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home | itsbrendacleto Kids</title>
+  <title>Home | Brenda Cleto English School Kids</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -12,9 +12,9 @@
     :root { --rose: #F9A8C9; --mint: #7ECBA1; --lavender: #C3B1E1; --yellow: #FFD97D; --sky: #90C9F9; --cream: #FFF8F0; --text: #3D2B1F; --white: #FFFFFF; --radius: 20px; }
     body { font-family: 'Nunito', sans-serif; background: var(--cream); min-height: 100vh; }
 
-    header { background: var(--white); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 12px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 10; }
+    header { background: var(--white); padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 12px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 10; }
     .header-brand { font-size: 17px; font-weight: 900; color: var(--text); }
-    .header-brand span { color: var(--rose); }
+    .header-logo { display: block; height: 48px; width: auto; }
     .btn-logout { background: none; border: 2px solid #EEE; border-radius: 10px; padding: 6px 12px; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; color: #999; cursor: pointer; }
 
     .hero { background: linear-gradient(135deg, #FFD97D 0%, #F9A8C9 55%, #C3B1E1 100%); padding: 32px 24px 28px; text-align: center; position: relative; overflow: hidden; }
@@ -99,7 +99,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="itsbrendacleto" />
+  <meta name="apple-mobile-web-app-title" content="Brenda Cleto" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
@@ -136,7 +136,7 @@
 <body>
 
 <header>
-  <div class="header-brand">its<span>brenda</span>cleto</div>
+  <div class="header-brand"><img class="header-logo" src="assets/logo/logo-roxa.png" alt="Brenda Cleto English School" /></div>
   <button class="btn-logout" id="logoutBtn">Sair</button>
 </header>
 

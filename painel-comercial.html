@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gestão Comercial | itsbrendacleto</title>
+  <title>Gestão Comercial | Brenda Cleto English School</title>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -11,9 +11,10 @@
     :root { --cream: #FAF8F5; --sand: #E9E5EF; --brown: #56468A; --brown-light: #7A6BAE; --mint: #3C8580; --rose: #B9707A; --gold: #C99A3E; --text: #24213A; --muted: #6A6680; --white: #FFFFFF; --radius: 16px; --shadow: 0 2px 16px rgba(36,33,58,0.08); }
     body { font-family: 'DM Sans', sans-serif; background: var(--cream); min-height: 100vh; }
 
-    header { background: var(--brown); padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+    header { background: var(--brown); padding: 8px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
     .header-left { display: flex; align-items: center; gap: 12px; }
     .header-brand { font-family: 'Fraunces', serif; font-size: 20px; color: var(--white); }
+    .header-logo { display: block; height: 48px; width: auto; }
     .header-tag { background: rgba(255,255,255,0.15); border-radius: 6px; padding: 3px 8px; font-size: 11px; color: rgba(255,255,255,0.8); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
     .btn-logout { background: none; border: 1.5px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 5px 12px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: rgba(255,255,255,0.8); cursor: pointer; }
     .btn-logout:hover { border-color: white; color: white; }
@@ -244,7 +245,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="itsbrendacleto" />
+  <meta name="apple-mobile-web-app-title" content="Brenda Cleto" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
@@ -266,7 +267,7 @@
 <header>
   <div class="header-left">
     <button class="menu-toggle-btn" id="menuToggleBtn" onclick="toggleSidebar()" aria-label="Abrir menu">☰</button>
-    <div class="header-brand">itsbrendacleto</div>
+    <div class="header-brand"><img class="header-logo" src="assets/logo/logo-branca.png" alt="Brenda Cleto English School" /></div>
     <div class="header-tag">Gestão Comercial</div>
   </div>
   <div class="header-actions">

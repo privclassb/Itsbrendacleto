@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minha Área — Kids | itsbrendacleto</title>
+  <title>Minha Área — Kids | Brenda Cleto English School</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -16,14 +16,24 @@
     body { font-family: 'Nunito', sans-serif; background: var(--cream); min-height: 100vh; }
 
     header {
-      background: var(--white); padding: 16px 24px;
+      background: var(--white); padding: 8px 24px;
       display: flex; align-items: center; justify-content: space-between;
       box-shadow: 0 2px 12px rgba(0,0,0,0.06);
       position: sticky; top: 0; z-index: 10;
     }
     .header-brand { font-size: 18px; font-weight: 900; color: var(--text); }
-    .header-brand span { color: #F9A8C9; }
-    .header-right { display: flex; align-items: center; gap: 12px; }
+    .header-logo { display: block; height: 48px; width: auto; }
+    .header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .header-right .streak-pill { white-space: nowrap; }
+    @media (max-width: 430px) {
+      header { padding: 8px 12px; gap: 6px; }
+      .header-right { gap: 6px; }
+      .header-logo { height: 42px; }
+    }
+    @media (max-width: 370px) {
+      .header-logo { height: 34px; }
+      .header-right .streak-pill { padding: 5px 7px; font-size: 12px; }
+    }
     .streak-badge { background: var(--yellow); border-radius: 20px; padding: 6px 12px; font-size: 13px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 4px; }
     .btn-logout { background: none; border: 2px solid #EEE; border-radius: 10px; padding: 6px 12px; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; color: #999; cursor: pointer; transition: all 0.2s; }
     .btn-logout:hover { border-color: var(--rose); color: var(--text); }
@@ -134,7 +144,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="itsbrendacleto" />
+  <meta name="apple-mobile-web-app-title" content="Brenda Cleto" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
@@ -160,8 +170,8 @@
 <body>
 
 <header>
-  <a href="home-kids.html" style="background:var(--cream);border:2px solid #EEE;border-radius:12px;padding:6px 12px;font-family:Nunito,sans-serif;font-size:13px;font-weight:800;color:#3D2B1F;text-decoration:none;">← Voltar</a>
-  <div class="header-brand">its<span>brenda</span>cleto</div>
+  <a href="home-kids.html" style="background:var(--cream);border:2px solid #EEE;border-radius:12px;padding:6px 12px;font-family:Nunito,sans-serif;font-size:13px;font-weight:800;color:#3D2B1F;text-decoration:none;white-space:nowrap;flex-shrink:0;">← Voltar</a>
+  <div class="header-brand"><img class="header-logo" src="assets/logo/logo-roxa.png" alt="Brenda Cleto English School" /></div>
   <div class="header-right">
     <div class="streak-badge">🔥 <span id="streakCount">0</span> dias</div>
     <button class="btn-logout" id="logoutBtn">Sair</button>

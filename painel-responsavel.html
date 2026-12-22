@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Área do Responsável | itsbrendacleto</title>
+  <title>Área do Responsável | Brenda Cleto English School</title>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -29,7 +29,7 @@
 
     header {
       background: var(--brown);
-      padding: 16px 28px;
+      padding: 8px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -39,6 +39,11 @@
     }
     .header-left { display: flex; align-items: center; gap: 12px; }
     .header-brand { font-family: 'Fraunces', serif; font-size: 20px; color: var(--white); }
+    .header-logo { display: block; height: 48px; width: auto; }
+    @media (max-width: 430px) {
+      header { padding: 8px 12px; gap: 8px; }
+      .header-logo { height: 40px; }
+    }
     .header-tag {
       background: rgba(255,255,255,0.15);
       border-radius: 6px;
@@ -178,7 +183,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="itsbrendacleto" />
+  <meta name="apple-mobile-web-app-title" content="Brenda Cleto" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
@@ -216,7 +221,7 @@
 
 <header>
   <div class="header-left">
-    <div class="header-brand">itsbrendacleto</div>
+    <div class="header-brand"><img class="header-logo" src="assets/logo/logo-branca.png" alt="Brenda Cleto English School" /></div>
     <div class="header-tag">Responsável</div>
   </div>
   <div style="display:flex;align-items:center;gap:10px;">

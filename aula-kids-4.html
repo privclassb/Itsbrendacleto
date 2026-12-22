@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula 4 · Foods & Drinks! · itsbrendacleto Kids</title>
+<title>Aula 4 · Foods & Drinks! · Brenda Cleto English School Kids</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:ital,wght@0,400;0,600;1,400&display=swap');
@@ -220,7 +220,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="itsbrendacleto" />
+  <meta name="apple-mobile-web-app-title" content="Brenda Cleto" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
@@ -247,7 +247,7 @@
 
 <a class="btn-voltar" id="btnVoltar" href="planner-kids-4.html">← Voltar para a lista</a>
 <div class="header">
-  <div class="brand">its<span>brenda</span>cleto · kids</div>
+  <div class="brand"><img src="assets/logo/logo-branca.png" alt="Brenda Cleto English School" style="display:inline-block;height:64px;width:auto" /></div>
   <span class="h-emoji">🍕</span>
   <div class="h-num">Aula 4 · Bloco 1</div>
   <div class="h-title">Foods & <em>Drinks!</em></div>
@@ -367,7 +367,7 @@
   <div class="badge-card">
     <div class="badge-stars">⭐ ⭐ ⭐</div>
     <div class="badge-shield"><div class="badge-shield-bg"><span class="badge-shield-em">🍕</span></div></div>
-    <div class="badge-ribbon">itsbrendacleto · Kids</div>
+    <div class="badge-ribbon">Brenda Cleto · Kids</div>
     <div class="badge-title">Missão<br>Completa! 🎉</div>
     <div class="badge-lesson">Aula 4 — Foods & Drinks!</div>
     <hr class="badge-divider">
@@ -380,7 +380,7 @@
   </div>
 </div>
 
-<div class="footer">Feito com 💛 por <strong>itsbrendacleto</strong> · Kids Edition</div>
+<div class="footer">Feito com 💛 por <strong>Brenda Cleto English School</strong> · Kids Edition</div>
 
 <script>
 var sb = supabase.createClient('https://vbqumpzlxseakvmyvkem.supabase.co', 'sb_publishable_NjK_Rdqnl1ZCRd9LlUG-fA_OvdYsKvj', { auth: { persistSession: true, storage: window.localStorage, autoRefreshToken: true, detectSessionInUrl: false, lock: async function(_name, _acquireTimeout, fn) { return fn(); } } });
@@ -827,7 +827,7 @@ var confettiEmos=['🍕','⭐','🎉','🍔','✨','🛒','🎊','🍪'];
 function launchConfetti(){for(var i=0;i<18;i++){setTimeout(function(){var c=document.createElement('div');c.className='badge-confetti';c.textContent=confettiEmos[Math.floor(Math.random()*confettiEmos.length)];c.style.left=Math.random()*100+'vw';c.style.top='-30px';c.style.fontSize=(1+Math.random())+'rem';c.style.animationDuration=(2+Math.random()*2)+'s';c.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(c);setTimeout(function(){if(c.parentNode)c.parentNode.removeChild(c);},4000);},i*120);}}
 function showBadge(){document.getElementById('badge-overlay').classList.add('show');launchConfetti();}
 function closeBadge(e){if(!e||e.target===document.getElementById('badge-overlay'))document.getElementById('badge-overlay').classList.remove('show');}
-function shareBadge(){var text='Acabei de completar a Aula 4 do @itsbrendacleto Kids! 🍕 Inglês para a Vida Real — desde criança! #itsbrendacleto #kidsenglish';if(navigator.share){navigator.share({title:'itsbrendacleto Kids — Aula 4 Badge',text:text}).catch(function(){});}else{navigator.clipboard&&navigator.clipboard.writeText(text).then(function(){alert('Texto copiado! Cole no Instagram 📸');}).catch(function(){alert('Compartilhe: '+text);});}}
+function shareBadge(){var text='Acabei de completar a Aula 4 do @itsbrendacleto Kids! 🍕 Inglês para a Vida Real — desde criança! #itsbrendacleto #kidsenglish';if(navigator.share){navigator.share({title:'Brenda Cleto Kids — Aula 4 Badge',text:text}).catch(function(){});}else{navigator.clipboard&&navigator.clipboard.writeText(text).then(function(){alert('Texto copiado! Cole no Instagram 📸');}).catch(function(){alert('Compartilhe: '+text);});}}
 
 // ── INIT ──────────────────────────────────────────────────────────────────
 inited['flashcards']=true;
